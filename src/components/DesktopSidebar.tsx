@@ -1,8 +1,10 @@
 import { Link, useLocation } from "react-router-dom";
-import { Home, Activity, PlusSquare, Users, Settings, Dumbbell, LogOut, Calendar, Trophy } from "lucide-react";
+import { Home, Activity, PlusSquare, Users, Settings, Dumbbell, LogOut, Calendar, Trophy, Library } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useAuth } from "@/contexts/AuthContext";
 import { motion } from "framer-motion";
+
+const SUPER_ADMIN_EMAIL = "adm.movefit@gmail.com";
 
 const trainerItems = [
   { icon: Home, label: "Dashboard", path: "/dashboard" },
