@@ -1,5 +1,6 @@
 import { Link, useLocation } from "react-router-dom";
-import { Home, Activity, PlusSquare, Users, Settings, Dumbbell, LogOut, Calendar, Trophy, Library } from "lucide-react";
+import { Home, Activity, PlusSquare, Users, Settings, LogOut, Calendar, Trophy, Library } from "lucide-react";
+import logo from "@/assets/logo.png";
 import { cn } from "@/lib/utils";
 import { useAuth } from "@/contexts/AuthContext";
 import { motion } from "framer-motion";
@@ -38,9 +39,7 @@ export default function DesktopSidebar() {
     <aside className="hidden lg:flex flex-col w-60 min-h-screen bg-card border-r border-border p-4">
       {/* Logo */}
       <div className="flex items-center gap-3 mb-8 px-2">
-        <div className="w-9 h-9 rounded-lg bg-primary flex items-center justify-center">
-          <Dumbbell className="w-4 h-4 text-primary-foreground" />
-        </div>
+        <img src={logo} alt="FitHub logo" className="w-9 h-9 rounded-lg object-cover" />
         <span className="text-lg font-display font-bold text-foreground tracking-tight">FitHub</span>
       </div>
 
