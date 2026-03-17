@@ -4,6 +4,8 @@ import { Activity, TrendingUp, ClipboardList, CreditCard, User, Star, Clock, Cal
 import { supabase } from "@/integrations/supabase/client";
 import { cn } from "@/lib/utils";
 import TrainerRoutineManager from "./TrainerRoutineManager";
+import AnamnesisManager from "./AnamnesisManager";
+import PhysicalAssessmentManager from "./PhysicalAssessmentManager";
 
 interface Student {
   id: string;
