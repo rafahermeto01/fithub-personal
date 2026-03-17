@@ -9,6 +9,7 @@ import Dashboard from "./pages/Dashboard";
 import StudentsPage from "./pages/StudentsPage";
 import StudentWorkoutsPage from "./pages/StudentWorkoutsPage";
 import StudentAnamnesisPage from "./pages/StudentAnamnesisPage";
+import CalendarPage from "./pages/CalendarPage";
 import Placeholder from "./pages/Placeholder";
 import NotFound from "./pages/NotFound";
 
