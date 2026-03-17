@@ -48,7 +48,7 @@ function AppRoutes() {
       <Route path="/" element={<Navigate to="/dashboard" replace />} />
       <Route path="/auth" element={<AuthRoute><Auth /></AuthRoute>} />
       <Route path="/dashboard" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
-      <Route path="/students" element={<ProtectedRoute><Placeholder /></ProtectedRoute>} />
+      <Route path="/students" element={<ProtectedRoute><StudentsPage /></ProtectedRoute>} />
       <Route path="/workouts" element={<ProtectedRoute><Placeholder /></ProtectedRoute>} />
       <Route path="/create" element={<ProtectedRoute><Placeholder /></ProtectedRoute>} />
       <Route path="/checkin" element={<ProtectedRoute><Placeholder /></ProtectedRoute>} />
