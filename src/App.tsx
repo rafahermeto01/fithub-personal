@@ -6,6 +6,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { AuthProvider, useAuth } from "@/contexts/AuthContext";
 import Auth from "./pages/Auth";
 import Dashboard from "./pages/Dashboard";
+import StudentsPage from "./pages/StudentsPage";
 import Placeholder from "./pages/Placeholder";
 import NotFound from "./pages/NotFound";
 
