@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
-import { Dumbbell, Mail, Lock, User, Ticket, ArrowRight, Loader2 } from "lucide-react";
+import { Mail, Lock, User, Ticket, ArrowRight, Loader2 } from "lucide-react";
+import logo from "@/assets/logo.png";
 import { useAuth } from "@/contexts/AuthContext";
 import { supabase } from "@/integrations/supabase/client";
 import { cn } from "@/lib/utils";
