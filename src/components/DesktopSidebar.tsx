@@ -27,8 +27,12 @@ const studentItems = [
 
 export default function DesktopSidebar() {
   const location = useLocation();
-  const { profile, signOut } = useAuth();
-  const items = profile?.role === "trainer" ? trainerItems : studentItems;
+  const { profile, user, signOut } = useAuth();
+  const isSuperAdmin = user?.email === SUPER_ADMIN_EMAIL;
+  const baseItems = profile?.role === "trainer" ? trainerItems : studentItems;
+  const items = isSuperAdmin
+    ? [...baseItems, { icon: Library, label: "Biblioteca", path: "/admin/exercises" }]
+    : baseItems;
 
   return (
     <aside className="hidden lg:flex flex-col w-60 min-h-screen bg-card border-r border-border p-4">
