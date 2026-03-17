@@ -44,13 +44,14 @@ function AuthRoute({ children }: { children: React.ReactNode }) {
 }
 
 function AppRoutes() {
+  const { profile } = useAuth();
   return (
     <Routes>
       <Route path="/" element={<Navigate to="/dashboard" replace />} />
       <Route path="/auth" element={<AuthRoute><Auth /></AuthRoute>} />
       <Route path="/dashboard" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
       <Route path="/students" element={<ProtectedRoute><StudentsPage /></ProtectedRoute>} />
-      <Route path="/workouts" element={<ProtectedRoute><Placeholder /></ProtectedRoute>} />
+      <Route path="/workouts" element={<ProtectedRoute>{profile?.role === "student" ? <StudentWorkoutsPage /> : <Placeholder />}</ProtectedRoute>} />
       <Route path="/create" element={<ProtectedRoute><Placeholder /></ProtectedRoute>} />
       <Route path="/checkin" element={<ProtectedRoute><Placeholder /></ProtectedRoute>} />
       <Route path="/progress" element={<ProtectedRoute><Placeholder /></ProtectedRoute>} />
