@@ -1,5 +1,5 @@
 import { Link, useLocation } from "react-router-dom";
-import { Home, Activity, PlusSquare, Users, Settings, Dumbbell, LogOut, Calendar } from "lucide-react";
+import { Home, Activity, PlusSquare, Users, Settings, Dumbbell, LogOut, Calendar, Trophy } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useAuth } from "@/contexts/AuthContext";
 import { motion } from "framer-motion";
@@ -9,6 +9,7 @@ const trainerItems = [
   { icon: Users, label: "Alunos", path: "/students" },
   { icon: Activity, label: "Treinos", path: "/workouts" },
   { icon: Calendar, label: "Calendário", path: "/calendar" },
+  { icon: Trophy, label: "Comunidade", path: "/community" },
   { icon: PlusSquare, label: "Criar Treino", path: "/create" },
   { icon: Settings, label: "Configurações", path: "/settings" },
 ];
@@ -17,6 +18,7 @@ const studentItems = [
   { icon: Home, label: "Dashboard", path: "/dashboard" },
   { icon: Activity, label: "Meus Treinos", path: "/workouts" },
   { icon: Calendar, label: "Calendário", path: "/calendar" },
+  { icon: Trophy, label: "Comunidade", path: "/community" },
   { icon: PlusSquare, label: "Check-in", path: "/checkin" },
   { icon: Settings, label: "Configurações", path: "/settings" },
 ];
