@@ -4,6 +4,8 @@ import { Activity, TrendingUp, ClipboardList, CreditCard, User, Star, Clock, Cal
 import { supabase } from "@/integrations/supabase/client";
 import { cn } from "@/lib/utils";
 import TrainerRoutineManager from "./TrainerRoutineManager";
+import AnamnesisManager from "./AnamnesisManager";
+import PhysicalAssessmentManager from "./PhysicalAssessmentManager";
 
 interface Student {
   id: string;
@@ -83,9 +85,11 @@ export default function StudentProfile({ student }: { student: Student }) {
         )}
 
         {activeTab === "avaliacoes" && (
-          <div className="flex flex-col items-center justify-center py-8">
-            <ClipboardList className="w-6 h-6 text-muted-foreground mb-2" />
-            <p className="text-sm text-muted-foreground">Avaliações serão implementadas em breve.</p>
+          <div className="space-y-6">
+            <AnamnesisManager studentId={student.id} studentName={student.full_name || "Aluno"} />
+            <div className="border-t border-border pt-4">
+              <PhysicalAssessmentManager studentId={student.id} />
+            </div>
           </div>
         )}
 
