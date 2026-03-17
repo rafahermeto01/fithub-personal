@@ -9,6 +9,7 @@ import Dashboard from "./pages/Dashboard";
 import StudentsPage from "./pages/StudentsPage";
 import StudentWorkoutsPage from "./pages/StudentWorkoutsPage";
 import StudentAnamnesisPage from "./pages/StudentAnamnesisPage";
+import CalendarPage from "./pages/CalendarPage";
 import Placeholder from "./pages/Placeholder";
 import NotFound from "./pages/NotFound";
 
@@ -55,6 +56,7 @@ function AppRoutes() {
       <Route path="/workouts" element={<ProtectedRoute>{profile?.role === "student" ? <StudentWorkoutsPage /> : <Placeholder />}</ProtectedRoute>} />
       <Route path="/create" element={<ProtectedRoute><Placeholder /></ProtectedRoute>} />
       <Route path="/checkin" element={<ProtectedRoute>{profile?.role === "student" ? <StudentAnamnesisPage /> : <Placeholder />}</ProtectedRoute>} />
+      <Route path="/calendar" element={<ProtectedRoute><CalendarPage /></ProtectedRoute>} />
       <Route path="/progress" element={<ProtectedRoute><Placeholder /></ProtectedRoute>} />
       <Route path="/settings" element={<ProtectedRoute><Placeholder /></ProtectedRoute>} />
       <Route path="*" element={<NotFound />} />
