@@ -8,7 +8,7 @@ const trainerItems = [
   { icon: Home, label: "Início", path: "/dashboard" },
   { icon: Users, label: "Alunos", path: "/students" },
   { icon: PlusSquare, label: "Novo", path: "/create", primary: true },
-  { icon: Calendar, label: "Calendário", path: "/calendar" },
+  { icon: Trophy, label: "Comunidade", path: "/community" },
   { icon: Settings, label: "Perfil", path: "/settings" },
 ];
 
@@ -16,7 +16,7 @@ const studentItems = [
   { icon: Home, label: "Início", path: "/dashboard" },
   { icon: Activity, label: "Treinos", path: "/workouts" },
   { icon: PlusSquare, label: "Check-in", path: "/checkin", primary: true },
-  { icon: Calendar, label: "Calendário", path: "/calendar" },
+  { icon: Trophy, label: "Comunidade", path: "/community" },
   { icon: Settings, label: "Perfil", path: "/settings" },
 ];
 
