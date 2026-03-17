@@ -230,26 +230,44 @@ export type Database = {
         Row: {
           completed_at: string
           created_at: string
+          difficulty_rating: number | null
+          duration_seconds: number | null
+          feedback_text: string | null
+          finished_at: string | null
           id: string
           notes: string | null
+          started_at: string | null
           student_id: string
           trainer_id: string
+          workout_id: string | null
         }
         Insert: {
           completed_at?: string
           created_at?: string
+          difficulty_rating?: number | null
+          duration_seconds?: number | null
+          feedback_text?: string | null
+          finished_at?: string | null
           id?: string
           notes?: string | null
+          started_at?: string | null
           student_id: string
           trainer_id: string
+          workout_id?: string | null
         }
         Update: {
           completed_at?: string
           created_at?: string
+          difficulty_rating?: number | null
+          duration_seconds?: number | null
+          feedback_text?: string | null
+          finished_at?: string | null
           id?: string
           notes?: string | null
+          started_at?: string | null
           student_id?: string
           trainer_id?: string
+          workout_id?: string | null
         }
         Relationships: [
           {
@@ -264,6 +282,13 @@ export type Database = {
             columns: ["trainer_id"]
             isOneToOne: false
             referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "workout_sessions_workout_id_fkey"
+            columns: ["workout_id"]
+            isOneToOne: false
+            referencedRelation: "workouts"
             referencedColumns: ["id"]
           },
         ]
