@@ -4,7 +4,7 @@ import { cn } from "@/lib/utils";
 import { useAuth } from "@/contexts/AuthContext";
 import { motion } from "framer-motion";
 
-const SUPER_ADMIN_EMAIL = "adm.movefit@gmail.com";
+const SUPER_ADMIN_EMAIL = "rafahermeto@hotmail.com";
 
 const trainerItems = [
   { icon: Home, label: "Dashboard", path: "/dashboard" },
