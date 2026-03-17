@@ -1,8 +1,10 @@
 import { Link, useLocation } from "react-router-dom";
-import { Home, Activity, PlusSquare, Users, Settings, Dumbbell, LogOut, Calendar, Trophy } from "lucide-react";
+import { Home, Activity, PlusSquare, Users, Settings, Dumbbell, LogOut, Calendar, Trophy, Library } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useAuth } from "@/contexts/AuthContext";
 import { motion } from "framer-motion";
+
+const SUPER_ADMIN_EMAIL = "adm.movefit@gmail.com";
 
 const trainerItems = [
   { icon: Home, label: "Dashboard", path: "/dashboard" },
@@ -25,8 +27,12 @@ const studentItems = [
 
 export default function DesktopSidebar() {
   const location = useLocation();
-  const { profile, signOut } = useAuth();
-  const items = profile?.role === "trainer" ? trainerItems : studentItems;
+  const { profile, user, signOut } = useAuth();
+  const isSuperAdmin = user?.email === SUPER_ADMIN_EMAIL;
+  const baseItems = profile?.role === "trainer" ? trainerItems : studentItems;
+  const items = isSuperAdmin
+    ? [...baseItems, { icon: Library, label: "Biblioteca", path: "/admin/exercises" }]
+    : baseItems;
 
   return (
     <aside className="hidden lg:flex flex-col w-60 min-h-screen bg-card border-r border-border p-4">
