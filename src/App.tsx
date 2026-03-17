@@ -8,6 +8,7 @@ import Auth from "./pages/Auth";
 import Dashboard from "./pages/Dashboard";
 import StudentsPage from "./pages/StudentsPage";
 import StudentWorkoutsPage from "./pages/StudentWorkoutsPage";
+import StudentAnamnesisPage from "./pages/StudentAnamnesisPage";
 import Placeholder from "./pages/Placeholder";
 import NotFound from "./pages/NotFound";
 
