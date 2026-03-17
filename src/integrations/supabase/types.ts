@@ -21,7 +21,9 @@ export type Database = {
           full_name: string | null
           id: string
           invite_code: string | null
+          last_workout_at: string | null
           role: string
+          status: string
           trainer_id: string | null
           updated_at: string
         }
@@ -31,7 +33,9 @@ export type Database = {
           full_name?: string | null
           id: string
           invite_code?: string | null
+          last_workout_at?: string | null
           role: string
+          status?: string
           trainer_id?: string | null
           updated_at?: string
         }
@@ -41,7 +45,9 @@ export type Database = {
           full_name?: string | null
           id?: string
           invite_code?: string | null
+          last_workout_at?: string | null
           role?: string
+          status?: string
           trainer_id?: string | null
           updated_at?: string
         }
@@ -55,12 +61,54 @@ export type Database = {
           },
         ]
       }
+      workout_sessions: {
+        Row: {
+          completed_at: string
+          created_at: string
+          id: string
+          notes: string | null
+          student_id: string
+          trainer_id: string
+        }
+        Insert: {
+          completed_at?: string
+          created_at?: string
+          id?: string
+          notes?: string | null
+          student_id: string
+          trainer_id: string
+        }
+        Update: {
+          completed_at?: string
+          created_at?: string
+          id?: string
+          notes?: string | null
+          student_id?: string
+          trainer_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "workout_sessions_student_id_fkey"
+            columns: ["student_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "workout_sessions_trainer_id_fkey"
+            columns: ["trainer_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      generate_invite_code: { Args: never; Returns: string }
     }
     Enums: {
       [_ in never]: never
