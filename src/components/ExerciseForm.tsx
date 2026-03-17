@@ -1,5 +1,16 @@
 import { useState } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { Search, ChevronDown, X, Library } from "lucide-react";
+import { AnimatePresence, motion } from "framer-motion";
 import { Exercise } from "@/types/workout";
+import { supabase } from "@/integrations/supabase/client";
+
+interface LibraryExercise {
+  id: string;
+  name: string;
+  muscle_group: string;
+  video_url: string | null;
+}
 
 interface Props {
   exercise?: Exercise;
@@ -16,6 +27,38 @@ export default function ExerciseForm({ exercise, onSave, onCancel, mode }: Props
   const [restSeconds, setRestSeconds] = useState(exercise?.rest_seconds || 60);
   const [notes, setNotes] = useState(exercise?.notes || "");
   const [videoUrl, setVideoUrl] = useState(exercise?.video_url || "");
+  const [showLibrary, setShowLibrary] = useState(false);
+  const [librarySearch, setLibrarySearch] = useState("");
+  const [filterGroup, setFilterGroup] = useState("");
+
+  const { data: libraryExercises = [] } = useQuery({
+    queryKey: ["exercise-library"],
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from("exercise_library")
+        .select("*")
+        .order("muscle_group")
+        .order("name");
+      if (error) throw error;
+      return data as LibraryExercise[];
+    },
+  });
+
+  const filteredLibrary = libraryExercises.filter((ex) => {
+    const matchSearch = !librarySearch || ex.name.toLowerCase().includes(librarySearch.toLowerCase());
+    const matchGroup = !filterGroup || ex.muscle_group === filterGroup;
+    return matchSearch && matchGroup;
+  });
+
+  const muscleGroups = [...new Set(libraryExercises.map((e) => e.muscle_group))].sort();
+
+  const selectFromLibrary = (ex: LibraryExercise) => {
+    setName(ex.name);
+    if (ex.video_url) setVideoUrl(ex.video_url);
+    setShowLibrary(false);
+    setLibrarySearch("");
+    setFilterGroup("");
+  };
 
   const handleSubmit = (e?: React.FormEvent) => {
     e?.preventDefault();
@@ -35,18 +78,88 @@ export default function ExerciseForm({ exercise, onSave, onCancel, mode }: Props
 
   return (
     <form onSubmit={handleSubmit} className="space-y-3">
+      {/* Name + Library Button */}
       <div>
         <label className={labelClass}>Nome do Exercício</label>
-        <input
-          type="text"
-          value={name}
-          onChange={(e) => setName(e.target.value)}
-          placeholder="Ex: Supino Reto"
-          required
-          className={inputClass}
-          autoFocus={mode === "create"}
-        />
+        <div className="flex gap-1.5">
+          <input
+            type="text"
+            value={name}
+            onChange={(e) => setName(e.target.value)}
+            placeholder="Ex: Supino Reto"
+            required
+            className={`${inputClass} flex-1`}
+            autoFocus={mode === "create"}
+          />
+          {mode === "create" && (
+            <button
+              type="button"
+              onClick={() => setShowLibrary(!showLibrary)}
+              className="h-8 px-2.5 bg-secondary border border-border rounded-md flex items-center gap-1 text-xs text-muted-foreground hover:text-primary hover:border-primary/30 transition-colors shrink-0"
+              title="Importar da biblioteca"
+            >
+              <Library className="w-3.5 h-3.5" />
+              <span className="hidden sm:inline">Biblioteca</span>
+            </button>
+          )}
+        </div>
       </div>
+
+      {/* Library Picker */}
+      <AnimatePresence>
+        {showLibrary && (
+          <motion.div
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: "auto", opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            className="overflow-hidden"
+          >
+            <div className="bg-secondary/50 border border-border rounded-lg p-2.5 space-y-2">
+              <div className="flex items-center justify-between">
+                <p className="text-[10px] uppercase tracking-wider font-semibold text-muted-foreground">Biblioteca de Exercícios</p>
+                <button type="button" onClick={() => setShowLibrary(false)} className="p-0.5"><X className="w-3.5 h-3.5 text-muted-foreground" /></button>
+              </div>
+              <div className="flex gap-1.5">
+                <div className="relative flex-1">
+                  <Search className="absolute left-2 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-muted-foreground" />
+                  <input
+                    type="text"
+                    value={librarySearch}
+                    onChange={(e) => setLibrarySearch(e.target.value)}
+                    placeholder="Buscar..."
+                    className="w-full h-7 pl-7 pr-2 bg-background border border-border rounded-md text-xs text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-primary"
+                  />
+                </div>
+                <select
+                  value={filterGroup}
+                  onChange={(e) => setFilterGroup(e.target.value)}
+                  className="h-7 px-2 bg-background border border-border rounded-md text-xs text-foreground"
+                >
+                  <option value="">Todos</option>
+                  {muscleGroups.map((g) => <option key={g} value={g}>{g}</option>)}
+                </select>
+              </div>
+              <div className="max-h-40 overflow-y-auto space-y-0.5">
+                {filteredLibrary.length === 0 ? (
+                  <p className="text-xs text-muted-foreground text-center py-3">Nenhum exercício encontrado.</p>
+                ) : (
+                  filteredLibrary.map((ex) => (
+                    <button
+                      key={ex.id}
+                      type="button"
+                      onClick={() => selectFromLibrary(ex)}
+                      className="w-full flex items-center gap-2 px-2 py-1.5 rounded-md text-left hover:bg-background transition-colors"
+                    >
+                      <span className="text-xs font-medium text-foreground flex-1 truncate">{ex.name}</span>
+                      <span className="text-[10px] text-muted-foreground shrink-0">{ex.muscle_group}</span>
+                    </button>
+                  ))
+                )}
+              </div>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       <div className="grid grid-cols-4 gap-2">
         <div>
@@ -65,11 +178,6 @@ export default function ExerciseForm({ exercise, onSave, onCancel, mode }: Props
           <label className={labelClass}>Descanso (s)</label>
           <input type="number" value={restSeconds} onChange={(e) => setRestSeconds(parseInt(e.target.value) || 0)} min={0} className={inputClass} />
         </div>
-      </div>
-
-      <div>
-        <label className={labelClass}>Link do Vídeo (YouTube)</label>
-        <input type="url" value={videoUrl} onChange={(e) => setVideoUrl(e.target.value)} placeholder="https://youtube.com/watch?v=..." className={inputClass} />
       </div>
 
       <div>
