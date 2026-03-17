@@ -73,7 +73,7 @@ export default function AnamnesisManager({ studentId, studentName }: Props) {
     mutationFn: async () => {
       const { data, error } = await supabase
         .from("anamnesis_templates")
-        .insert({ trainer_id: user!.id, name: "Anamnese Padrão", questions: DEFAULT_QUESTIONS })
+        .insert({ trainer_id: user!.id, name: "Anamnese Padrão", questions: DEFAULT_QUESTIONS as any })
         .select()
         .single();
       if (error) throw error;
