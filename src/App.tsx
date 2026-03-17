@@ -60,6 +60,7 @@ function AppRoutes() {
       <Route path="/checkin" element={<ProtectedRoute>{profile?.role === "student" ? <StudentAnamnesisPage /> : <Placeholder />}</ProtectedRoute>} />
       <Route path="/calendar" element={<ProtectedRoute><CalendarPage /></ProtectedRoute>} />
       <Route path="/community" element={<ProtectedRoute><CommunityPage /></ProtectedRoute>} />
+      <Route path="/admin/exercises" element={<ProtectedRoute><ExerciseLibraryPage /></ProtectedRoute>} />
       <Route path="/progress" element={<ProtectedRoute><Placeholder /></ProtectedRoute>} />
       <Route path="/settings" element={<ProtectedRoute><Placeholder /></ProtectedRoute>} />
       <Route path="*" element={<NotFound />} />
