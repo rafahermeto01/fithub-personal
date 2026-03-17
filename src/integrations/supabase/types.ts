@@ -14,6 +14,102 @@ export type Database = {
   }
   public: {
     Tables: {
+      anamnesis_responses: {
+        Row: {
+          answers: Json
+          completed_at: string | null
+          created_at: string
+          id: string
+          sent_at: string
+          status: string
+          student_id: string
+          template_id: string
+          trainer_id: string
+          updated_at: string
+        }
+        Insert: {
+          answers?: Json
+          completed_at?: string | null
+          created_at?: string
+          id?: string
+          sent_at?: string
+          status?: string
+          student_id: string
+          template_id: string
+          trainer_id: string
+          updated_at?: string
+        }
+        Update: {
+          answers?: Json
+          completed_at?: string | null
+          created_at?: string
+          id?: string
+          sent_at?: string
+          status?: string
+          student_id?: string
+          template_id?: string
+          trainer_id?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "anamnesis_responses_student_id_fkey"
+            columns: ["student_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "anamnesis_responses_template_id_fkey"
+            columns: ["template_id"]
+            isOneToOne: false
+            referencedRelation: "anamnesis_templates"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "anamnesis_responses_trainer_id_fkey"
+            columns: ["trainer_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      anamnesis_templates: {
+        Row: {
+          created_at: string
+          id: string
+          name: string
+          questions: Json
+          trainer_id: string
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          name?: string
+          questions?: Json
+          trainer_id: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          name?: string
+          questions?: Json
+          trainer_id?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "anamnesis_templates_trainer_id_fkey"
+            columns: ["trainer_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       exercise_logs: {
         Row: {
           completed: boolean
@@ -128,6 +224,78 @@ export type Database = {
           },
         ]
       }
+      physical_assessments: {
+        Row: {
+          arm_cm: number | null
+          assessment_date: string
+          body_fat_pct: number | null
+          calf_cm: number | null
+          chest_cm: number | null
+          created_at: string
+          height_cm: number | null
+          hip_cm: number | null
+          id: string
+          notes: string | null
+          student_id: string
+          thigh_cm: number | null
+          trainer_id: string
+          updated_at: string
+          waist_cm: number | null
+          weight_kg: number | null
+        }
+        Insert: {
+          arm_cm?: number | null
+          assessment_date?: string
+          body_fat_pct?: number | null
+          calf_cm?: number | null
+          chest_cm?: number | null
+          created_at?: string
+          height_cm?: number | null
+          hip_cm?: number | null
+          id?: string
+          notes?: string | null
+          student_id: string
+          thigh_cm?: number | null
+          trainer_id: string
+          updated_at?: string
+          waist_cm?: number | null
+          weight_kg?: number | null
+        }
+        Update: {
+          arm_cm?: number | null
+          assessment_date?: string
+          body_fat_pct?: number | null
+          calf_cm?: number | null
+          chest_cm?: number | null
+          created_at?: string
+          height_cm?: number | null
+          hip_cm?: number | null
+          id?: string
+          notes?: string | null
+          student_id?: string
+          thigh_cm?: number | null
+          trainer_id?: string
+          updated_at?: string
+          waist_cm?: number | null
+          weight_kg?: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "physical_assessments_student_id_fkey"
+            columns: ["student_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "physical_assessments_trainer_id_fkey"
+            columns: ["trainer_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       profiles: {
         Row: {
           avatar_url: string | null
@@ -168,6 +336,58 @@ export type Database = {
         Relationships: [
           {
             foreignKeyName: "profiles_trainer_id_fkey"
+            columns: ["trainer_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      progress_photos: {
+        Row: {
+          assessment_id: string
+          created_at: string
+          id: string
+          photo_type: string
+          storage_path: string
+          student_id: string
+          trainer_id: string
+        }
+        Insert: {
+          assessment_id: string
+          created_at?: string
+          id?: string
+          photo_type: string
+          storage_path: string
+          student_id: string
+          trainer_id: string
+        }
+        Update: {
+          assessment_id?: string
+          created_at?: string
+          id?: string
+          photo_type?: string
+          storage_path?: string
+          student_id?: string
+          trainer_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "progress_photos_assessment_id_fkey"
+            columns: ["assessment_id"]
+            isOneToOne: false
+            referencedRelation: "physical_assessments"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "progress_photos_student_id_fkey"
+            columns: ["student_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "progress_photos_trainer_id_fkey"
             columns: ["trainer_id"]
             isOneToOne: false
             referencedRelation: "profiles"
