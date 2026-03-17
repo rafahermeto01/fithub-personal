@@ -280,7 +280,7 @@ function AssessmentForm({ studentId, trainerId, onDone, onCancel }: {
 
       const { data: assessment, error } = await supabase
         .from("physical_assessments")
-        .insert(payload)
+        .insert(payload as any)
         .select()
         .single();
       if (error) throw error;

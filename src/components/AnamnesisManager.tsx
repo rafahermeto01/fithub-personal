@@ -229,7 +229,7 @@ function TemplateEditor({ template }: { template: any }) {
     mutationFn: async () => {
       const { error } = await supabase
         .from("anamnesis_templates")
-        .update({ questions })
+        .update({ questions: questions as any })
         .eq("id", template.id);
       if (error) throw error;
     },
