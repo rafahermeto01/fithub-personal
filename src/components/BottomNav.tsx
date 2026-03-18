@@ -1,5 +1,5 @@
 import { Link, useLocation } from "react-router-dom";
-import { Home, Activity, PlusSquare, Users, Settings, Calendar, Trophy } from "lucide-react";
+import { Home, Activity, Users, Settings, Calendar, Trophy, DollarSign } from "lucide-react";
 import { motion } from "framer-motion";
 import { cn } from "@/lib/utils";
 import { useAuth } from "@/contexts/AuthContext";
@@ -7,7 +7,7 @@ import { useAuth } from "@/contexts/AuthContext";
 const trainerItems = [
   { icon: Home, label: "Início", path: "/dashboard" },
   { icon: Users, label: "Alunos", path: "/students" },
-  { icon: PlusSquare, label: "Novo", path: "/create", primary: true },
+  { icon: DollarSign, label: "Financeiro", path: "/financial" },
   { icon: Trophy, label: "Comunidade", path: "/community" },
   { icon: Settings, label: "Perfil", path: "/settings" },
 ];
@@ -15,7 +15,7 @@ const trainerItems = [
 const studentItems = [
   { icon: Home, label: "Início", path: "/dashboard" },
   { icon: Activity, label: "Treinos", path: "/workouts" },
-  { icon: PlusSquare, label: "Check-in", path: "/checkin", primary: true },
+  { icon: Calendar, label: "Calendário", path: "/calendar" },
   { icon: Trophy, label: "Comunidade", path: "/community" },
   { icon: Settings, label: "Perfil", path: "/settings" },
 ];
@@ -36,34 +36,25 @@ export default function BottomNav() {
               to={item.path}
               className="flex flex-col items-center gap-1 relative"
             >
-              {item.primary ? (
-                <motion.div
-                  whileTap={{ scale: 0.9 }}
-                  className="w-10 h-10 rounded-xl bg-primary flex items-center justify-center -mt-3"
+              <motion.div
+                whileTap={{ scale: 0.9 }}
+                className="flex flex-col items-center gap-1"
+              >
+                <item.icon
+                  className={cn(
+                    "w-5 h-5 transition-colors duration-200",
+                    isActive ? "text-primary" : "text-muted-foreground"
+                  )}
+                />
+                <span
+                  className={cn(
+                    "text-[10px] font-medium transition-colors duration-200",
+                    isActive ? "text-primary" : "text-muted-foreground"
+                  )}
                 >
-                  <item.icon className="w-5 h-5 text-primary-foreground" />
-                </motion.div>
-              ) : (
-                <motion.div
-                  whileTap={{ scale: 0.9 }}
-                  className="flex flex-col items-center gap-1"
-                >
-                  <item.icon
-                    className={cn(
-                      "w-5 h-5 transition-colors duration-200",
-                      isActive ? "text-primary" : "text-muted-foreground"
-                    )}
-                  />
-                  <span
-                    className={cn(
-                      "text-[10px] font-medium transition-colors duration-200",
-                      isActive ? "text-primary" : "text-muted-foreground"
-                    )}
-                  >
-                    {item.label}
-                  </span>
-                </motion.div>
-              )}
+                  {item.label}
+                </span>
+              </motion.div>
             </Link>
           );
         })}
