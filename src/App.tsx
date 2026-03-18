@@ -53,7 +53,6 @@ function AuthRoute({ children }: { children: React.ReactNode }) {
 
 function AppRoutes() {
   const { profile } = useAuth();
-  const location = useLocation();
 
   return (
     <AnimatePresence mode="wait">
