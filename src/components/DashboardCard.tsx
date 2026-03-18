@@ -15,7 +15,7 @@ export default function DashboardCard({ title, value, subtitle, icon, accent, ch
   return (
     <div
       className={cn(
-        "bg-card border rounded-xl p-5 transition-colors",
+        "bg-card border rounded-xl p-5 transition-colors w-full max-w-full overflow-hidden",
         accent ? "border-primary/30" : "border-border",
         className
       )}
@@ -24,7 +24,7 @@ export default function DashboardCard({ title, value, subtitle, icon, accent, ch
         <div>
           <p className="text-xs uppercase tracking-wider font-semibold text-muted-foreground">{title}</p>
           {value && (
-            <p className="text-2xl font-display font-bold text-foreground mt-1 tabular-nums">{value}</p>
+            <p className="text-2xl font-display font-bold text-foreground mt-1 tabular-nums break-words">{value}</p>
           )}
           {subtitle && (
             <p className="text-sm text-muted-foreground mt-0.5">{subtitle}</p>

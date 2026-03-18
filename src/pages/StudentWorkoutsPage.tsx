@@ -150,7 +150,7 @@ export default function StudentWorkoutsPage() {
 
   return (
     <AppLayout>
-      <div className="p-4 lg:p-8 max-w-5xl mx-auto">
+      <div className="w-full max-w-full px-4 sm:px-6 lg:px-8 py-6 max-w-5xl mx-auto">
         <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="mb-6">
           <h1 className="text-2xl lg:text-3xl font-display font-bold text-foreground">Meus Treinos</h1>
           <p className="text-muted-foreground text-sm mt-1">Suas rotinas de treino.</p>
@@ -196,7 +196,7 @@ function RoutineWorkouts({ routine, onBack, onSelectWorkout }: { routine: Routin
   });
 
   return (
-    <div className="p-4 lg:p-8 max-w-5xl mx-auto">
+    <div className="w-full max-w-full px-4 sm:px-6 lg:px-8 py-6 max-w-5xl mx-auto">
       <button onClick={onBack} className="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground mb-4">← Voltar</button>
       <h2 className="text-xl font-display font-bold text-foreground mb-4">{routine.name}</h2>
       <div className="space-y-2">
@@ -284,7 +284,7 @@ function WorkoutExecution({ workout, onBack }: { workout: Workout; onBack: () =>
   });
 
   return (
-    <div className="p-4 lg:p-8 max-w-5xl mx-auto">
+    <div className="w-full max-w-full px-4 sm:px-6 lg:px-8 py-6 max-w-5xl mx-auto">
       {/* Sticky Rest Timer */}
       <AnimatePresence>
         {restTimer.isResting && (
@@ -472,7 +472,7 @@ function FeedbackModal({
         initial={{ scale: 0.95, opacity: 0 }}
         animate={{ scale: 1, opacity: 1 }}
         exit={{ scale: 0.95, opacity: 0 }}
-        className="bg-card border border-border rounded-xl p-6 w-full max-w-sm"
+        className="bg-card border border-border rounded-xl p-6 w-full max-w-sm max-h-[90vh] overflow-y-auto"
       >
         <div className="flex items-center justify-between mb-4">
           <h3 className="text-lg font-display font-bold text-foreground">Treino Concluído! 🎉</h3>

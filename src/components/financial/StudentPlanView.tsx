@@ -54,7 +54,7 @@ export default function StudentPlanView() {
   const isLoading = loadingPlan || loadingPayments;
 
   return (
-    <div className="p-4 lg:p-8 max-w-2xl mx-auto">
+    <div className="w-full max-w-full px-4 sm:px-6 lg:px-8 py-6 max-w-2xl mx-auto">
       <motion.div
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}

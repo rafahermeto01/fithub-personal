@@ -101,7 +101,7 @@ export default function StudentsPage() {
   if (selectedStudent) {
     return (
       <AppLayout>
-        <div className="p-4 lg:p-8 max-w-5xl mx-auto">
+        <div className="w-full max-w-full px-4 sm:px-6 lg:px-8 py-6 max-w-5xl mx-auto">
           <button
             onClick={() => setSelectedStudent(null)}
             className="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors mb-4"
@@ -117,7 +117,7 @@ export default function StudentsPage() {
 
   return (
     <AppLayout>
-      <div className="p-4 lg:p-8 max-w-5xl mx-auto">
+      <div className="w-full max-w-full px-4 sm:px-6 lg:px-8 py-6 max-w-5xl mx-auto">
         {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: 10 }}
@@ -154,7 +154,7 @@ export default function StudentsPage() {
         </motion.div>
 
         {/* Summary Cards */}
-        <div className="grid grid-cols-3 gap-3 mb-6">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-6 w-full">
           <DashboardCard
             title="Ativos"
             value={String(activeCount)}

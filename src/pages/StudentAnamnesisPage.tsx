@@ -49,7 +49,7 @@ export default function StudentAnamnesisPage() {
 
   return (
     <AppLayout>
-      <div className="p-4 lg:p-8 max-w-5xl mx-auto">
+      <div className="w-full max-w-full px-4 sm:px-6 lg:px-8 py-6 max-w-5xl mx-auto">
         <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="mb-6">
           <h1 className="text-2xl lg:text-3xl font-display font-bold text-foreground">Anamnese</h1>
           <p className="text-muted-foreground text-sm mt-1">Formulários enviados pelo seu personal.</p>
@@ -118,7 +118,7 @@ function AnamnesisForm({ response, onBack }: { response: any; onBack: () => void
   const inputClass = "w-full h-10 px-3 bg-secondary border border-border rounded-lg text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-primary";
 
   return (
-    <div className="p-4 lg:p-8 max-w-2xl mx-auto">
+    <div className="w-full max-w-full px-4 sm:px-6 lg:px-8 py-6 max-w-2xl mx-auto">
       <button onClick={onBack} className="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground mb-4">← Voltar</button>
       <h2 className="text-xl font-display font-bold text-foreground mb-1">{response.anamnesis_templates?.name || "Anamnese"}</h2>
       <p className="text-xs text-muted-foreground mb-6">Preencha todas as perguntas abaixo.</p>

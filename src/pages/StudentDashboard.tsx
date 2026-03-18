@@ -8,7 +8,7 @@ export default function StudentDashboard() {
 
   return (
     <PageTransition>
-      <div className="p-4 lg:p-8 max-w-5xl mx-auto">
+      <div className="w-full max-w-full px-4 sm:px-6 lg:px-8 py-6 max-w-5xl mx-auto">
         {/* Header */}
         <div className="mb-6">
           <h1 className="text-2xl lg:text-3xl font-display font-bold text-foreground">
