@@ -6,6 +6,7 @@ import { cn } from "@/lib/utils";
 import TrainerRoutineManager from "./TrainerRoutineManager";
 import AnamnesisManager from "./AnamnesisManager";
 import PhysicalAssessmentManager from "./PhysicalAssessmentManager";
+import StudentPlanAssigner from "./financial/StudentPlanAssigner";
 
 interface Student {
   id: string;
