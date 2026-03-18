@@ -212,7 +212,7 @@ function AboutTab() {
         </div>
         <div className="flex items-center justify-between py-3 border-b border-border">
           <span className="text-sm text-foreground">Plataforma</span>
-          <span className="text-sm text-muted-foreground">Lovable + Supabase</span>
+          <span className="text-sm text-muted-foreground">FitHub 1.01</span>
         </div>
         <div className="flex items-center justify-between py-3 border-b border-border">
           <span className="text-sm text-foreground">Contato</span>
