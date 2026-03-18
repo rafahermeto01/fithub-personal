@@ -196,7 +196,7 @@ function RoutineWorkouts({ routine, onBack, onSelectWorkout }: { routine: Routin
   });
 
   return (
-    <div className="p-4 lg:p-8 max-w-5xl mx-auto">
+    <div className="w-full max-w-full px-4 sm:px-6 lg:px-8 py-6 max-w-5xl mx-auto">
       <button onClick={onBack} className="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground mb-4">← Voltar</button>
       <h2 className="text-xl font-display font-bold text-foreground mb-4">{routine.name}</h2>
       <div className="space-y-2">
