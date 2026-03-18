@@ -101,7 +101,7 @@ export default function StudentsPage() {
   if (selectedStudent) {
     return (
       <AppLayout>
-        <div className="p-4 lg:p-8 max-w-5xl mx-auto">
+        <div className="w-full max-w-full px-4 sm:px-6 lg:px-8 py-6 max-w-5xl mx-auto">
           <button
             onClick={() => setSelectedStudent(null)}
             className="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors mb-4"
