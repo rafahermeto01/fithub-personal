@@ -33,34 +33,25 @@ export default function BottomNav() {
               to={item.path}
               className="flex flex-col items-center gap-1 relative"
             >
-              {item.primary ? (
-                <motion.div
-                  whileTap={{ scale: 0.9 }}
-                  className="w-10 h-10 rounded-xl bg-primary flex items-center justify-center -mt-3"
+              <motion.div
+                whileTap={{ scale: 0.9 }}
+                className="flex flex-col items-center gap-1"
+              >
+                <item.icon
+                  className={cn(
+                    "w-5 h-5 transition-colors duration-200",
+                    isActive ? "text-primary" : "text-muted-foreground"
+                  )}
+                />
+                <span
+                  className={cn(
+                    "text-[10px] font-medium transition-colors duration-200",
+                    isActive ? "text-primary" : "text-muted-foreground"
+                  )}
                 >
-                  <item.icon className="w-5 h-5 text-primary-foreground" />
-                </motion.div>
-              ) : (
-                <motion.div
-                  whileTap={{ scale: 0.9 }}
-                  className="flex flex-col items-center gap-1"
-                >
-                  <item.icon
-                    className={cn(
-                      "w-5 h-5 transition-colors duration-200",
-                      isActive ? "text-primary" : "text-muted-foreground"
-                    )}
-                  />
-                  <span
-                    className={cn(
-                      "text-[10px] font-medium transition-colors duration-200",
-                      isActive ? "text-primary" : "text-muted-foreground"
-                    )}
-                  >
-                    {item.label}
-                  </span>
-                </motion.div>
-              )}
+                  {item.label}
+                </span>
+              </motion.div>
             </Link>
           );
         })}

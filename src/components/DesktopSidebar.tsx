@@ -15,7 +15,7 @@ const trainerItems = [
   { icon: DollarSign, label: "Financeiro", path: "/financial" },
   { icon: Calendar, label: "Calendário", path: "/calendar" },
   { icon: Trophy, label: "Comunidade", path: "/community" },
-  { icon: PlusSquare, label: "Criar Treino", path: "/create" },
+  
   { icon: Settings, label: "Configurações", path: "/settings" },
 ];
 
