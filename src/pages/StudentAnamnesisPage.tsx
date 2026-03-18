@@ -49,7 +49,7 @@ export default function StudentAnamnesisPage() {
 
   return (
     <AppLayout>
-      <div className="p-4 lg:p-8 max-w-5xl mx-auto">
+      <div className="w-full max-w-full px-4 sm:px-6 lg:px-8 py-6 max-w-5xl mx-auto">
         <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="mb-6">
           <h1 className="text-2xl lg:text-3xl font-display font-bold text-foreground">Anamnese</h1>
           <p className="text-muted-foreground text-sm mt-1">Formulários enviados pelo seu personal.</p>
