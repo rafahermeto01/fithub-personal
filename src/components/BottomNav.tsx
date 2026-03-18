@@ -1,5 +1,8 @@
 import { Link, useLocation } from "react-router-dom";
 import { Home, Activity, Users, Settings, Calendar, Trophy, DollarSign } from "lucide-react";
+import { motion } from "framer-motion";
+import { cn } from "@/lib/utils";
+import { useAuth } from "@/contexts/AuthContext";
 
 const trainerItems = [
   { icon: Home, label: "Início", path: "/dashboard" },
