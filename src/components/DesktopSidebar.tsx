@@ -4,6 +4,7 @@ import logo from "@/assets/logo.png";
 import { cn } from "@/lib/utils";
 import { useAuth } from "@/contexts/AuthContext";
 import { motion } from "framer-motion";
+import { ThemeToggle } from "./ThemeToggle";
 
 const SUPER_ADMIN_EMAIL = "rafahermeto@hotmail.com";
 
@@ -40,9 +41,12 @@ export default function DesktopSidebar() {
   return (
     <aside className="hidden lg:flex flex-col w-60 min-h-screen bg-card border-r border-border p-4">
       {/* Logo */}
-      <div className="flex items-center gap-3 mb-8 px-2">
-        <img src={logo} alt="FitHub logo" className="w-9 h-9 rounded-lg object-cover" />
-        <span className="text-lg font-display font-bold text-foreground tracking-tight">FitHub</span>
+      <div className="flex items-center justify-between mb-8 px-2">
+        <div className="flex items-center gap-3">
+          <img src={logo} alt="FitHub logo" className="w-9 h-9 rounded-lg object-cover" />
+          <span className="text-lg font-display font-bold text-foreground tracking-tight">FitHub</span>
+        </div>
+        <ThemeToggle />
       </div>
 
       {/* Role Badge */}
