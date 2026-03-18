@@ -55,23 +55,22 @@ function AppRoutes() {
   const { profile } = useAuth();
 
   return (
-    <AnimatePresence mode="wait">
-      <Routes>
-        <Route path="/" element={<Navigate to="/dashboard" replace />} />
-        <Route path="/auth" element={<AuthRoute><Auth /></AuthRoute>} />
-        <Route path="/dashboard" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
-        <Route path="/students" element={<ProtectedRoute><StudentsPage /></ProtectedRoute>} />
-        <Route path="/workouts" element={<ProtectedRoute>{profile?.role === "student" ? <StudentWorkoutsPage /> : <Placeholder />}</ProtectedRoute>} />
-        <Route path="/create" element={<ProtectedRoute><Placeholder /></ProtectedRoute>} />
-        <Route path="/checkin" element={<ProtectedRoute>{profile?.role === "student" ? <StudentAnamnesisPage /> : <Placeholder />}</ProtectedRoute>} />
-        <Route path="/calendar" element={<ProtectedRoute><CalendarPage /></ProtectedRoute>} />
-        <Route path="/community" element={<ProtectedRoute><CommunityPage /></ProtectedRoute>} />
-        <Route path="/financial" element={<ProtectedRoute><FinancialPage /></ProtectedRoute>} />
-        <Route path="/admin/exercises" element={<ProtectedRoute><ExerciseLibraryPage /></ProtectedRoute>} />
-        <Route path="/progress" element={<ProtectedRoute><Placeholder /></ProtectedRoute>} />
-        <Route path="/settings" element={<ProtectedRoute><SettingsPage /></ProtectedRoute>} />
-        <Route path="*" element={<NotFound />} />
-      </Routes>
+    <Routes>
+      <Route path="/" element={<Navigate to="/dashboard" replace />} />
+      <Route path="/auth" element={<AuthRoute><Auth /></AuthRoute>} />
+      <Route path="/dashboard" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
+      <Route path="/students" element={<ProtectedRoute><StudentsPage /></ProtectedRoute>} />
+      <Route path="/workouts" element={<ProtectedRoute>{profile?.role === "student" ? <StudentWorkoutsPage /> : <Placeholder />}</ProtectedRoute>} />
+      <Route path="/create" element={<ProtectedRoute><Placeholder /></ProtectedRoute>} />
+      <Route path="/checkin" element={<ProtectedRoute>{profile?.role === "student" ? <StudentAnamnesisPage /> : <Placeholder />}</ProtectedRoute>} />
+      <Route path="/calendar" element={<ProtectedRoute><CalendarPage /></ProtectedRoute>} />
+      <Route path="/community" element={<ProtectedRoute><CommunityPage /></ProtectedRoute>} />
+      <Route path="/financial" element={<ProtectedRoute><FinancialPage /></ProtectedRoute>} />
+      <Route path="/admin/exercises" element={<ProtectedRoute><ExerciseLibraryPage /></ProtectedRoute>} />
+      <Route path="/progress" element={<ProtectedRoute><Placeholder /></ProtectedRoute>} />
+      <Route path="/settings" element={<ProtectedRoute><SettingsPage /></ProtectedRoute>} />
+      <Route path="*" element={<NotFound />} />
+    </Routes>
   );
 }
 
