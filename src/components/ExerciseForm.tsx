@@ -1,15 +1,18 @@
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { Search, ChevronDown, X, Library } from "lucide-react";
+import { Search, X, Library } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Exercise } from "@/types/workout";
 import { supabase } from "@/integrations/supabase/client";
+import { useAuth } from "@/contexts/AuthContext";
 
 interface LibraryExercise {
   id: string;
   name: string;
   muscle_group: string;
+  equipment: string | null;
   video_url: string | null;
+  source: "global" | "custom";
 }
 
 interface Props {
@@ -20,6 +23,7 @@ interface Props {
 }
 
 export default function ExerciseForm({ exercise, onSave, onCancel, mode }: Props) {
+  const { user } = useAuth();
   const [name, setName] = useState(exercise?.name || "");
   const [sets, setSets] = useState(exercise?.sets || 3);
   const [reps, setReps] = useState(exercise?.reps || "12");
@@ -31,26 +35,45 @@ export default function ExerciseForm({ exercise, onSave, onCancel, mode }: Props
   const [librarySearch, setLibrarySearch] = useState("");
   const [filterGroup, setFilterGroup] = useState("");
 
-  const { data: libraryExercises = [] } = useQuery({
+  // Fetch global exercises
+  const { data: globalExercises = [] } = useQuery({
     queryKey: ["exercise-library"],
     queryFn: async () => {
       const { data, error } = await supabase
         .from("exercise_library")
-        .select("*")
+        .select("id, name, muscle_group, equipment, video_url")
         .order("muscle_group")
         .order("name");
       if (error) throw error;
-      return data as LibraryExercise[];
+      return (data as any[]).map((e) => ({ ...e, source: "global" as const }));
     },
   });
 
-  const filteredLibrary = libraryExercises.filter((ex) => {
+  // Fetch custom exercises
+  const { data: customExercises = [] } = useQuery({
+    queryKey: ["custom-exercises", user?.id],
+    enabled: !!user,
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from("custom_exercises")
+        .select("id, name, muscle_group, equipment, video_url")
+        .eq("trainer_id", user!.id)
+        .order("muscle_group")
+        .order("name");
+      if (error) throw error;
+      return (data as any[]).map((e) => ({ ...e, source: "custom" as const }));
+    },
+  });
+
+  const allExercises: LibraryExercise[] = [...globalExercises, ...customExercises];
+
+  const filteredLibrary = allExercises.filter((ex) => {
     const matchSearch = !librarySearch || ex.name.toLowerCase().includes(librarySearch.toLowerCase());
     const matchGroup = !filterGroup || ex.muscle_group === filterGroup;
     return matchSearch && matchGroup;
   });
 
-  const muscleGroups = [...new Set(libraryExercises.map((e) => e.muscle_group))].sort();
+  const muscleGroups = [...new Set(allExercises.map((e) => e.muscle_group))].sort();
 
   const selectFromLibrary = (ex: LibraryExercise) => {
     setName(ex.name);
@@ -139,19 +162,20 @@ export default function ExerciseForm({ exercise, onSave, onCancel, mode }: Props
                   {muscleGroups.map((g) => <option key={g} value={g}>{g}</option>)}
                 </select>
               </div>
-              <div className="max-h-40 overflow-y-auto space-y-0.5">
+              <div className="max-h-48 overflow-y-auto space-y-0.5">
                 {filteredLibrary.length === 0 ? (
                   <p className="text-xs text-muted-foreground text-center py-3">Nenhum exercício encontrado.</p>
                 ) : (
                   filteredLibrary.map((ex) => (
                     <button
-                      key={ex.id}
+                      key={`${ex.source}-${ex.id}`}
                       type="button"
                       onClick={() => selectFromLibrary(ex)}
                       className="w-full flex items-center gap-2 px-2 py-1.5 rounded-md text-left hover:bg-background transition-colors"
                     >
                       <span className="text-xs font-medium text-foreground flex-1 truncate">{ex.name}</span>
-                      <span className="text-[10px] text-muted-foreground shrink-0">{ex.muscle_group}</span>
+                      <span className="text-[10px] text-muted-foreground shrink-0">{ex.equipment || ex.muscle_group}</span>
+                      {ex.source === "custom" && <span className="text-[9px] bg-primary/10 text-primary px-1.5 py-0.5 rounded-full shrink-0">Meu</span>}
                     </button>
                   ))
                 )}
@@ -178,6 +202,11 @@ export default function ExerciseForm({ exercise, onSave, onCancel, mode }: Props
           <label className={labelClass}>Descanso (s)</label>
           <input type="number" value={restSeconds} onChange={(e) => setRestSeconds(parseInt(e.target.value) || 0)} min={0} className={inputClass} />
         </div>
+      </div>
+
+      <div>
+        <label className={labelClass}>Vídeo (URL)</label>
+        <input type="url" value={videoUrl} onChange={(e) => setVideoUrl(e.target.value)} placeholder="https://youtube.com/watch?v=..." className={inputClass} />
       </div>
 
       <div>
