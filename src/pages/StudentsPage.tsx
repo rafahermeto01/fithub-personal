@@ -117,7 +117,7 @@ export default function StudentsPage() {
 
   return (
     <AppLayout>
-      <div className="p-4 lg:p-8 max-w-5xl mx-auto">
+      <div className="w-full max-w-full px-4 sm:px-6 lg:px-8 py-6 max-w-5xl mx-auto">
         {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: 10 }}
