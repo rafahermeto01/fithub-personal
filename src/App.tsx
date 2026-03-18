@@ -12,6 +12,7 @@ import StudentAnamnesisPage from "./pages/StudentAnamnesisPage";
 import CalendarPage from "./pages/CalendarPage";
 import CommunityPage from "./pages/CommunityPage";
 import ExerciseLibraryPage from "./pages/ExerciseLibraryPage";
+import FinancialPage from "./pages/FinancialPage";
 import Placeholder from "./pages/Placeholder";
 import NotFound from "./pages/NotFound";
 
@@ -60,6 +61,7 @@ function AppRoutes() {
       <Route path="/checkin" element={<ProtectedRoute>{profile?.role === "student" ? <StudentAnamnesisPage /> : <Placeholder />}</ProtectedRoute>} />
       <Route path="/calendar" element={<ProtectedRoute><CalendarPage /></ProtectedRoute>} />
       <Route path="/community" element={<ProtectedRoute><CommunityPage /></ProtectedRoute>} />
+      <Route path="/financial" element={<ProtectedRoute><FinancialPage /></ProtectedRoute>} />
       <Route path="/admin/exercises" element={<ProtectedRoute><ExerciseLibraryPage /></ProtectedRoute>} />
       <Route path="/progress" element={<ProtectedRoute><Placeholder /></ProtectedRoute>} />
       <Route path="/settings" element={<ProtectedRoute><Placeholder /></ProtectedRoute>} />

@@ -6,6 +6,7 @@ import { cn } from "@/lib/utils";
 import TrainerRoutineManager from "./TrainerRoutineManager";
 import AnamnesisManager from "./AnamnesisManager";
 import PhysicalAssessmentManager from "./PhysicalAssessmentManager";
+import StudentPlanAssigner from "./financial/StudentPlanAssigner";
 
 interface Student {
   id: string;
@@ -94,10 +95,7 @@ export default function StudentProfile({ student }: { student: Student }) {
         )}
 
         {activeTab === "pagamentos" && (
-          <div className="flex flex-col items-center justify-center py-8">
-            <CreditCard className="w-6 h-6 text-muted-foreground mb-2" />
-            <p className="text-sm text-muted-foreground">Pagamentos serão implementados em breve.</p>
-          </div>
+          <StudentPlanAssigner studentId={student.id} studentName={student.full_name || "Aluno"} />
         )}
       </div>
     </div>
