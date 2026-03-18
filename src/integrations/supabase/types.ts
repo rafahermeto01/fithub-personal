@@ -336,28 +336,78 @@ export type Database = {
           },
         ]
       }
-      exercise_library: {
+      custom_exercises: {
         Row: {
           created_at: string
+          equipment: string | null
           id: string
           muscle_group: string
           name: string
+          thumbnail_url: string | null
+          trainer_id: string
           updated_at: string
           video_url: string | null
         }
         Insert: {
           created_at?: string
+          equipment?: string | null
           id?: string
           muscle_group: string
           name: string
+          thumbnail_url?: string | null
+          trainer_id: string
           updated_at?: string
           video_url?: string | null
         }
         Update: {
           created_at?: string
+          equipment?: string | null
           id?: string
           muscle_group?: string
           name?: string
+          thumbnail_url?: string | null
+          trainer_id?: string
+          updated_at?: string
+          video_url?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "custom_exercises_trainer_id_fkey"
+            columns: ["trainer_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      exercise_library: {
+        Row: {
+          created_at: string
+          equipment: string | null
+          id: string
+          muscle_group: string
+          name: string
+          thumbnail_url: string | null
+          updated_at: string
+          video_url: string | null
+        }
+        Insert: {
+          created_at?: string
+          equipment?: string | null
+          id?: string
+          muscle_group: string
+          name: string
+          thumbnail_url?: string | null
+          updated_at?: string
+          video_url?: string | null
+        }
+        Update: {
+          created_at?: string
+          equipment?: string | null
+          id?: string
+          muscle_group?: string
+          name?: string
+          thumbnail_url?: string | null
           updated_at?: string
           video_url?: string | null
         }
