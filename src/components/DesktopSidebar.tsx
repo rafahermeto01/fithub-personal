@@ -11,6 +11,7 @@ const trainerItems = [
   { icon: Home, label: "Dashboard", path: "/dashboard" },
   { icon: Users, label: "Alunos", path: "/students" },
   { icon: Activity, label: "Treinos", path: "/workouts" },
+  { icon: DollarSign, label: "Financeiro", path: "/financial" },
   { icon: Calendar, label: "Calendário", path: "/calendar" },
   { icon: Trophy, label: "Comunidade", path: "/community" },
   { icon: PlusSquare, label: "Criar Treino", path: "/create" },
