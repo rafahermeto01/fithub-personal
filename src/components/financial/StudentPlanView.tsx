@@ -1,0 +1,135 @@
+import { useQuery } from "@tanstack/react-query";
+import { supabase } from "@/integrations/supabase/client";
+import { useAuth } from "@/contexts/AuthContext";
+import { motion } from "framer-motion";
+import { CreditCard, CheckCircle, Clock, AlertTriangle, Package } from "lucide-react";
+import { Badge } from "@/components/ui/badge";
+import { cn } from "@/lib/utils";
+
+const PERIODICITY_LABELS: Record<string, string> = {
+  monthly: "Mensal",
+  quarterly: "Trimestral",
+  semiannual: "Semestral",
+  annual: "Anual",
+};
+
+const statusConfig: Record<string, { label: string; icon: any; className: string }> = {
+  paid: { label: "Pago", icon: CheckCircle, className: "bg-primary/10 text-primary" },
+  pending: { label: "Pendente", icon: Clock, className: "bg-yellow-500/10 text-yellow-600" },
+  overdue: { label: "Atrasado", icon: AlertTriangle, className: "bg-destructive/10 text-destructive" },
+};
+
+export default function StudentPlanView() {
+  const { user } = useAuth();
+
+  const { data: studentPlan, isLoading: loadingPlan } = useQuery({
+    queryKey: ["my-plan", user?.id],
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from("student_plans")
+        .select("*, plans(*)")
+        .eq("student_id", user!.id)
+        .eq("status", "active")
+        .maybeSingle();
+      if (error) throw error;
+      return data;
+    },
+    enabled: !!user,
+  });
+
+  const { data: payments = [], isLoading: loadingPayments } = useQuery({
+    queryKey: ["my-payments", user?.id],
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from("payments")
+        .select("*")
+        .eq("student_id", user!.id)
+        .order("due_date", { ascending: false });
+      if (error) throw error;
+      return data || [];
+    },
+    enabled: !!user,
+  });
+
+  const isLoading = loadingPlan || loadingPayments;
+
+  return (
+    <div className="p-4 lg:p-8 max-w-2xl mx-auto">
+      <motion.div
+        initial={{ opacity: 0, y: 10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.3 }}
+        className="mb-6"
+      >
+        <h1 className="text-2xl lg:text-3xl font-display font-bold text-foreground">Meu Plano</h1>
+        <p className="text-muted-foreground text-sm mt-1">Veja seu plano e histórico de pagamentos.</p>
+      </motion.div>
+
+      {isLoading ? (
+        <div className="space-y-3">{[1, 2, 3].map((i) => <div key={i} className="h-20 bg-muted rounded-lg animate-pulse" />)}</div>
+      ) : !studentPlan ? (
+        <div className="bg-card border border-border rounded-xl p-8 flex flex-col items-center justify-center">
+          <Package className="w-8 h-8 text-muted-foreground mb-3" />
+          <p className="text-sm text-muted-foreground">Nenhum plano ativo. Fale com seu personal.</p>
+        </div>
+      ) : (
+        <>
+          {/* Plan Card */}
+          <div className="bg-card border border-primary/30 rounded-xl p-5 mb-6">
+            <div className="flex items-start justify-between">
+              <div>
+                <p className="text-xs uppercase tracking-wider font-semibold text-muted-foreground">Plano Ativo</p>
+                <h2 className="text-xl font-display font-bold text-foreground mt-1">{(studentPlan.plans as any)?.name}</h2>
+                <div className="flex items-center gap-2 mt-2">
+                  <span className="text-lg font-bold text-primary">R$ {Number((studentPlan.plans as any)?.price).toFixed(2)}</span>
+                  <Badge variant="secondary" className="text-[10px]">
+                    {PERIODICITY_LABELS[(studentPlan.plans as any)?.periodicity] || (studentPlan.plans as any)?.periodicity}
+                  </Badge>
+                </div>
+                {(studentPlan.plans as any)?.description && (
+                  <p className="text-xs text-muted-foreground mt-2">{(studentPlan.plans as any).description}</p>
+                )}
+              </div>
+              <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center">
+                <CreditCard className="w-5 h-5 text-primary" />
+              </div>
+            </div>
+            <p className="text-[10px] text-muted-foreground mt-3">
+              Desde {new Date(studentPlan.start_date).toLocaleDateString("pt-BR")}
+            </p>
+          </div>
+
+          {/* Payment History */}
+          <h3 className="text-sm font-semibold text-foreground mb-3">Histórico de Pagamentos</h3>
+          {payments.length === 0 ? (
+            <div className="flex items-center justify-center py-8">
+              <p className="text-sm text-muted-foreground">Nenhum pagamento registrado.</p>
+            </div>
+          ) : (
+            <div className="space-y-2">
+              {payments.map((p: any) => {
+                const cfg = statusConfig[p.status] || statusConfig.pending;
+                const StatusIcon = cfg.icon;
+                return (
+                  <div key={p.id} className="bg-card border border-border rounded-lg p-4 flex items-center justify-between">
+                    <div>
+                      <p className="text-sm font-medium text-foreground tabular-nums">R$ {Number(p.amount).toFixed(2)}</p>
+                      <p className="text-xs text-muted-foreground">
+                        Venc. {new Date(p.due_date).toLocaleDateString("pt-BR")}
+                        {p.paid_at && ` · Pago em ${new Date(p.paid_at).toLocaleDateString("pt-BR")}`}
+                      </p>
+                    </div>
+                    <Badge variant="secondary" className={cn("text-[10px] gap-1", cfg.className)}>
+                      <StatusIcon className="w-3 h-3" />
+                      {cfg.label}
+                    </Badge>
+                  </div>
+                );
+              })}
+            </div>
+          )}
+        </>
+      )}
+    </div>
+  );
+}
