@@ -71,7 +71,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       password,
       options: {
         data: metadata,
-        emailRedirectTo: window.location.origin,
+        emailRedirectTo: window.location.origin.includes('localhost')
+          ? 'https://fithub-personal.lovable.app'
+          : window.location.origin,
       },
     });
     if (error) throw error;
