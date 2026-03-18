@@ -1,5 +1,5 @@
 import { Link, useLocation } from "react-router-dom";
-import { Home, Activity, PlusSquare, Users, Settings, LogOut, Calendar, Trophy, Library } from "lucide-react";
+import { Home, Activity, PlusSquare, Users, Settings, LogOut, Calendar, Trophy, Library, DollarSign, CreditCard } from "lucide-react";
 import logo from "@/assets/logo.png";
 import { cn } from "@/lib/utils";
 import { useAuth } from "@/contexts/AuthContext";
