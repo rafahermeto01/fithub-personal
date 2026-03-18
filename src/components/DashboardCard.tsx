@@ -15,7 +15,7 @@ export default function DashboardCard({ title, value, subtitle, icon, accent, ch
   return (
     <div
       className={cn(
-        "bg-card border rounded-xl p-5 transition-colors",
+        "bg-card border rounded-xl p-5 transition-colors w-full max-w-full overflow-hidden",
         accent ? "border-primary/30" : "border-border",
         className
       )}
