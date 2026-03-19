@@ -65,10 +65,12 @@ const normalizeMuscleGroup = (value?: string | null) => {
 
 const mapGlobalExercise = (exercise: any): LibraryExercise => {
   const primaryTarget = Array.isArray(exercise.target_muscles) ? exercise.target_muscles[0] : null;
+  const displayName = exercise.name_pt && !exercise.name_pt.startsWith("[REVISAR]") ? exercise.name_pt : exercise.name;
 
   return {
     id: exercise.id,
-    name: exercise.name_pt || exercise.name,
+    name: displayName,
+    name_en: exercise.name,
     muscle_group: normalizeMuscleGroup(primaryTarget || exercise.category),
     equipment: exercise.category || null,
     video_url:
