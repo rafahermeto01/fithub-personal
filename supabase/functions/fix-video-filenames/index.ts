@@ -60,11 +60,12 @@ Deno.serve(async (req) => {
     const promises = batch.map((ex) => {
       const slug = toSlug(ex.name);
       const category = ex.category ? formatCategory(ex.category.trim()) : "Bodyweight";
+      const base = "https://api.musclewiki.com/stream/videos/branded/";
 
-      const video_front_male = `male-${category}-${slug}-front.mp4`;
-      const video_side_male = `male-${category}-${slug}-side.mp4`;
-      const video_front_female = `female-${category}-${slug}-front.mp4`;
-      const video_side_female = `female-${category}-${slug}-side.mp4`;
+      const video_front_male = `${base}male-${category}-${slug}-front.mp4`;
+      const video_side_male = `${base}male-${category}-${slug}-side.mp4`;
+      const video_front_female = `${base}female-${category}-${slug}-front.mp4`;
+      const video_side_female = `${base}female-${category}-${slug}-side.mp4`;
 
       console.log(`${ex.name} → ${video_front_male}`);
 
