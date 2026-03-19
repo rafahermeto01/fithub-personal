@@ -10,7 +10,58 @@ import { cn } from "@/lib/utils";
 import { useToast } from "@/hooks/use-toast";
 import { getVideoSrc } from "@/lib/video-utils";
 
-function formatTime(seconds: number): string {
+// ─── Exercise Video Player ──────────────────────────────────────────
+function ExerciseVideoPlayer({ video, exerciseName }: { video: { type: "mp4" | "youtube" | null; src: string | null }; exerciseName: string }) {
+  const [hasError, setHasError] = useState(false);
+
+  if (!video.src || !video.type) return null;
+
+  if (hasError) {
+    return (
+      <div className="aspect-video rounded-lg bg-secondary flex flex-col items-center justify-center gap-3 p-4">
+        <p className="text-xs text-muted-foreground text-center">Não foi possível carregar o vídeo</p>
+        <a
+          href={`https://www.youtube.com/results?search_query=${encodeURIComponent(exerciseName + " exercise")}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="flex items-center gap-1.5 text-xs text-primary hover:underline"
+        >
+          <ExternalLink className="w-3.5 h-3.5" />
+          Ver demonstração no YouTube
+        </a>
+      </div>
+    );
+  }
+
+  if (video.type === "youtube") {
+    return (
+      <div className="aspect-video rounded-lg overflow-hidden bg-secondary">
+        <iframe src={video.src} className="w-full h-full" allowFullScreen title={exerciseName} />
+      </div>
+    );
+  }
+
+  return (
+    <div className="aspect-video rounded-lg overflow-hidden bg-black">
+      <video
+        src={video.src}
+        controls
+        autoPlay
+        loop
+        playsInline
+        crossOrigin="anonymous"
+        className="w-full h-full"
+        onError={() => {
+          console.error("Video failed to load:", video.src);
+          setHasError(true);
+        }}
+      >
+        Seu navegador não suporta reprodução de vídeo.
+      </video>
+    </div>
+  );
+}
+
   const h = Math.floor(seconds / 3600);
   const m = Math.floor((seconds % 3600) / 60);
   const s = seconds % 60;
