@@ -1,1 +1,7 @@
 project_id = "mlwakqayzmopgvmvriub"
+
+[functions.import-exercises]
+verify_jwt = false
+
+[functions.proxy-exercise-video]
+verify_jwt = false
