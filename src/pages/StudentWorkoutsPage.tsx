@@ -352,6 +352,7 @@ function WorkoutExecution({ workout, onBack }: { workout: Workout; onBack: () =>
           const exerciseLogs = logs.filter((l) => l.exercise_id === exercise.id);
           const completedSets = exerciseLogs.filter((l) => l.completed).length;
           const embedUrl = exercise.video_url ? getYouTubeEmbedUrl(exercise.video_url) : null;
+          const directVideoUrl = exercise.video_url && !embedUrl ? exercise.video_url : null;
 
           return (
             <div key={exercise.id} className="bg-card border border-border rounded-xl overflow-hidden">
@@ -372,9 +373,21 @@ function WorkoutExecution({ workout, onBack }: { workout: Workout; onBack: () =>
                 {isExpanded && (
                   <motion.div initial={{ height: 0 }} animate={{ height: "auto" }} exit={{ height: 0 }} className="overflow-hidden">
                     <div className="px-4 pb-4 space-y-3">
-                      {embedUrl && (
+                      {(embedUrl || directVideoUrl) && (
                         <div className="aspect-video rounded-lg overflow-hidden bg-secondary">
-                          <iframe src={embedUrl} className="w-full h-full" allowFullScreen title={exercise.name} />
+                          {embedUrl ? (
+                            <iframe src={embedUrl} className="w-full h-full" allowFullScreen title={exercise.name} />
+                          ) : (
+                            <video
+                              src={directVideoUrl ?? undefined}
+                              className="w-full h-full"
+                              controls
+                              playsInline
+                              preload="metadata"
+                            >
+                              Seu navegador não suporta reprodução de vídeo.
+                            </video>
+                          )}
                         </div>
                       )}
                       {exercise.notes && (
