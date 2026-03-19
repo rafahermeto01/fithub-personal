@@ -247,7 +247,8 @@ export default function ExerciseLibraryPage() {
   };
 
   const filtered = exercises.filter((ex) => {
-    const matchSearch = !search || ex.name.toLowerCase().includes(search.toLowerCase());
+    const q = search.toLowerCase();
+    const matchSearch = !search || ex.name.toLowerCase().includes(q) || ex.name_en.toLowerCase().includes(q);
     const matchGroup = !filterGroup || ex.muscle_group === filterGroup;
     return matchSearch && matchGroup;
   });
