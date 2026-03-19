@@ -23,6 +23,9 @@ export default function ExerciseTranslationManager() {
 
   const { data: exercises = [], isLoading } = useQuery({
     queryKey: ["exercise-translations"],
+    staleTime: 0,
+    gcTime: 0,
+    refetchOnMount: "always",
     queryFn: async () => {
       const { data, error } = await supabase
         .from("exercise_library")
