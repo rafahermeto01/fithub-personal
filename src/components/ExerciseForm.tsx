@@ -76,7 +76,8 @@ export default function ExerciseForm({ exercise, onSave, onCancel, mode }: Props
   const allExercises: LibraryExercise[] = [...globalExercises, ...customExercises];
 
   const filteredLibrary = allExercises.filter((ex) => {
-    const matchSearch = !librarySearch || ex.name.toLowerCase().includes(librarySearch.toLowerCase());
+    const q = librarySearch.toLowerCase();
+    const matchSearch = !librarySearch || ex.name.toLowerCase().includes(q) || (ex.name_pt && ex.name_pt.toLowerCase().includes(q));
     const matchGroup = !filterGroup || ex.muscle_group === filterGroup;
     return matchSearch && matchGroup;
   });
