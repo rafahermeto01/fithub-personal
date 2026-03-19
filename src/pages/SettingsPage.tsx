@@ -13,17 +13,22 @@ import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 import ExerciseTranslationManager from "@/components/ExerciseTranslationManager";
 
-const tabs = [
-  { id: "profile", label: "Perfil", icon: User },
-  { id: "security", label: "Segurança", icon: Shield },
-  { id: "translations", label: "Traduções", icon: Languages },
-  { id: "about", label: "Sobre", icon: Info },
-] as const;
+const SUPER_ADMIN_EMAIL = "rafahermeto@hotmail.com";
 
-type TabId = (typeof tabs)[number]["id"];
+const baseTabs = [
+  { id: "profile" as const, label: "Perfil", icon: User },
+  { id: "security" as const, label: "Segurança", icon: Shield },
+  { id: "about" as const, label: "Sobre", icon: Info },
+];
+
+const translationsTab = { id: "translations" as const, label: "Traduções", icon: Languages };
+
+type TabId = "profile" | "security" | "about" | "translations";
 
 export default function SettingsPage() {
   const { profile, user, signOut } = useAuth();
+  const isSuperAdmin = user?.email === SUPER_ADMIN_EMAIL;
+  const tabs = isSuperAdmin ? [...baseTabs, translationsTab] : baseTabs;
   const [activeTab, setActiveTab] = useState<TabId>("profile");
 
   return (
