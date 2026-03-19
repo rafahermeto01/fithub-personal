@@ -450,7 +450,7 @@ function WorkoutExecution({ workout, onBack }: { workout: Workout; onBack: () =>
                 {isExpanded && (
                   <motion.div initial={{ height: 0 }} animate={{ height: "auto" }} exit={{ height: 0 }} className="overflow-hidden">
                     <div className="px-4 pb-4 space-y-3">
-                      <ExerciseVideoPlayer video={video} exerciseName={exercise.name} />
+                      <ExerciseVideoModal video={video} exerciseName={exercise.name} />
                       {exercise.notes && (
                         <div className="flex items-start gap-2 p-2 bg-secondary/50 rounded-lg">
                           <MessageSquare className="w-3.5 h-3.5 text-muted-foreground mt-0.5 flex-shrink-0" />
