@@ -53,6 +53,10 @@ interface LibraryExercise {
   muscle_group: string;
   equipment: string | null;
   video_url: string | null;
+  video_front_male: string | null;
+  video_side_male: string | null;
+  video_front_female: string | null;
+  video_side_female: string | null;
   thumbnail_url: string | null;
   created_at: string;
   is_custom?: boolean;
