@@ -371,6 +371,7 @@ export default function ExerciseLibraryPage() {
                       <div className="flex-1 min-w-0">
                         <p className="text-sm font-medium text-foreground truncate">{ex.name}</p>
                         <div className="flex items-center gap-2">
+                          {ex.name !== ex.name_en && <span className="text-[10px] text-muted-foreground truncate">{ex.name_en}</span>}
                           {ex.equipment && <span className="text-[10px] text-muted-foreground truncate">{ex.equipment}</span>}
                           {ex.video_url && <span className="text-[10px] text-primary">📹 Vídeo</span>}
                         </div>
