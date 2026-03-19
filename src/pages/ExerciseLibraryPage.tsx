@@ -156,7 +156,7 @@ export default function ExerciseLibraryPage() {
         .order("muscle_group")
         .order("name");
       if (error) throw error;
-      return (data as any[]).map((e) => ({ ...e, name_en: e.name, is_custom: true })) as LibraryExercise[];
+      return (data as any[]).map((e) => ({ ...e, name_en: e.name, is_custom: true, video_front_male: null, video_side_male: null, video_front_female: null, video_side_female: null })) as LibraryExercise[];
     },
   });
 
