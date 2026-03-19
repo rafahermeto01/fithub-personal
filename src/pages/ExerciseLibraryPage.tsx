@@ -125,6 +125,9 @@ export default function ExerciseLibraryPage() {
       if (error) throw error;
       return (data as any[]).map(mapGlobalExercise);
     },
+    staleTime: 0,
+    gcTime: 0,
+    refetchOnMount: "always",
   });
 
   // Custom exercises (trainer only)

@@ -39,6 +39,9 @@ export default function ExerciseForm({ exercise, onSave, onCancel, mode }: Props
   // Fetch global exercises
   const { data: globalExercises = [] } = useQuery({
     queryKey: ["exercise-library"],
+    staleTime: 0,
+    gcTime: 0,
+    refetchOnMount: "always",
     queryFn: async () => {
       const { data, error } = await supabase
         .from("exercise_library")
