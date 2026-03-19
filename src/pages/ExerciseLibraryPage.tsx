@@ -110,6 +110,7 @@ export default function ExerciseLibraryPage() {
   const [formVideo, setFormVideo] = useState("");
   const [formThumbnail, setFormThumbnail] = useState("");
   const [tab, setTab] = useState<"global" | "custom">("global");
+  const [collapsedGroups, setCollapsedGroups] = useState<Record<string, boolean>>({});
 
   const isTrainer = profile?.role === "trainer";
 
