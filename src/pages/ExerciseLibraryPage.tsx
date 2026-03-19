@@ -129,7 +129,7 @@ export default function ExerciseLibraryPage() {
         .order("muscle_group")
         .order("name");
       if (error) throw error;
-      return (data as any[]).map((e) => ({ ...e, is_custom: true })) as LibraryExercise[];
+      return (data as any[]).map((e) => ({ ...e, name_en: e.name, is_custom: true })) as LibraryExercise[];
     },
   });
 
