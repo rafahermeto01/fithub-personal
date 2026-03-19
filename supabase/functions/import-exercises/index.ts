@@ -3,8 +3,17 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Headers":
-    "authorization, x-client-info, apikey, content-type",
+    "authorization, x-client-info, apikey, content-type, x-supabase-client-platform, x-supabase-client-platform-version, x-supabase-client-runtime, x-supabase-client-runtime-version",
 };
+
+async function fetchWithRetry(url: string, headers: Record<string, string>, retries = 2): Promise<Response> {
+  for (let i = 0; i <= retries; i++) {
+    const res = await fetch(url, { headers });
+    if (res.ok || i === retries) return res;
+    await new Promise((r) => setTimeout(r, 500 * (i + 1)));
+  }
+  throw new Error("Unreachable");
+}
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") {
@@ -25,112 +34,135 @@ Deno.serve(async (req) => {
     const supabase = createClient(supabaseUrl, supabaseServiceKey);
 
     const url = new URL(req.url);
-    const pageSize = parseInt(url.searchParams.get("page_size") || "100");
-    const maxTotal = parseInt(url.searchParams.get("max") || "200");
+    const pageSize = parseInt(url.searchParams.get("page_size") || "50");
+    const maxTotal = parseInt(url.searchParams.get("max") || "2000");
+    const apiHeaders = { "X-API-Key": apiKey };
 
     let offset = 0;
     let totalImported = 0;
     let apiTotal = 0;
 
     while (offset < maxTotal) {
-      const apiUrl = `https://api.musclewiki.com/exercises?limit=${pageSize}&offset=${offset}`;
-      console.log(`Fetching: ${apiUrl}`);
+      // Step 1: Get minimal list of exercise IDs
+      const listUrl = `https://api.musclewiki.com/exercises?limit=${pageSize}&offset=${offset}`;
+      console.log(`Fetching list: ${listUrl}`);
 
-      const response = await fetch(apiUrl, {
-        headers: {
-          "X-API-Key": apiKey,
-        },
-      });
-
-      if (!response.ok) {
-        const text = await response.text();
-        console.error(`API error ${response.status}: ${text}`);
+      const listResponse = await fetchWithRetry(listUrl, apiHeaders);
+      if (!listResponse.ok) {
+        const text = await listResponse.text();
+        console.error(`List API error ${listResponse.status}: ${text}`);
         return new Response(
-          JSON.stringify({ error: `API returned ${response.status}`, details: text, imported: totalImported }),
+          JSON.stringify({ error: `API returned ${listResponse.status}`, details: text, imported: totalImported }),
           { status: 502, headers: { ...corsHeaders, "Content-Type": "application/json" } }
         );
       }
 
-      const data = await response.json();
-      console.log(`Response keys: ${Object.keys(data).join(", ")}, isArray: ${Array.isArray(data)}`);
-
-      // Handle response format
-      let results: any[];
-      if (Array.isArray(data)) {
-        results = data;
-        apiTotal = apiTotal || data.length;
+      const listData = await listResponse.json();
+      let minimalResults: any[];
+      if (Array.isArray(listData)) {
+        minimalResults = listData;
+        apiTotal = apiTotal || listData.length;
       } else {
-        apiTotal = data.total || data.count || apiTotal;
-        results = data.results || data.exercises || data.data || [];
+        apiTotal = listData.total || listData.count || apiTotal;
+        minimalResults = listData.results || listData.exercises || listData.data || [];
       }
 
-      console.log(`Got ${results.length} results at offset ${offset}`);
-      if (results.length === 0) break;
+      console.log(`Got ${minimalResults.length} minimal results at offset ${offset}, total: ${apiTotal}`);
+      if (minimalResults.length === 0) break;
 
-      // Log first exercise structure for debugging
-      if (offset === 0 && results.length > 0) {
-        console.log(`First exercise keys: ${Object.keys(results[0]).join(", ")}`);
-        console.log(`First exercise sample: ${JSON.stringify(results[0]).substring(0, 500)}`);
+      // Step 2: Fetch detailed data for each exercise (in batches of 10 for concurrency)
+      const batchSize = 10;
+      const rows: any[] = [];
+
+      for (let i = 0; i < minimalResults.length; i += batchSize) {
+        const batch = minimalResults.slice(i, i + batchSize);
+        const detailPromises = batch.map(async (item: any) => {
+          try {
+            const detailUrl = `https://api.musclewiki.com/exercises/${item.id}`;
+            const detailRes = await fetchWithRetry(detailUrl, apiHeaders);
+            if (!detailRes.ok) {
+              console.warn(`Detail fetch failed for ${item.id}: ${detailRes.status}`);
+              await detailRes.text(); // consume body
+              return null;
+            }
+            return await detailRes.json();
+          } catch (e) {
+            console.warn(`Detail fetch error for ${item.id}: ${e}`);
+            return null;
+          }
+        });
+
+        const detailedExercises = await Promise.all(detailPromises);
+
+        for (const ex of detailedExercises) {
+          if (!ex) continue;
+
+          // Log first exercise for debugging
+          if (totalImported === 0 && rows.length === 0) {
+            console.log(`First detailed exercise keys: ${Object.keys(ex).join(", ")}`);
+            console.log(`First detailed sample: ${JSON.stringify(ex).substring(0, 1000)}`);
+          }
+
+          // Handle target_muscles
+          let targetMuscles: string[] = [];
+          if (Array.isArray(ex.target_muscles)) {
+            targetMuscles = ex.target_muscles.map((m: any) => typeof m === "string" ? m : m.name || String(m));
+          } else if (ex.target?.muscles_primary) {
+            targetMuscles = ex.target.muscles_primary.map((m: any) => typeof m === "string" ? m : m.name || String(m));
+          } else if (ex.muscles) {
+            targetMuscles = (Array.isArray(ex.muscles) ? ex.muscles : [ex.muscles]).map((m: any) => typeof m === "string" ? m : m.name || String(m));
+          }
+
+          // Handle instructions/steps
+          let instructions: string[] = [];
+          if (Array.isArray(ex.steps)) {
+            instructions = ex.steps.map((s: any) => typeof s === "string" ? s : s.text || s.description || String(s));
+          } else if (Array.isArray(ex.instructions)) {
+            instructions = ex.instructions.map((s: any) => typeof s === "string" ? s : String(s));
+          }
+
+          // Handle video filenames
+          const videos = ex.videos || {};
+          const maleVideos = videos.male || {};
+          const femaleVideos = videos.female || {};
+
+          rows.push({
+            external_id: ex.id,
+            name: ex.name || "Unknown",
+            category: ex.category || null,
+            target_muscles: targetMuscles,
+            difficulty: ex.difficulty || null,
+            force_type: ex.force || ex.force_type || null,
+            instructions,
+            video_front_male: maleVideos.front || ex.video_front_male || null,
+            video_side_male: maleVideos.side || ex.video_side_male || null,
+            video_front_female: femaleVideos.front || ex.video_front_female || null,
+            video_side_female: femaleVideos.side || ex.video_side_female || null,
+            is_custom: false,
+            created_by: null,
+          });
+        }
       }
 
-      // Map exercises to our schema
-      const rows = results.map((ex: any) => {
-        // Handle target_muscles - could be array of strings or objects
-        let targetMuscles: string[] = [];
-        if (Array.isArray(ex.target_muscles)) {
-          targetMuscles = ex.target_muscles.map((m: any) => typeof m === "string" ? m : m.name || String(m));
-        } else if (ex.target?.muscles_primary) {
-          targetMuscles = ex.target.muscles_primary.map((m: any) => typeof m === "string" ? m : m.name || String(m));
-        } else if (ex.muscles) {
-          targetMuscles = (Array.isArray(ex.muscles) ? ex.muscles : [ex.muscles]).map((m: any) => typeof m === "string" ? m : m.name || String(m));
+      // Upsert batch
+      if (rows.length > 0) {
+        const { error } = await supabase
+          .from("exercise_library")
+          .upsert(rows, { onConflict: "external_id", ignoreDuplicates: false });
+
+        if (error) {
+          console.error("Upsert error:", error.message);
+          return new Response(
+            JSON.stringify({ error: error.message, imported: totalImported }),
+            { status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+          );
         }
 
-        // Handle instructions/steps
-        let instructions: string[] = [];
-        if (Array.isArray(ex.steps)) {
-          instructions = ex.steps.map((s: any) => typeof s === "string" ? s : s.text || s.description || String(s));
-        } else if (Array.isArray(ex.instructions)) {
-          instructions = ex.instructions.map((s: any) => typeof s === "string" ? s : String(s));
-        }
-
-        // Handle video filenames
-        const videos = ex.videos || {};
-        const maleVideos = videos.male || {};
-        const femaleVideos = videos.female || {};
-
-        return {
-          external_id: ex.id,
-          name: ex.name || "Unknown",
-          category: ex.category || null,
-          target_muscles: targetMuscles,
-          difficulty: ex.difficulty || null,
-          force_type: ex.force || ex.force_type || null,
-          instructions,
-          video_front_male: maleVideos.front || ex.video_front_male || null,
-          video_side_male: maleVideos.side || ex.video_side_male || null,
-          video_front_female: femaleVideos.front || ex.video_front_female || null,
-          video_side_female: femaleVideos.side || ex.video_side_female || null,
-          is_custom: false,
-          created_by: null,
-        };
-      });
-
-      const { error } = await supabase
-        .from("exercise_library")
-        .upsert(rows, { onConflict: "external_id", ignoreDuplicates: false });
-
-      if (error) {
-        console.error("Upsert error:", error.message);
-        return new Response(
-          JSON.stringify({ error: error.message, imported: totalImported }),
-          { status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" } }
-        );
+        totalImported += rows.length;
       }
 
-      totalImported += rows.length;
       offset += pageSize;
-
-      if (results.length < pageSize) break;
+      if (minimalResults.length < pageSize) break;
     }
 
     return new Response(
