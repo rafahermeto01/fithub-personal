@@ -36,6 +36,7 @@ Deno.serve(async (req) => {
     while (offset < maxTotal) {
       const apiUrl = `https://musclewiki-api.p.rapidapi.com/exercises?limit=${pageSize}&offset=${offset}`;
       console.log(`Fetching: ${apiUrl}`);
+      console.log(`RAPIDAPI_KEY present: ${!!rapidApiKey}, length: ${rapidApiKey?.length}`);
 
       const response = await fetch(apiUrl, {
         headers: {
@@ -47,12 +48,25 @@ Deno.serve(async (req) => {
       if (!response.ok) {
         const text = await response.text();
         console.error(`API error ${response.status}: ${text}`);
-        break;
+        return new Response(
+          JSON.stringify({ error: `API returned ${response.status}`, details: text, imported: totalImported }),
+          { status: 502, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+        );
       }
 
       const data = await response.json();
-      apiTotal = data.total || apiTotal;
-      const results = data.results || [];
+      console.log(`API response keys: ${Object.keys(data).join(", ")}, type: ${typeof data}, isArray: ${Array.isArray(data)}`);
+      
+      // Handle both { results: [...], total } and direct array responses
+      let results: any[];
+      if (Array.isArray(data)) {
+        results = data;
+        apiTotal = data.length;
+      } else {
+        apiTotal = data.total || data.count || apiTotal;
+        results = data.results || data.exercises || data.data || [];
+      }
+      console.log(`Got ${results.length} results, apiTotal: ${apiTotal}`);
 
       if (results.length === 0) break;
 
