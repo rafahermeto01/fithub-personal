@@ -11,9 +11,9 @@ Deno.serve(async (req) => {
   }
 
   try {
-    const rapidApiKey = Deno.env.get("RAPIDAPI_KEY");
-    if (!rapidApiKey) {
-      return new Response("RAPIDAPI_KEY not configured", {
+    const apiKey = Deno.env.get("MUSCLEWIKI_API_KEY");
+    if (!apiKey) {
+      return new Response("MUSCLEWIKI_API_KEY not configured", {
         status: 500,
         headers: corsHeaders,
       });
@@ -29,7 +29,7 @@ Deno.serve(async (req) => {
       });
     }
 
-    // Sanitize filename to prevent path traversal
+    // Sanitize filename
     const sanitized = filename.replace(/[^a-zA-Z0-9._-]/g, "");
     if (!sanitized || sanitized !== filename) {
       return new Response("Invalid filename", {
@@ -38,12 +38,10 @@ Deno.serve(async (req) => {
       });
     }
 
-    const videoUrl = `https://musclewiki-api.p.rapidapi.com/stream/videos/branded/${sanitized}`;
+    const videoUrl = `https://api.musclewiki.com/stream/videos/branded/${sanitized}`;
 
-    // Forward Range header for seeking support
     const headers: Record<string, string> = {
-      "X-RapidAPI-Key": rapidApiKey,
-      "X-RapidAPI-Host": "musclewiki-api.p.rapidapi.com",
+      "X-API-Key": apiKey,
     };
 
     const rangeHeader = req.headers.get("Range");
@@ -54,14 +52,13 @@ Deno.serve(async (req) => {
     const response = await fetch(videoUrl, { headers });
 
     if (!response.ok && response.status !== 206) {
-      const text = await response.text();
+      await response.text();
       return new Response(`Video fetch failed: ${response.status}`, {
         status: response.status,
         headers: corsHeaders,
       });
     }
 
-    // Build response headers
     const responseHeaders: Record<string, string> = {
       ...corsHeaders,
       "Content-Type": "video/mp4",
@@ -69,7 +66,6 @@ Deno.serve(async (req) => {
       "Accept-Ranges": "bytes",
     };
 
-    // Forward relevant headers from upstream
     const contentLength = response.headers.get("Content-Length");
     if (contentLength) responseHeaders["Content-Length"] = contentLength;
 
