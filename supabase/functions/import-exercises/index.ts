@@ -103,14 +103,12 @@ Deno.serve(async (req) => {
             console.log(`First detailed sample: ${JSON.stringify(ex).substring(0, 1000)}`);
           }
 
-          // Handle target_muscles
+          // Handle target_muscles / primary_muscles
           let targetMuscles: string[] = [];
-          if (Array.isArray(ex.target_muscles)) {
+          if (Array.isArray(ex.primary_muscles)) {
+            targetMuscles = ex.primary_muscles.map((m: any) => typeof m === "string" ? m : m.name || String(m));
+          } else if (Array.isArray(ex.target_muscles)) {
             targetMuscles = ex.target_muscles.map((m: any) => typeof m === "string" ? m : m.name || String(m));
-          } else if (ex.target?.muscles_primary) {
-            targetMuscles = ex.target.muscles_primary.map((m: any) => typeof m === "string" ? m : m.name || String(m));
-          } else if (ex.muscles) {
-            targetMuscles = (Array.isArray(ex.muscles) ? ex.muscles : [ex.muscles]).map((m: any) => typeof m === "string" ? m : m.name || String(m));
           }
 
           // Handle instructions/steps
@@ -121,10 +119,22 @@ Deno.serve(async (req) => {
             instructions = ex.instructions.map((s: any) => typeof s === "string" ? s : String(s));
           }
 
-          // Handle video filenames
-          const videos = ex.videos || {};
-          const maleVideos = videos.male || {};
-          const femaleVideos = videos.female || {};
+          // Handle videos array format: [{url, angle, gender}, ...]
+          let videoFrontMale: string | null = null;
+          let videoSideMale: string | null = null;
+          let videoFrontFemale: string | null = null;
+          let videoSideFemale: string | null = null;
+
+          if (Array.isArray(ex.videos)) {
+            for (const v of ex.videos) {
+              const url = v.url || null;
+              if (!url) continue;
+              if (v.gender === "male" && v.angle === "front") videoFrontMale = url;
+              else if (v.gender === "male" && v.angle === "side") videoSideMale = url;
+              else if (v.gender === "female" && v.angle === "front") videoFrontFemale = url;
+              else if (v.gender === "female" && v.angle === "side") videoSideFemale = url;
+            }
+          }
 
           rows.push({
             external_id: ex.id,
@@ -134,10 +144,10 @@ Deno.serve(async (req) => {
             difficulty: ex.difficulty || null,
             force_type: ex.force || ex.force_type || null,
             instructions,
-            video_front_male: maleVideos.front || ex.video_front_male || null,
-            video_side_male: maleVideos.side || ex.video_side_male || null,
-            video_front_female: femaleVideos.front || ex.video_front_female || null,
-            video_side_female: femaleVideos.side || ex.video_side_female || null,
+            video_front_male: videoFrontMale,
+            video_side_male: videoSideMale,
+            video_front_female: videoFrontFemale,
+            video_side_female: videoSideFemale,
             is_custom: false,
             created_by: null,
           });
