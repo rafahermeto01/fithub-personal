@@ -382,34 +382,61 @@ export type Database = {
       }
       exercise_library: {
         Row: {
+          category: string | null
           created_at: string
-          equipment: string | null
+          created_by: string | null
+          custom_video_url: string | null
+          difficulty: string | null
+          external_id: number | null
+          force_type: string | null
           id: string
-          muscle_group: string
+          instructions: string[] | null
+          is_custom: boolean
           name: string
-          thumbnail_url: string | null
-          updated_at: string
-          video_url: string | null
+          name_pt: string | null
+          target_muscles: string[] | null
+          video_front_female: string | null
+          video_front_male: string | null
+          video_side_female: string | null
+          video_side_male: string | null
         }
         Insert: {
+          category?: string | null
           created_at?: string
-          equipment?: string | null
+          created_by?: string | null
+          custom_video_url?: string | null
+          difficulty?: string | null
+          external_id?: number | null
+          force_type?: string | null
           id?: string
-          muscle_group: string
+          instructions?: string[] | null
+          is_custom?: boolean
           name: string
-          thumbnail_url?: string | null
-          updated_at?: string
-          video_url?: string | null
+          name_pt?: string | null
+          target_muscles?: string[] | null
+          video_front_female?: string | null
+          video_front_male?: string | null
+          video_side_female?: string | null
+          video_side_male?: string | null
         }
         Update: {
+          category?: string | null
           created_at?: string
-          equipment?: string | null
+          created_by?: string | null
+          custom_video_url?: string | null
+          difficulty?: string | null
+          external_id?: number | null
+          force_type?: string | null
           id?: string
-          muscle_group?: string
+          instructions?: string[] | null
+          is_custom?: boolean
           name?: string
-          thumbnail_url?: string | null
-          updated_at?: string
-          video_url?: string | null
+          name_pt?: string | null
+          target_muscles?: string[] | null
+          video_front_female?: string | null
+          video_front_male?: string | null
+          video_side_female?: string | null
+          video_side_male?: string | null
         }
         Relationships: []
       }
