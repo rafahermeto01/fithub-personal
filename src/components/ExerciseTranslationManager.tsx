@@ -52,13 +52,24 @@ export default function ExerciseTranslationManager() {
 
   const handleTranslate = async () => {
     setTranslating(true);
+    let totalExact = 0, totalPartial = 0, totalReview = 0, totalProcessed = 0;
     try {
-      const { data, error } = await supabase.functions.invoke("translate-exercises");
-      if (error) throw error;
-      setLastResult(data);
+      // Call in batches until no remaining
+      let remaining = 1;
+      while (remaining > 0) {
+        const { data, error } = await supabase.functions.invoke("translate-exercises");
+        if (error) throw error;
+        totalExact += data.exact_matches;
+        totalPartial += data.partial_matches;
+        totalReview += data.needs_review;
+        totalProcessed += data.total_processed;
+        remaining = data.remaining || 0;
+        if (data.total_processed === 0) break;
+      }
+      setLastResult({ exact_matches: totalExact, partial_matches: totalPartial, needs_review: totalReview, total_processed: totalProcessed });
       queryClient.invalidateQueries({ queryKey: ["exercise-translations"] });
       queryClient.invalidateQueries({ queryKey: ["exercise-library"] });
-      toast.success(`Tradução concluída! ${data.total_processed} exercícios processados.`);
+      toast.success(`Tradução concluída! ${totalProcessed} exercícios processados.`);
     } catch (e: any) {
       toast.error(e.message || "Erro ao traduzir exercícios.");
     } finally {
