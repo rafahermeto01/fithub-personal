@@ -69,7 +69,7 @@ export default function ExerciseForm({ exercise, onSave, onCancel, mode }: Props
         .order("muscle_group")
         .order("name");
       if (error) throw error;
-      return (data as any[]).map((e) => ({ ...e, source: "custom" as const }));
+      return (data as any[]).map((e) => ({ ...e, name_pt: null, source: "custom" as const }));
     },
   });
 
