@@ -85,7 +85,7 @@ export default function ExerciseForm({ exercise, onSave, onCancel, mode }: Props
   const muscleGroups = [...new Set(allExercises.map((e) => e.muscle_group))].sort();
 
   const selectFromLibrary = (ex: LibraryExercise) => {
-    setName(ex.name);
+    setName(ex.name_pt || ex.name);
     if (ex.video_url) setVideoUrl(ex.video_url);
     setShowLibrary(false);
     setLibrarySearch("");
