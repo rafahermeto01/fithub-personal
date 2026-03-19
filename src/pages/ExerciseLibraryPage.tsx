@@ -40,6 +40,7 @@ const MUSCLE_GROUP_LABELS: Record<string, string> = {
 interface LibraryExercise {
   id: string;
   name: string;
+  name_en: string;
   muscle_group: string;
   equipment: string | null;
   video_url: string | null;
