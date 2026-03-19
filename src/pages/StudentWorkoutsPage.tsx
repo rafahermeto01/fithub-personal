@@ -11,54 +11,91 @@ import { useToast } from "@/hooks/use-toast";
 import { getVideoSrc } from "@/lib/video-utils";
 
 // ─── Exercise Video Player ──────────────────────────────────────────
-function ExerciseVideoPlayer({ video, exerciseName }: { video: { type: "mp4" | "youtube" | null; src: string | null }; exerciseName: string }) {
+function ExerciseVideoModal({ video, exerciseName }: { video: { type: "mp4" | "youtube" | null; src: string | null }; exerciseName: string }) {
+  const [open, setOpen] = useState(false);
   const [hasError, setHasError] = useState(false);
 
   if (!video.src || !video.type) return null;
 
-  if (hasError) {
-    return (
-      <div className="aspect-video rounded-lg bg-secondary flex flex-col items-center justify-center gap-3 p-4">
-        <p className="text-xs text-muted-foreground text-center">Não foi possível carregar o vídeo</p>
-        <a
-          href={`https://www.youtube.com/results?search_query=${encodeURIComponent(exerciseName + " exercise")}`}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="flex items-center gap-1.5 text-xs text-primary hover:underline"
-        >
-          <ExternalLink className="w-3.5 h-3.5" />
-          Ver demonstração no YouTube
-        </a>
-      </div>
-    );
-  }
-
-  if (video.type === "youtube") {
-    return (
-      <div className="aspect-video rounded-lg overflow-hidden bg-secondary">
-        <iframe src={video.src} className="w-full h-full" allowFullScreen title={exerciseName} />
-      </div>
-    );
-  }
-
   return (
-    <div className="aspect-video rounded-lg overflow-hidden bg-black">
-      <video
-        src={video.src}
-        controls
-        autoPlay
-        loop
-        playsInline
-        crossOrigin="anonymous"
-        className="w-full h-full"
-        onError={() => {
-          console.error("Video failed to load:", video.src);
-          setHasError(true);
-        }}
+    <>
+      <motion.button
+        whileTap={{ scale: 0.95 }}
+        onClick={(e) => { e.stopPropagation(); setOpen(true); }}
+        className="w-full flex items-center justify-center gap-2 py-2.5 bg-primary/10 text-primary rounded-lg text-xs font-semibold hover:bg-primary/20 transition-colors"
       >
-        Seu navegador não suporta reprodução de vídeo.
-      </video>
-    </div>
+        <Play className="w-4 h-4" />
+        Ver demonstração
+      </motion.button>
+
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-[60] bg-black/80 flex items-end sm:items-center justify-center"
+            onClick={() => setOpen(false)}
+          >
+            <motion.div
+              initial={{ y: 100, opacity: 0 }}
+              animate={{ y: 0, opacity: 1 }}
+              exit={{ y: 100, opacity: 0 }}
+              transition={{ type: "spring", damping: 25, stiffness: 300 }}
+              className="w-full sm:max-w-lg max-h-[90vh] overflow-y-auto bg-card rounded-t-2xl sm:rounded-2xl p-4"
+              onClick={(e) => e.stopPropagation()}
+            >
+              {/* Close button */}
+              <div className="flex items-center justify-between mb-3">
+                <p className="text-sm font-semibold text-foreground truncate pr-2">{exerciseName}</p>
+                <button
+                  onClick={() => setOpen(false)}
+                  className="p-1.5 rounded-lg bg-secondary hover:bg-muted transition-colors z-10"
+                >
+                  <X className="w-4 h-4 text-foreground" />
+                </button>
+              </div>
+
+              {hasError ? (
+                <div className="aspect-video rounded-xl bg-secondary flex flex-col items-center justify-center gap-3 p-4">
+                  <p className="text-xs text-muted-foreground text-center">Não foi possível carregar o vídeo</p>
+                  <a
+                    href={`https://www.youtube.com/results?search_query=${encodeURIComponent(exerciseName + " exercise")}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-1.5 text-xs text-primary hover:underline"
+                  >
+                    <ExternalLink className="w-3.5 h-3.5" />
+                    Ver demonstração no YouTube
+                  </a>
+                </div>
+              ) : video.type === "youtube" ? (
+                <div className="aspect-video rounded-xl overflow-hidden bg-secondary">
+                  <iframe src={video.src} className="w-full h-full" allowFullScreen title={exerciseName} />
+                </div>
+              ) : (
+                <video
+                  src={video.src}
+                  controls
+                  autoPlay
+                  loop
+                  playsInline
+                  crossOrigin="anonymous"
+                  className="w-full rounded-xl bg-black"
+                  style={{ aspectRatio: "16/9" }}
+                  onError={() => {
+                    console.error("Video failed to load:", video.src);
+                    setHasError(true);
+                  }}
+                >
+                  Seu navegador não suporta reprodução de vídeo.
+                </video>
+              )}
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </>
   );
 }
 
@@ -413,7 +450,7 @@ function WorkoutExecution({ workout, onBack }: { workout: Workout; onBack: () =>
                 {isExpanded && (
                   <motion.div initial={{ height: 0 }} animate={{ height: "auto" }} exit={{ height: 0 }} className="overflow-hidden">
                     <div className="px-4 pb-4 space-y-3">
-                      <ExerciseVideoPlayer video={video} exerciseName={exercise.name} />
+                      <ExerciseVideoModal video={video} exerciseName={exercise.name} />
                       {exercise.notes && (
                         <div className="flex items-start gap-2 p-2 bg-secondary/50 rounded-lg">
                           <MessageSquare className="w-3.5 h-3.5 text-muted-foreground mt-0.5 flex-shrink-0" />
