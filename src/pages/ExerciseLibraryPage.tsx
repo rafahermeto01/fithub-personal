@@ -368,40 +368,71 @@ export default function ExerciseLibraryPage() {
             {tab === "custom" ? "Você ainda não cadastrou exercícios personalizados." : "Nenhum exercício encontrado."}
           </div>
         ) : (
-          <div className="space-y-4">
-            {Object.entries(grouped).sort(([a], [b]) => a.localeCompare(b)).map(([group, items]) => (
-              <div key={group}>
-                <p className="text-[10px] uppercase tracking-widest font-semibold text-muted-foreground mb-2">{group}</p>
-                <div className="space-y-1.5">
-                  {items.map((ex) => (
-                    <div key={ex.id} className="flex items-center gap-3 bg-card border border-border rounded-lg px-3 py-2.5">
-                      {ex.thumbnail_url && (
-                        <img src={ex.thumbnail_url} alt={ex.name} className="w-10 h-10 rounded-md object-cover shrink-0" />
-                      )}
-                      <div className="flex-1 min-w-0">
-                        <p className="text-sm font-medium text-foreground truncate">{ex.name}</p>
-                        <div className="flex items-center gap-2">
-                          {ex.name !== ex.name_en && <span className="text-[10px] text-muted-foreground truncate">{ex.name_en}</span>}
-                          {ex.equipment && <span className="text-[10px] text-muted-foreground truncate">{ex.equipment}</span>}
-                          {ex.video_url && <span className="text-[10px] text-primary">📹 Vídeo</span>}
-                        </div>
-                      </div>
-                      {isTrainer && (tab === "custom" || editingCustom || tab === "global") && (
-                        <div className="flex items-center gap-0.5">
-                          <button onClick={() => startEdit(ex)} className="p-1.5 rounded-md hover:bg-secondary"><Edit2 className="w-3.5 h-3.5 text-muted-foreground" /></button>
-                          <button onClick={() => {
-                            if (confirm("Remover este exercício?")) {
-                              if (ex.is_custom) removeCustom.mutate(ex.id);
-                              else removeGlobal.mutate(ex.id);
-                            }
-                          }} className="p-1.5 rounded-md hover:bg-destructive/10"><Trash2 className="w-3.5 h-3.5 text-destructive" /></button>
-                        </div>
-                      )}
+          <div className="space-y-2">
+            {Object.entries(grouped).sort(([a], [b]) => a.localeCompare(b)).map(([group, items]) => {
+              const isCollapsed = collapsedGroups[group] ?? true;
+              return (
+                <div key={group} className="bg-card border border-border rounded-xl overflow-hidden">
+                  <button
+                    onClick={() => setCollapsedGroups(prev => ({ ...prev, [group]: !isCollapsed }))}
+                    className="w-full flex items-center justify-between px-4 py-3 hover:bg-secondary/50 transition-colors"
+                  >
+                    <div className="flex items-center gap-2">
+                      <span className="text-sm font-semibold text-foreground">{group}</span>
+                      <span className="text-[10px] font-medium text-muted-foreground bg-secondary px-2 py-0.5 rounded-full">
+                        {items.length}
+                      </span>
                     </div>
-                  ))}
+                    <motion.div
+                      animate={{ rotate: isCollapsed ? 0 : 180 }}
+                      transition={{ duration: 0.2 }}
+                    >
+                      <ChevronDown className="w-4 h-4 text-muted-foreground" />
+                    </motion.div>
+                  </button>
+                  <AnimatePresence initial={false}>
+                    {!isCollapsed && (
+                      <motion.div
+                        initial={{ height: 0, opacity: 0 }}
+                        animate={{ height: "auto", opacity: 1 }}
+                        exit={{ height: 0, opacity: 0 }}
+                        transition={{ duration: 0.2 }}
+                        className="overflow-hidden"
+                      >
+                        <div className="px-3 pb-3 space-y-1.5">
+                          {items.map((ex) => (
+                            <div key={ex.id} className="flex items-center gap-3 bg-secondary/50 rounded-lg px-3 py-2.5">
+                              {ex.thumbnail_url && (
+                                <img src={ex.thumbnail_url} alt={ex.name} className="w-10 h-10 rounded-md object-cover shrink-0" />
+                              )}
+                              <div className="flex-1 min-w-0">
+                                <p className="text-sm font-medium text-foreground truncate">{ex.name}</p>
+                                <div className="flex items-center gap-2">
+                                  {ex.name !== ex.name_en && <span className="text-[10px] text-muted-foreground truncate">{ex.name_en}</span>}
+                                  {ex.equipment && <span className="text-[10px] text-muted-foreground truncate">{ex.equipment}</span>}
+                                  {ex.video_url && <span className="text-[10px] text-primary">📹 Vídeo</span>}
+                                </div>
+                              </div>
+                              {isTrainer && (tab === "custom" || editingCustom || tab === "global") && (
+                                <div className="flex items-center gap-0.5">
+                                  <button onClick={() => startEdit(ex)} className="p-1.5 rounded-md hover:bg-secondary"><Edit2 className="w-3.5 h-3.5 text-muted-foreground" /></button>
+                                  <button onClick={() => {
+                                    if (confirm("Remover este exercício?")) {
+                                      if (ex.is_custom) removeCustom.mutate(ex.id);
+                                      else removeGlobal.mutate(ex.id);
+                                    }
+                                  }} className="p-1.5 rounded-md hover:bg-destructive/10"><Trash2 className="w-3.5 h-3.5 text-destructive" /></button>
+                                </div>
+                              )}
+                            </div>
+                          ))}
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         )}
       </div>
