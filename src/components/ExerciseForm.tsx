@@ -42,12 +42,13 @@ export default function ExerciseForm({ exercise, onSave, onCancel, mode }: Props
     queryFn: async () => {
       const { data, error } = await supabase
         .from("exercise_library")
-        .select("id, name, category, target_muscles, video_front_male, video_side_male, custom_video_url")
+        .select("id, name, name_pt, category, target_muscles, video_front_male, video_side_male, custom_video_url")
         .order("name");
       if (error) throw error;
       return (data as any[]).map((e) => ({
         id: e.id,
         name: e.name,
+        name_pt: e.name_pt && !e.name_pt.startsWith("[REVISAR]") ? e.name_pt : null,
         muscle_group: Array.isArray(e.target_muscles) && e.target_muscles.length > 0 ? e.target_muscles[0] : (e.category || "Outro"),
         equipment: e.category || null,
         video_url: e.custom_video_url || e.video_front_male || e.video_side_male || null,
