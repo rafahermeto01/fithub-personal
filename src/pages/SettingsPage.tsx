@@ -62,6 +62,7 @@ export default function SettingsPage() {
           <div className="bg-card border border-border rounded-xl p-5">
             {activeTab === "profile" && <ProfileTab />}
             {activeTab === "security" && <SecurityTab />}
+            {activeTab === "translations" && <ExerciseTranslationManager />}
             {activeTab === "about" && <AboutTab />}
           </div>
 
