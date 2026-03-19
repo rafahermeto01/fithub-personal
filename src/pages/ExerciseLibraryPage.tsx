@@ -12,6 +12,31 @@ const MUSCLE_GROUPS = [
   "Abdômen", "Quadríceps", "Posterior", "Glúteos", "Panturrilha", "Cardio", "Alongamento", "Outro",
 ];
 
+const MUSCLE_GROUP_LABELS: Record<string, string> = {
+  abs: "Abdômen",
+  abdominals: "Abdômen",
+  back: "Costas",
+  biceps: "Bíceps",
+  calves: "Panturrilha",
+  cardio: "Cardio",
+  chest: "Peito",
+  core: "Abdômen",
+  delts: "Ombros",
+  forearms: "Antebraço",
+  glutes: "Glúteos",
+  hamstrings: "Posterior",
+  lats: "Costas",
+  lower_back: "Costas",
+  obliques: "Abdômen",
+  quads: "Quadríceps",
+  quadriceps: "Quadríceps",
+  rear_delts: "Ombros",
+  shoulders: "Ombros",
+  stretching: "Alongamento",
+  traps: "Costas",
+  triceps: "Tríceps",
+};
+
 interface LibraryExercise {
   id: string;
   name: string;
@@ -22,6 +47,41 @@ interface LibraryExercise {
   created_at: string;
   is_custom?: boolean;
 }
+
+const normalizeMuscleGroup = (value?: string | null) => {
+  if (!value) return "Outro";
+
+  const normalized = value
+    .trim()
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-z0-9]+/g, "_")
+    .replace(/^_+|_+$/g, "");
+
+  return MUSCLE_GROUP_LABELS[normalized] || value;
+};
+
+const mapGlobalExercise = (exercise: any): LibraryExercise => {
+  const primaryTarget = Array.isArray(exercise.target_muscles) ? exercise.target_muscles[0] : null;
+
+  return {
+    id: exercise.id,
+    name: exercise.name_pt || exercise.name,
+    muscle_group: normalizeMuscleGroup(primaryTarget || exercise.category),
+    equipment: exercise.category || null,
+    video_url:
+      exercise.custom_video_url ||
+      exercise.video_front_male ||
+      exercise.video_side_male ||
+      exercise.video_front_female ||
+      exercise.video_side_female ||
+      null,
+    thumbnail_url: null,
+    created_at: exercise.created_at,
+    is_custom: false,
+  };
+};
 
 export default function ExerciseLibraryPage() {
   const { user, profile } = useAuth();
@@ -48,10 +108,9 @@ export default function ExerciseLibraryPage() {
       const { data, error } = await supabase
         .from("exercise_library")
         .select("*")
-        .order("muscle_group")
         .order("name");
       if (error) throw error;
-      return (data as any[]).map((e) => ({ ...e, is_custom: false })) as LibraryExercise[];
+      return (data as any[]).map(mapGlobalExercise);
     },
   });
 
