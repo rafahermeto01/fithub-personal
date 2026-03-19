@@ -457,55 +457,51 @@ serve(async (req) => {
     const serviceRoleKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!
     const supabase = createClient(supabaseUrl, serviceRoleKey)
 
-    let totalProcessed = 0
+    // Only process ONE batch of 50 per invocation to stay within compute limits
+    const { data: exercises, error } = await supabase
+      .from("exercise_library")
+      .select("id, name, name_pt")
+      .is("name_pt", null)
+      .limit(50)
+
+    if (error) throw error
+
     let exactMatches = 0
     let partialMatches = 0
     let needsReview = 0
-    let hasMore = true
 
-    while (hasMore) {
-      const { data: exercises, error } = await supabase
-        .from("exercise_library")
-        .select("id, name, name_pt")
-        .is("name_pt", null)
-        .limit(50)
-
-      if (error) throw error
-      if (!exercises || exercises.length === 0) {
-        hasMore = false
-        break
-      }
-
+    if (exercises && exercises.length > 0) {
+      // Build all translations first
       const updates: { id: string; name_pt: string }[] = []
-
       for (const ex of exercises) {
         const { translation, method } = translateName(ex.name)
         updates.push({ id: ex.id, name_pt: translation })
-
         if (method === "exact") exactMatches++
         else if (method === "partial") partialMatches++
         else needsReview++
       }
 
-      // Batch update
-      for (const update of updates) {
-        await supabase
-          .from("exercise_library")
-          .update({ name_pt: update.name_pt })
-          .eq("id", update.id)
-      }
-
-      totalProcessed += exercises.length
-
-      if (exercises.length < 50) hasMore = false
+      // Use Promise.all for parallel updates (much faster)
+      await Promise.all(
+        updates.map((u) =>
+          supabase.from("exercise_library").update({ name_pt: u.name_pt }).eq("id", u.id)
+        )
+      )
     }
+
+    // Count remaining untranslated
+    const { count } = await supabase
+      .from("exercise_library")
+      .select("id", { count: "exact", head: true })
+      .is("name_pt", null)
 
     return new Response(
       JSON.stringify({
         exact_matches: exactMatches,
         partial_matches: partialMatches,
         needs_review: needsReview,
-        total_processed: totalProcessed,
+        total_processed: exercises?.length || 0,
+        remaining: count || 0,
       }),
       {
         status: 200,
