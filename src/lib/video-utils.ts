@@ -26,6 +26,14 @@ export function getVideoSrc(url: string | null | undefined): {
     }
   }
 
+  // Bare filename (e.g. "male-Barbell-barbell-curl-front.mp4") → route through proxy
+  if (/^(male|female)-[\w-]+-\w+\.mp4$/.test(url)) {
+    return {
+      type: "mp4",
+      src: `${SUPABASE_URL}/functions/v1/proxy-exercise-video?filename=${encodeURIComponent(url)}`,
+    };
+  }
+
   // Other direct video URL (custom uploaded, etc.)
   if (url.endsWith(".mp4") || url.endsWith(".webm") || url.endsWith(".mov")) {
     return { type: "mp4", src: url };
