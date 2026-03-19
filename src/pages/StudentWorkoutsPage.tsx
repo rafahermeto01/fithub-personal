@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef, useCallback } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { ChevronRight, Check, Dumbbell, Clock, MessageSquare, Play, Square, Timer, Star, X } from "lucide-react";
+import { ChevronRight, Check, Dumbbell, Clock, MessageSquare, Play, Square, Timer, Star, X, ExternalLink } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/contexts/AuthContext";
@@ -8,18 +8,7 @@ import { Routine, Workout, Exercise, ExerciseLog } from "@/types/workout";
 import AppLayout from "@/components/AppLayout";
 import { cn } from "@/lib/utils";
 import { useToast } from "@/hooks/use-toast";
-
-function getYouTubeEmbedUrl(url: string): string | null {
-  try {
-    const u = new URL(url);
-    let videoId = "";
-    if (u.hostname.includes("youtube.com")) videoId = u.searchParams.get("v") || "";
-    else if (u.hostname.includes("youtu.be")) videoId = u.pathname.slice(1);
-    return videoId ? `https://www.youtube.com/embed/${videoId}` : null;
-  } catch {
-    return null;
-  }
-}
+import { getVideoSrc } from "@/lib/video-utils";
 
 function formatTime(seconds: number): string {
   const h = Math.floor(seconds / 3600);
