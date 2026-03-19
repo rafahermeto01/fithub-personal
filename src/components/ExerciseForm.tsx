@@ -9,6 +9,7 @@ import { useAuth } from "@/contexts/AuthContext";
 interface LibraryExercise {
   id: string;
   name: string;
+  name_pt: string | null;
   muscle_group: string;
   equipment: string | null;
   video_url: string | null;
