@@ -40,6 +40,7 @@ const MUSCLE_GROUP_LABELS: Record<string, string> = {
 interface LibraryExercise {
   id: string;
   name: string;
+  name_en: string;
   muscle_group: string;
   equipment: string | null;
   video_url: string | null;
@@ -64,10 +65,12 @@ const normalizeMuscleGroup = (value?: string | null) => {
 
 const mapGlobalExercise = (exercise: any): LibraryExercise => {
   const primaryTarget = Array.isArray(exercise.target_muscles) ? exercise.target_muscles[0] : null;
+  const displayName = exercise.name_pt && !exercise.name_pt.startsWith("[REVISAR]") ? exercise.name_pt : exercise.name;
 
   return {
     id: exercise.id,
-    name: exercise.name_pt || exercise.name,
+    name: displayName,
+    name_en: exercise.name,
     muscle_group: normalizeMuscleGroup(primaryTarget || exercise.category),
     equipment: exercise.category || null,
     video_url:
@@ -126,7 +129,7 @@ export default function ExerciseLibraryPage() {
         .order("muscle_group")
         .order("name");
       if (error) throw error;
-      return (data as any[]).map((e) => ({ ...e, is_custom: true })) as LibraryExercise[];
+      return (data as any[]).map((e) => ({ ...e, name_en: e.name, is_custom: true })) as LibraryExercise[];
     },
   });
 
@@ -244,7 +247,8 @@ export default function ExerciseLibraryPage() {
   };
 
   const filtered = exercises.filter((ex) => {
-    const matchSearch = !search || ex.name.toLowerCase().includes(search.toLowerCase());
+    const q = search.toLowerCase();
+    const matchSearch = !search || ex.name.toLowerCase().includes(q) || ex.name_en.toLowerCase().includes(q);
     const matchGroup = !filterGroup || ex.muscle_group === filterGroup;
     return matchSearch && matchGroup;
   });
@@ -367,6 +371,7 @@ export default function ExerciseLibraryPage() {
                       <div className="flex-1 min-w-0">
                         <p className="text-sm font-medium text-foreground truncate">{ex.name}</p>
                         <div className="flex items-center gap-2">
+                          {ex.name !== ex.name_en && <span className="text-[10px] text-muted-foreground truncate">{ex.name_en}</span>}
                           {ex.equipment && <span className="text-[10px] text-muted-foreground truncate">{ex.equipment}</span>}
                           {ex.video_url && <span className="text-[10px] text-primary">📹 Vídeo</span>}
                         </div>

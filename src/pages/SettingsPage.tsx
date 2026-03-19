@@ -7,14 +7,16 @@ import { ThemeToggle } from "@/components/ThemeToggle";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { User, Lock, Info, LogOut, Camera, Shield, Bell, ChevronRight } from "lucide-react";
+import { User, Lock, Info, LogOut, Camera, Shield, Bell, ChevronRight, Languages } from "lucide-react";
 import { motion } from "framer-motion";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
+import ExerciseTranslationManager from "@/components/ExerciseTranslationManager";
 
 const tabs = [
   { id: "profile", label: "Perfil", icon: User },
   { id: "security", label: "Segurança", icon: Shield },
+  { id: "translations", label: "Traduções", icon: Languages },
   { id: "about", label: "Sobre", icon: Info },
 ] as const;
 
@@ -60,6 +62,7 @@ export default function SettingsPage() {
           <div className="bg-card border border-border rounded-xl p-5">
             {activeTab === "profile" && <ProfileTab />}
             {activeTab === "security" && <SecurityTab />}
+            {activeTab === "translations" && <ExerciseTranslationManager />}
             {activeTab === "about" && <AboutTab />}
           </div>
 

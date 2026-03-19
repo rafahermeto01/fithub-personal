@@ -9,6 +9,7 @@ import { useAuth } from "@/contexts/AuthContext";
 interface LibraryExercise {
   id: string;
   name: string;
+  name_pt: string | null;
   muscle_group: string;
   equipment: string | null;
   video_url: string | null;
@@ -41,12 +42,13 @@ export default function ExerciseForm({ exercise, onSave, onCancel, mode }: Props
     queryFn: async () => {
       const { data, error } = await supabase
         .from("exercise_library")
-        .select("id, name, category, target_muscles, video_front_male, video_side_male, custom_video_url")
+        .select("id, name, name_pt, category, target_muscles, video_front_male, video_side_male, custom_video_url")
         .order("name");
       if (error) throw error;
       return (data as any[]).map((e) => ({
         id: e.id,
         name: e.name,
+        name_pt: e.name_pt && !e.name_pt.startsWith("[REVISAR]") ? e.name_pt : null,
         muscle_group: Array.isArray(e.target_muscles) && e.target_muscles.length > 0 ? e.target_muscles[0] : (e.category || "Outro"),
         equipment: e.category || null,
         video_url: e.custom_video_url || e.video_front_male || e.video_side_male || null,
@@ -67,14 +69,15 @@ export default function ExerciseForm({ exercise, onSave, onCancel, mode }: Props
         .order("muscle_group")
         .order("name");
       if (error) throw error;
-      return (data as any[]).map((e) => ({ ...e, source: "custom" as const }));
+      return (data as any[]).map((e) => ({ ...e, name_pt: null, source: "custom" as const }));
     },
   });
 
   const allExercises: LibraryExercise[] = [...globalExercises, ...customExercises];
 
   const filteredLibrary = allExercises.filter((ex) => {
-    const matchSearch = !librarySearch || ex.name.toLowerCase().includes(librarySearch.toLowerCase());
+    const q = librarySearch.toLowerCase();
+    const matchSearch = !librarySearch || ex.name.toLowerCase().includes(q) || (ex.name_pt && ex.name_pt.toLowerCase().includes(q));
     const matchGroup = !filterGroup || ex.muscle_group === filterGroup;
     return matchSearch && matchGroup;
   });
@@ -82,7 +85,7 @@ export default function ExerciseForm({ exercise, onSave, onCancel, mode }: Props
   const muscleGroups = [...new Set(allExercises.map((e) => e.muscle_group))].sort();
 
   const selectFromLibrary = (ex: LibraryExercise) => {
-    setName(ex.name);
+    setName(ex.name_pt || ex.name);
     if (ex.video_url) setVideoUrl(ex.video_url);
     setShowLibrary(false);
     setLibrarySearch("");
@@ -179,7 +182,10 @@ export default function ExerciseForm({ exercise, onSave, onCancel, mode }: Props
                       onClick={() => selectFromLibrary(ex)}
                       className="w-full flex items-center gap-2 px-2 py-1.5 rounded-md text-left hover:bg-background transition-colors"
                     >
-                      <span className="text-xs font-medium text-foreground flex-1 truncate">{ex.name}</span>
+                      <div className="flex-1 min-w-0">
+                        <span className="text-xs font-medium text-foreground truncate block">{ex.name_pt || ex.name}</span>
+                        {ex.name_pt && <span className="text-[10px] text-muted-foreground truncate block">{ex.name}</span>}
+                      </div>
                       <span className="text-[10px] text-muted-foreground shrink-0">{ex.equipment || ex.muscle_group}</span>
                       {ex.source === "custom" && <span className="text-[9px] bg-primary/10 text-primary px-1.5 py-0.5 rounded-full shrink-0">Meu</span>}
                     </button>
