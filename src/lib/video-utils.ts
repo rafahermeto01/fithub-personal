@@ -1,9 +1,25 @@
 const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL;
-const MUSCLEWIKI_BASE = "https://api.musclewiki.com/stream/videos/branded/";
 
 /**
- * Given a video URL (MuscleWiki or YouTube), returns the appropriate
+ * Extracts just the filename from a MuscleWiki URL or returns the value as-is if it's already a filename.
+ */
+function extractMuscleWikiFilename(url: string): string | null {
+  if (url.includes("/branded/")) {
+    return url.split("/branded/").pop() || null;
+  }
+  // Already a bare filename like "male-barbell-bench-press-front.mp4"
+  if (url.endsWith(".mp4") && !url.startsWith("http")) {
+    return url;
+  }
+  return null;
+}
+
+/**
+ * Given a video URL (MuscleWiki full URL, bare filename, or YouTube), returns the appropriate
  * src for a <video> or <iframe> element.
+ * 
+ * IMPORTANT: This function reads video URLs directly from the database fields
+ * (video_front_male, video_side_male, etc.) — it NEVER generates filenames programmatically.
  */
 export function getVideoSrc(url: string | null | undefined): {
   type: "mp4" | "youtube" | null;
@@ -15,22 +31,12 @@ export function getVideoSrc(url: string | null | undefined): {
   const ytEmbed = getYouTubeEmbedUrl(url);
   if (ytEmbed) return { type: "youtube", src: ytEmbed };
 
-  // MuscleWiki direct URL → route through proxy
-  if (url.includes("api.musclewiki.com/stream/videos/")) {
-    const filename = url.split("/").pop();
-    if (filename) {
-      return {
-        type: "mp4",
-        src: `${SUPABASE_URL}/functions/v1/proxy-exercise-video?filename=${encodeURIComponent(filename)}`,
-      };
-    }
-  }
-
-  // Bare filename (e.g. "male-Barbell-barbell-curl-front.mp4") → route through proxy
-  if (/^(male|female)-[\w-]+-\w+\.mp4$/.test(url)) {
+  // MuscleWiki URL or bare .mp4 filename → route through proxy
+  const muscleWikiFilename = extractMuscleWikiFilename(url);
+  if (muscleWikiFilename) {
     return {
       type: "mp4",
-      src: `${SUPABASE_URL}/functions/v1/proxy-exercise-video?filename=${encodeURIComponent(url)}`,
+      src: `${SUPABASE_URL}/functions/v1/proxy-exercise-video?filename=${encodeURIComponent(muscleWikiFilename)}`,
     };
   }
 

@@ -53,6 +53,10 @@ interface LibraryExercise {
   muscle_group: string;
   equipment: string | null;
   video_url: string | null;
+  video_front_male: string | null;
+  video_side_male: string | null;
+  video_front_female: string | null;
+  video_side_female: string | null;
   thumbnail_url: string | null;
   created_at: string;
   is_custom?: boolean;
@@ -76,6 +80,12 @@ const mapGlobalExercise = (exercise: any): LibraryExercise => {
   const primaryTarget = Array.isArray(exercise.target_muscles) ? exercise.target_muscles[0] : null;
   const displayName = exercise.name_pt && !exercise.name_pt.startsWith("[REVISAR]") ? exercise.name_pt : exercise.name;
 
+  // Read video URLs directly from the database — NEVER generate filenames programmatically
+  const videoFrontMale = exercise.video_front_male || null;
+  const videoSideMale = exercise.video_side_male || null;
+  const videoFrontFemale = exercise.video_front_female || null;
+  const videoSideFemale = exercise.video_side_female || null;
+
   return {
     id: exercise.id,
     name: displayName,
@@ -84,11 +94,15 @@ const mapGlobalExercise = (exercise: any): LibraryExercise => {
     equipment: exercise.category || null,
     video_url:
       exercise.custom_video_url ||
-      exercise.video_front_male ||
-      exercise.video_side_male ||
-      exercise.video_front_female ||
-      exercise.video_side_female ||
+      videoFrontMale ||
+      videoSideMale ||
+      videoFrontFemale ||
+      videoSideFemale ||
       null,
+    video_front_male: videoFrontMale,
+    video_side_male: videoSideMale,
+    video_front_female: videoFrontFemale,
+    video_side_female: videoSideFemale,
     thumbnail_url: null,
     created_at: exercise.created_at,
     is_custom: false,
@@ -142,7 +156,7 @@ export default function ExerciseLibraryPage() {
         .order("muscle_group")
         .order("name");
       if (error) throw error;
-      return (data as any[]).map((e) => ({ ...e, name_en: e.name, is_custom: true })) as LibraryExercise[];
+      return (data as any[]).map((e) => ({ ...e, name_en: e.name, is_custom: true, video_front_male: null, video_side_male: null, video_front_female: null, video_side_female: null })) as LibraryExercise[];
     },
   });
 
