@@ -69,7 +69,7 @@ export default function Auth() {
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.4, ease: [0.2, 0.8, 0.2, 1] }}
-        className="w-full max-w-md"
+        className="w-full max-w-md mx-auto"
       >
         {/* Logo */}
         <div className="flex items-center justify-center gap-3 mb-8">
