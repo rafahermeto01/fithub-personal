@@ -8,3 +8,6 @@ verify_jwt = false
 
 [functions.translate-exercises]
 verify_jwt = false
+
+[functions.fix-video-filenames]
+verify_jwt = false
