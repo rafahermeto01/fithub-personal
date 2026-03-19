@@ -45,7 +45,7 @@ export default function ExerciseForm({ exercise, onSave, onCancel, mode }: Props
     queryFn: async () => {
       const { data, error } = await supabase
         .from("exercise_library")
-        .select("id, name, name_pt, category, target_muscles, video_front_male, video_side_male, custom_video_url")
+        .select("id, name, name_pt, category, target_muscles, video_front_male, video_side_male, video_front_female, video_side_female, custom_video_url")
         .order("name");
       if (error) throw error;
       return (data as any[]).map((e) => ({
