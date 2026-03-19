@@ -11,3 +11,6 @@ verify_jwt = false
 
 [functions.fix-video-filenames]
 verify_jwt = false
+
+[functions.debug-video-filenames]
+verify_jwt = false
