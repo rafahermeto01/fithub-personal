@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef, useCallback } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { ChevronRight, Check, Dumbbell, Clock, MessageSquare, Play, Square, Timer, Star, X } from "lucide-react";
+import { ChevronRight, Check, Dumbbell, Clock, MessageSquare, Play, Square, Timer, Star, X, ExternalLink } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/contexts/AuthContext";
@@ -8,17 +8,58 @@ import { Routine, Workout, Exercise, ExerciseLog } from "@/types/workout";
 import AppLayout from "@/components/AppLayout";
 import { cn } from "@/lib/utils";
 import { useToast } from "@/hooks/use-toast";
+import { getVideoSrc } from "@/lib/video-utils";
 
-function getYouTubeEmbedUrl(url: string): string | null {
-  try {
-    const u = new URL(url);
-    let videoId = "";
-    if (u.hostname.includes("youtube.com")) videoId = u.searchParams.get("v") || "";
-    else if (u.hostname.includes("youtu.be")) videoId = u.pathname.slice(1);
-    return videoId ? `https://www.youtube.com/embed/${videoId}` : null;
-  } catch {
-    return null;
+// ─── Exercise Video Player ──────────────────────────────────────────
+function ExerciseVideoPlayer({ video, exerciseName }: { video: { type: "mp4" | "youtube" | null; src: string | null }; exerciseName: string }) {
+  const [hasError, setHasError] = useState(false);
+
+  if (!video.src || !video.type) return null;
+
+  if (hasError) {
+    return (
+      <div className="aspect-video rounded-lg bg-secondary flex flex-col items-center justify-center gap-3 p-4">
+        <p className="text-xs text-muted-foreground text-center">Não foi possível carregar o vídeo</p>
+        <a
+          href={`https://www.youtube.com/results?search_query=${encodeURIComponent(exerciseName + " exercise")}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="flex items-center gap-1.5 text-xs text-primary hover:underline"
+        >
+          <ExternalLink className="w-3.5 h-3.5" />
+          Ver demonstração no YouTube
+        </a>
+      </div>
+    );
   }
+
+  if (video.type === "youtube") {
+    return (
+      <div className="aspect-video rounded-lg overflow-hidden bg-secondary">
+        <iframe src={video.src} className="w-full h-full" allowFullScreen title={exerciseName} />
+      </div>
+    );
+  }
+
+  return (
+    <div className="aspect-video rounded-lg overflow-hidden bg-black">
+      <video
+        src={video.src}
+        controls
+        autoPlay
+        loop
+        playsInline
+        crossOrigin="anonymous"
+        className="w-full h-full"
+        onError={() => {
+          console.error("Video failed to load:", video.src);
+          setHasError(true);
+        }}
+      >
+        Seu navegador não suporta reprodução de vídeo.
+      </video>
+    </div>
+  );
 }
 
 function formatTime(seconds: number): string {
@@ -351,8 +392,7 @@ function WorkoutExecution({ workout, onBack }: { workout: Workout; onBack: () =>
           const isExpanded = expandedExercise === exercise.id;
           const exerciseLogs = logs.filter((l) => l.exercise_id === exercise.id);
           const completedSets = exerciseLogs.filter((l) => l.completed).length;
-          const embedUrl = exercise.video_url ? getYouTubeEmbedUrl(exercise.video_url) : null;
-          const directVideoUrl = exercise.video_url && !embedUrl ? exercise.video_url : null;
+          const video = getVideoSrc(exercise.video_url);
 
           return (
             <div key={exercise.id} className="bg-card border border-border rounded-xl overflow-hidden">
@@ -373,23 +413,7 @@ function WorkoutExecution({ workout, onBack }: { workout: Workout; onBack: () =>
                 {isExpanded && (
                   <motion.div initial={{ height: 0 }} animate={{ height: "auto" }} exit={{ height: 0 }} className="overflow-hidden">
                     <div className="px-4 pb-4 space-y-3">
-                      {(embedUrl || directVideoUrl) && (
-                        <div className="aspect-video rounded-lg overflow-hidden bg-secondary">
-                          {embedUrl ? (
-                            <iframe src={embedUrl} className="w-full h-full" allowFullScreen title={exercise.name} />
-                          ) : (
-                            <video
-                              src={directVideoUrl ?? undefined}
-                              className="w-full h-full"
-                              controls
-                              playsInline
-                              preload="metadata"
-                            >
-                              Seu navegador não suporta reprodução de vídeo.
-                            </video>
-                          )}
-                        </div>
-                      )}
+                      <ExerciseVideoPlayer video={video} exerciseName={exercise.name} />
                       {exercise.notes && (
                         <div className="flex items-start gap-2 p-2 bg-secondary/50 rounded-lg">
                           <MessageSquare className="w-3.5 h-3.5 text-muted-foreground mt-0.5 flex-shrink-0" />
