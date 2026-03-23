@@ -5,6 +5,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Exercise } from "@/types/workout";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/contexts/AuthContext";
+import { translateMuscle, translateEquipment } from "@/utils/translations";
 
 interface LibraryExercise {
   id: string;
