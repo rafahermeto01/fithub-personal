@@ -613,28 +613,3 @@ function FeedbackModal({
   );
 }
 
-// ─── Set Row ─────────────────────────────────────────────────────────
-function SetRow({
-  setNumber, suggestedLoad, suggestedReps, log, onUpdate,
-}: {
-  setNumber: number; suggestedLoad: number | null; suggestedReps: string; log?: ExerciseLog;
-  onUpdate: (values: { load_kg?: number; reps_done?: number; completed: boolean }) => void;
-}) {
-  const [loadKg, setLoadKg] = useState(log?.load_kg?.toString() || suggestedLoad?.toString() || "");
-  const [repsDone, setRepsDone] = useState(log?.reps_done?.toString() || "");
-  const completed = log?.completed || false;
-  const inputClass = "w-full h-8 px-2 bg-secondary border border-border rounded-md text-sm text-foreground tabular-nums focus:outline-none focus:ring-1 focus:ring-primary text-center";
-
-  return (
-    <div className={cn("grid grid-cols-[40px_1fr_1fr_40px] gap-2 items-center", completed && "opacity-60")}>
-      <span className="text-xs font-bold text-center text-muted-foreground tabular-nums">{setNumber}</span>
-      <input type="number" step="0.5" value={loadKg} onChange={(e) => setLoadKg(e.target.value)} placeholder={suggestedLoad?.toString() || "—"} className={inputClass} />
-      <input type="number" value={repsDone} onChange={(e) => setRepsDone(e.target.value)} placeholder={suggestedReps} className={inputClass} />
-      <motion.button whileTap={{ scale: 0.85 }}
-        onClick={() => onUpdate({ load_kg: loadKg ? parseFloat(loadKg) : undefined, reps_done: repsDone ? parseInt(repsDone) : undefined, completed: !completed })}
-        className={cn("w-8 h-8 rounded-md flex items-center justify-center transition-colors", completed ? "bg-primary text-primary-foreground" : "bg-secondary border border-border")}>
-        <Check className="w-4 h-4" />
-      </motion.button>
-    </div>
-  );
-}
