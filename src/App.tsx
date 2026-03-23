@@ -16,6 +16,7 @@ import CommunityPage from "./pages/CommunityPage";
 import ExerciseLibraryPage from "./pages/ExerciseLibraryPage";
 import FinancialPage from "./pages/FinancialPage";
 import SettingsPage from "./pages/SettingsPage";
+import InstallAppPage from "./pages/InstallAppPage";
 import Placeholder from "./pages/Placeholder";
 import NotFound from "./pages/NotFound";
 
