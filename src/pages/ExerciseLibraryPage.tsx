@@ -134,7 +134,7 @@ export default function ExerciseLibraryPage() {
     queryFn: async () => {
       const { data, error } = await supabase
         .from("exercise_library")
-        .select("*")
+        .select("*, video_front_male, video_side_male, video_front_female, video_side_female")
         .order("name");
       if (error) throw error;
       return (data as any[]).map(mapGlobalExercise);
