@@ -6,6 +6,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/contexts/AuthContext";
 import AppLayout from "@/components/AppLayout";
 import { useToast } from "@/hooks/use-toast";
+import { translateMuscle, translateEquipment, MUSCLE_TRANSLATIONS } from "@/utils/translations";
 
 const MUSCLE_GROUPS = [
   "Peito", "Costas", "Ombros", "Bíceps", "Tríceps", "Antebraço",
@@ -425,8 +426,8 @@ export default function ExerciseLibraryPage() {
                               <div className="flex-1 min-w-0">
                                 <p className="text-sm font-medium text-foreground truncate">{ex.name}</p>
                                 <div className="flex items-center gap-2">
-                                  {ex.name !== ex.name_en && <span className="text-[10px] text-muted-foreground truncate">{ex.name_en}</span>}
-                                  {ex.equipment && <span className="text-[10px] text-muted-foreground truncate">{ex.equipment}</span>}
+                                {ex.name !== ex.name_en && <span className="text-[10px] text-muted-foreground truncate">{ex.name_en}</span>}
+                                  {ex.equipment && <span className="text-[10px] text-muted-foreground truncate">{translateEquipment(ex.equipment)}</span>}
                                   {ex.video_url && <span className="text-[10px] text-primary">📹 Vídeo</span>}
                                 </div>
                               </div>
