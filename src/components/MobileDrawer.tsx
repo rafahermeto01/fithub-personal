@@ -1,7 +1,7 @@
 import { Link, useLocation } from "react-router-dom";
 import {
   Home, Activity, Users, Settings, Calendar, Trophy,
-  DollarSign, CreditCard, ClipboardList, Library, Menu, X, LogOut
+  DollarSign, CreditCard, ClipboardList, Library, Menu, X, LogOut, Smartphone
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useAuth } from "@/contexts/AuthContext";
