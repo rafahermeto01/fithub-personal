@@ -190,7 +190,7 @@ export default function ExerciseForm({ exercise, onSave, onCancel, mode }: Props
                         <span className="text-xs font-medium text-foreground truncate block">{ex.name_pt || ex.name}</span>
                         {ex.name_pt && <span className="text-[10px] text-muted-foreground truncate block">{ex.name}</span>}
                       </div>
-                      <span className="text-[10px] text-muted-foreground shrink-0">{ex.equipment || ex.muscle_group}</span>
+                      <span className="text-[10px] text-muted-foreground shrink-0">{translateEquipment(ex.equipment) || translateMuscle(ex.muscle_group)}</span>
                       {ex.source === "custom" && <span className="text-[9px] bg-primary/10 text-primary px-1.5 py-0.5 rounded-full shrink-0">Meu</span>}
                     </button>
                   ))
