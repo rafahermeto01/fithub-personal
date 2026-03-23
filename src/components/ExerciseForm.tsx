@@ -172,7 +172,7 @@ export default function ExerciseForm({ exercise, onSave, onCancel, mode }: Props
                   className="h-7 px-2 bg-background border border-border rounded-md text-xs text-foreground"
                 >
                   <option value="">Todos</option>
-                  {muscleGroups.map((g) => <option key={g} value={g}>{g}</option>)}
+                  {muscleGroups.map((g) => <option key={g} value={g}>{translateMuscle(g)}</option>)}
                 </select>
               </div>
               <div className="max-h-48 overflow-y-auto space-y-0.5">
