@@ -16,6 +16,7 @@ import CommunityPage from "./pages/CommunityPage";
 import ExerciseLibraryPage from "./pages/ExerciseLibraryPage";
 import FinancialPage from "./pages/FinancialPage";
 import SettingsPage from "./pages/SettingsPage";
+import InstallAppPage from "./pages/InstallAppPage";
 import Placeholder from "./pages/Placeholder";
 import NotFound from "./pages/NotFound";
 
@@ -69,6 +70,7 @@ function AppRoutes() {
       <Route path="/admin/exercises" element={<ProtectedRoute><ExerciseLibraryPage /></ProtectedRoute>} />
       <Route path="/progress" element={<ProtectedRoute><Placeholder /></ProtectedRoute>} />
       <Route path="/settings" element={<ProtectedRoute><SettingsPage /></ProtectedRoute>} />
+      <Route path="/install" element={<ProtectedRoute><InstallAppPage /></ProtectedRoute>} />
       <Route path="*" element={<NotFound />} />
     </Routes>
   );

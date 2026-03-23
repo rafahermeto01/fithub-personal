@@ -1,7 +1,7 @@
 import { Link, useLocation } from "react-router-dom";
 import {
   Home, Activity, Users, Settings, Calendar, Trophy,
-  DollarSign, CreditCard, ClipboardList, Library, Menu, X, LogOut
+  DollarSign, CreditCard, ClipboardList, Library, Menu, X, LogOut, Smartphone
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useAuth } from "@/contexts/AuthContext";
@@ -21,6 +21,7 @@ const trainerItems = [
   { icon: Trophy, label: "Comunidade", path: "/community" },
   { icon: ClipboardList, label: "Check-in / Anamnese", path: "/checkin" },
   { icon: Settings, label: "Configurações", path: "/settings" },
+  { icon: Smartphone, label: "Baixar APP", path: "/install" },
 ];
 
 const studentItems = [
@@ -31,6 +32,7 @@ const studentItems = [
   { icon: Trophy, label: "Comunidade", path: "/community" },
   { icon: ClipboardList, label: "Check-in", path: "/checkin" },
   { icon: Settings, label: "Configurações", path: "/settings" },
+  { icon: Smartphone, label: "Baixar APP", path: "/install" },
 ];
 
 export default function MobileDrawer() {

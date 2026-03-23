@@ -1,5 +1,5 @@
 import { Link, useLocation } from "react-router-dom";
-import { Home, Activity, PlusSquare, Users, Settings, LogOut, Calendar, Trophy, Library, DollarSign, CreditCard } from "lucide-react";
+import { Home, Activity, PlusSquare, Users, Settings, LogOut, Calendar, Trophy, Library, DollarSign, CreditCard, Smartphone } from "lucide-react";
 import logo from "@/assets/logo.png";
 import { cn } from "@/lib/utils";
 import { useAuth } from "@/contexts/AuthContext";
@@ -17,6 +17,7 @@ const trainerItems = [
   { icon: Trophy, label: "Comunidade", path: "/community" },
   
   { icon: Settings, label: "Configurações", path: "/settings" },
+  { icon: Smartphone, label: "Baixar APP", path: "/install" },
 ];
 
 const studentItems = [
@@ -27,6 +28,7 @@ const studentItems = [
   { icon: Trophy, label: "Comunidade", path: "/community" },
   { icon: PlusSquare, label: "Check-in", path: "/checkin" },
   { icon: Settings, label: "Configurações", path: "/settings" },
+  { icon: Smartphone, label: "Baixar APP", path: "/install" },
 ];
 
 export default function DesktopSidebar() {
