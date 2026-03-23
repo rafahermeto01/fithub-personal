@@ -11,6 +11,7 @@ import Dashboard from "./pages/Dashboard";
 import StudentsPage from "./pages/StudentsPage";
 import StudentWorkoutsPage from "./pages/StudentWorkoutsPage";
 import StudentAnamnesisPage from "./pages/StudentAnamnesisPage";
+import AnamnesisPage from "./pages/AnamnesisPage";
 import CalendarPage from "./pages/CalendarPage";
 import CommunityPage from "./pages/CommunityPage";
 import ExerciseLibraryPage from "./pages/ExerciseLibraryPage";
@@ -64,6 +65,7 @@ function AppRoutes() {
       <Route path="/workouts" element={<ProtectedRoute>{profile?.role === "student" ? <StudentWorkoutsPage /> : <Placeholder />}</ProtectedRoute>} />
       
       <Route path="/checkin" element={<ProtectedRoute>{profile?.role === "student" ? <StudentAnamnesisPage /> : <Placeholder />}</ProtectedRoute>} />
+      <Route path="/anamnesis" element={<ProtectedRoute><AnamnesisPage /></ProtectedRoute>} />
       <Route path="/calendar" element={<ProtectedRoute><CalendarPage /></ProtectedRoute>} />
       <Route path="/community" element={<ProtectedRoute><CommunityPage /></ProtectedRoute>} />
       <Route path="/financial" element={<ProtectedRoute><FinancialPage /></ProtectedRoute>} />

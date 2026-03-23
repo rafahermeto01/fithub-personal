@@ -1,5 +1,5 @@
 import { Link, useLocation } from "react-router-dom";
-import { Home, Activity, PlusSquare, Users, Settings, LogOut, Calendar, Trophy, Library, DollarSign, CreditCard, Smartphone } from "lucide-react";
+import { Home, Activity, PlusSquare, Users, Settings, LogOut, Calendar, Trophy, Library, DollarSign, CreditCard, Smartphone, ClipboardList } from "lucide-react";
 import logo from "@/assets/logo.png";
 import { cn } from "@/lib/utils";
 import { useAuth } from "@/contexts/AuthContext";
@@ -11,7 +11,7 @@ const SUPER_ADMIN_EMAIL = "rafahermeto@hotmail.com";
 const trainerItems = [
   { icon: Home, label: "Dashboard", path: "/dashboard" },
   { icon: Users, label: "Alunos", path: "/students" },
-  { icon: Activity, label: "Treinos", path: "/workouts" },
+  { icon: ClipboardList, label: "Anamnese", path: "/anamnesis" },
   { icon: DollarSign, label: "Financeiro", path: "/financial" },
   { icon: Calendar, label: "Calendário", path: "/calendar" },
   { icon: Trophy, label: "Comunidade", path: "/community" },

@@ -15,7 +15,7 @@ const SUPER_ADMIN_EMAIL = "rafahermeto@hotmail.com";
 const trainerItems = [
   { icon: Home, label: "Dashboard", path: "/dashboard" },
   { icon: Users, label: "Alunos", path: "/students" },
-  { icon: Activity, label: "Treinos", path: "/workouts" },
+  { icon: ClipboardList, label: "Anamnese", path: "/anamnesis" },
   { icon: DollarSign, label: "Financeiro", path: "/financial" },
   { icon: Calendar, label: "Calendário", path: "/calendar" },
   { icon: Trophy, label: "Comunidade", path: "/community" },
