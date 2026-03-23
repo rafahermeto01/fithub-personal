@@ -11,6 +11,7 @@ import Dashboard from "./pages/Dashboard";
 import StudentsPage from "./pages/StudentsPage";
 import StudentWorkoutsPage from "./pages/StudentWorkoutsPage";
 import StudentAnamnesisPage from "./pages/StudentAnamnesisPage";
+import AnamnesisPage from "./pages/AnamnesisPage";
 import CalendarPage from "./pages/CalendarPage";
 import CommunityPage from "./pages/CommunityPage";
 import ExerciseLibraryPage from "./pages/ExerciseLibraryPage";
