@@ -428,23 +428,31 @@ function WorkoutExecution({ workout, onBack }: { workout: Workout; onBack: () =>
         {exercises.map((exercise) => {
           const isExpanded = expandedExercise === exercise.id;
           const exerciseLogs = logs.filter((l) => l.exercise_id === exercise.id);
-          const completedSets = exerciseLogs.filter((l) => l.completed).length;
+          const isDone = exerciseLogs.some((l) => l.completed);
           const video = getVideoSrc(exercise.video_url);
 
+          const toggleDone = () => {
+            upsertLog.mutate({ exercise_id: exercise.id, set_number: 1, completed: !isDone });
+          };
+
           return (
-            <div key={exercise.id} className="bg-card border border-border rounded-xl overflow-hidden">
-              <button onClick={() => setExpandedExercise(isExpanded ? null : exercise.id)} className="w-full p-4 flex items-center gap-3 text-left">
-                <div className={cn("w-8 h-8 rounded-lg flex items-center justify-center text-xs font-bold tabular-nums",
-                  completedSets === exercise.sets ? "bg-primary/20 text-primary" : "bg-secondary text-foreground")}>
-                  {completedSets}/{exercise.sets}
-                </div>
-                <div className="flex-1 min-w-0">
-                  <p className="text-sm font-medium text-foreground">{exercise.name}</p>
+            <div key={exercise.id} className={cn("bg-card border rounded-xl overflow-hidden transition-colors", isDone ? "border-primary/40" : "border-border")}>
+              <div className="flex items-center gap-3 p-4">
+                <motion.button
+                  whileTap={{ scale: 0.85 }}
+                  onClick={toggleDone}
+                  className={cn("w-8 h-8 rounded-lg flex items-center justify-center transition-colors shrink-0",
+                    isDone ? "bg-primary text-primary-foreground" : "bg-secondary border border-border")}
+                >
+                  <Check className="w-4 h-4" />
+                </motion.button>
+                <button onClick={() => setExpandedExercise(isExpanded ? null : exercise.id)} className="flex-1 min-w-0 text-left">
+                  <p className={cn("text-sm font-medium", isDone ? "text-muted-foreground line-through" : "text-foreground")}>{exercise.name}</p>
                   <p className="text-xs text-muted-foreground tabular-nums">
                     {exercise.sets}x{exercise.reps} · {exercise.load_kg ? `${exercise.load_kg}kg` : "—"} · <Clock className="w-3 h-3 inline" /> {exercise.rest_seconds}s
                   </p>
-                </div>
-              </button>
+                </button>
+              </div>
 
               <AnimatePresence>
                 {isExpanded && (
@@ -457,18 +465,6 @@ function WorkoutExecution({ workout, onBack }: { workout: Workout; onBack: () =>
                           <p className="text-xs text-muted-foreground">{exercise.notes}</p>
                         </div>
                       )}
-                      <div className="space-y-2">
-                        <div className="grid grid-cols-[40px_1fr_1fr_40px] gap-2 text-[10px] uppercase tracking-wider font-semibold text-muted-foreground px-1">
-                          <span>Série</span><span>Carga (kg)</span><span>Reps</span><span>✓</span>
-                        </div>
-                        {Array.from({ length: exercise.sets }, (_, i) => {
-                          const log = exerciseLogs.find((l) => l.set_number === i + 1);
-                          return (
-                            <SetRow key={i} setNumber={i + 1} suggestedLoad={exercise.load_kg} suggestedReps={exercise.reps} log={log}
-                              onUpdate={(values) => upsertLog.mutate({ exercise_id: exercise.id, set_number: i + 1, rest_seconds: exercise.rest_seconds, ...values })} />
-                          );
-                        })}
-                      </div>
                     </div>
                   </motion.div>
                 )}
