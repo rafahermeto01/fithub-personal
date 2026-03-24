@@ -5,12 +5,23 @@ import { motion } from "framer-motion";
 import { CreditCard, CheckCircle, Clock, AlertTriangle, Package } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
+import { addMonths } from "date-fns";
 
 const PERIODICITY_LABELS: Record<string, string> = {
   monthly: "Mensal",
   quarterly: "Trimestral",
   semiannual: "Semestral",
   annual: "Anual",
+};
+
+const getMonthsToAdd = (periodicity: string | undefined): number => {
+  switch (periodicity) {
+    case 'annual': return 12;
+    case 'semiannual': return 6;
+    case 'quarterly': return 3;
+    case 'monthly':
+    default: return 1;
+  }
 };
 
 const statusConfig: Record<string, { label: string; icon: any; className: string }> = {
@@ -53,6 +64,24 @@ export default function StudentPlanView() {
 
   const isLoading = loadingPlan || loadingPayments;
 
+  const planData = studentPlan ? (Array.isArray(studentPlan.plans) ? studentPlan.plans[0] : studentPlan.plans) : null;
+  const priceValue = Number(planData?.price);
+  const formattedPrice = !isNaN(priceValue) ? priceValue.toFixed(2) : "0.00";
+
+  let validUntilDate: Date | null = null;
+  if (studentPlan) {
+    const latestPaidPayment = payments.find((p: any) => p.status === 'paid');
+    if (latestPaidPayment) {
+      const monthsToAdd = getMonthsToAdd(planData?.periodicity);
+      validUntilDate = addMonths(new Date(latestPaidPayment.due_date), monthsToAdd);
+    } else if (payments.length > 0) {
+      const oldestPayment = payments[payments.length - 1];
+      validUntilDate = new Date(oldestPayment.due_date);
+    } else {
+      validUntilDate = new Date(studentPlan.start_date);
+    }
+  }
+
   return (
     <div className="w-full max-w-full px-4 sm:px-6 lg:px-8 py-6 max-w-2xl mx-auto">
       <motion.div
@@ -79,38 +108,35 @@ export default function StudentPlanView() {
             <div className="flex items-start justify-between">
               <div>
                 <p className="text-xs uppercase tracking-wider font-semibold text-muted-foreground">Plano Ativo</p>
-                {(() => {
-                  const planData = Array.isArray(studentPlan.plans) ? studentPlan.plans[0] : studentPlan.plans;
-                  const priceValue = Number(planData?.price);
-                  const formattedPrice = !isNaN(priceValue) ? priceValue.toFixed(2) : "0.00";
-                  
-                  return (
-                    <>
-                      <h2 className="text-xl font-display font-bold text-foreground mt-1">
-                        {planData?.name || "Plano"}
-                      </h2>
-                      <div className="flex items-center gap-2 mt-2">
-                        <span className="text-lg font-bold text-primary">R$ {formattedPrice}</span>
-                        {planData?.periodicity && (
-                          <Badge variant="secondary" className="text-[10px]">
-                            {PERIODICITY_LABELS[planData.periodicity] || planData.periodicity}
-                          </Badge>
-                        )}
-                      </div>
-                      {planData?.description && (
-                        <p className="text-xs text-muted-foreground mt-2">{planData.description}</p>
-                      )}
-                    </>
-                  );
-                })()}
+                <h2 className="text-xl font-display font-bold text-foreground mt-1">
+                  {planData?.name || "Plano"}
+                </h2>
+                <div className="flex items-center gap-2 mt-2">
+                  <span className="text-lg font-bold text-primary">R$ {formattedPrice}</span>
+                  {planData?.periodicity && (
+                    <Badge variant="secondary" className="text-[10px]">
+                      {PERIODICITY_LABELS[planData.periodicity] || planData.periodicity}
+                    </Badge>
+                  )}
+                </div>
+                {planData?.description && (
+                  <p className="text-xs text-muted-foreground mt-2">{planData.description}</p>
+                )}
               </div>
               <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center">
                 <CreditCard className="w-5 h-5 text-primary" />
               </div>
             </div>
-            <p className="text-[10px] text-muted-foreground mt-3">
-              Desde {new Date(studentPlan.start_date).toLocaleDateString("pt-BR")}
-            </p>
+            <div className="flex items-center justify-between mt-3">
+              <p className="text-[10px] text-muted-foreground">
+                Desde {new Date(studentPlan.start_date).toLocaleDateString("pt-BR")}
+              </p>
+              {validUntilDate && (
+                <p className="text-[10px] font-medium text-emerald-600 bg-emerald-500/10 px-2.5 py-1 rounded-full border border-emerald-500/20">
+                  Validade: {validUntilDate.toLocaleDateString("pt-BR")}
+                </p>
+              )}
+            </div>
           </div>
 
           {/* Payment History */}
