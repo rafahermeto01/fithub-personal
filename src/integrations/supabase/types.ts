@@ -208,6 +208,7 @@ export type Database = {
           end_date: string
           id: string
           invite_code: string
+          is_public: boolean
           is_team_based: boolean
           name: string
           scoring_type: string
@@ -222,6 +223,7 @@ export type Database = {
           end_date: string
           id?: string
           invite_code?: string
+          is_public?: boolean
           is_team_based?: boolean
           name: string
           scoring_type?: string
@@ -236,6 +238,7 @@ export type Database = {
           end_date?: string
           id?: string
           invite_code?: string
+          is_public?: boolean
           is_team_based?: boolean
           name?: string
           scoring_type?: string

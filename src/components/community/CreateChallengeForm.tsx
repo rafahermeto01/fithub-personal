@@ -22,6 +22,7 @@ export default function CreateChallengeForm({ onCreated, onCancel }: Props) {
   const [endDate, setEndDate] = useState("");
   const [scoringType, setScoringType] = useState("workouts");
   const [isTeamBased, setIsTeamBased] = useState(false);
+  const [isPublic, setIsPublic] = useState(true);
   const [loading, setLoading] = useState(false);
 
   const handleSubmit = async () => {
@@ -40,6 +41,7 @@ export default function CreateChallengeForm({ onCreated, onCancel }: Props) {
           end_date: endDate,
           scoring_type: scoringType,
           is_team_based: isTeamBased,
+          is_public: isPublic,
         })
         .select("id")
         .single();
@@ -104,12 +106,32 @@ export default function CreateChallengeForm({ onCreated, onCancel }: Props) {
         </div>
       </div>
 
-      <label className="flex items-center gap-2 cursor-pointer">
+      <div>
+        <label className="text-[10px] uppercase tracking-wider font-semibold text-muted-foreground mb-1 block">Visibilidade</label>
+        <div className="flex bg-secondary p-1 rounded-lg">
+          <button
+            onClick={() => setIsPublic(true)}
+            className={cn("flex-1 px-3 py-1.5 rounded-md text-xs font-medium transition-colors",
+              isPublic ? "bg-card text-foreground shadow-sm" : "text-muted-foreground hover:text-foreground")}
+          >
+            Público
+          </button>
+          <button
+            onClick={() => setIsPublic(false)}
+            className={cn("flex-1 px-3 py-1.5 rounded-md text-xs font-medium transition-colors",
+              !isPublic ? "bg-card text-foreground shadow-sm" : "text-muted-foreground hover:text-foreground")}
+          >
+            Privado
+          </button>
+        </div>
+      </div>
+
+      <label className="flex items-center gap-2 cursor-pointer mt-2">
         <input type="checkbox" checked={isTeamBased} onChange={(e) => setIsTeamBased(e.target.checked)} className="rounded border-border" />
         <span className="text-sm text-foreground">Desafio por equipes</span>
       </label>
 
-      <div className="flex gap-2 pt-1">
+      <div className="flex gap-2 pt-1 mt-2">
         <button onClick={handleSubmit} disabled={loading} className="flex-1 px-4 py-2 bg-primary text-primary-foreground rounded-lg text-sm font-medium hover:bg-primary/90 transition-colors disabled:opacity-50">
           {loading ? "Criando..." : "Criar Desafio"}
         </button>

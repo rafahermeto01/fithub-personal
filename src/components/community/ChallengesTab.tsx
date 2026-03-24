@@ -50,6 +50,7 @@ export default function ChallengesTab() {
         .from("challenges")
         .select("*, challenge_members(count)")
         .eq("status", "active")
+        .eq("is_public", true)
         .order("created_at", { ascending: false })
         .limit(20);
       if (error) throw error;
