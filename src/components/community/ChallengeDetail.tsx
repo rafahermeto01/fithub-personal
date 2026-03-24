@@ -169,9 +169,26 @@ export default function ChallengeDetail({ challengeId }: { challengeId: string }
       });
       if (error) throw error;
 
+      // Award +1 point for manual post (GymRats rule)
+      try {
+        const { data: membership } = await supabase
+          .from("challenge_members")
+          .select("id, points")
+          .eq("challenge_id", challengeId)
+          .eq("user_id", userId!)
+          .single();
+        if (membership) {
+          await supabase
+            .from("challenge_members")
+            .update({ points: (membership.points || 0) + 1 })
+            .eq("id", membership.id);
+        }
+      } catch {}
+
       setPostTitle("");
       setPostImage(null);
       queryClient.invalidateQueries({ queryKey: ["challenge-posts", challengeId] });
+      queryClient.invalidateQueries({ queryKey: ["challenge-members", challengeId] });
       toast.success("Post publicado!");
     } catch {
       toast.error("Erro ao publicar.");

@@ -529,6 +529,56 @@ function FeedbackModal({
         await supabase.from("exercise_logs").delete().eq("student_id", user!.id).in("exercise_id", exerciseIds);
       }
 
+      // ─── GymRats-style: Award challenge points & auto-post ───
+      try {
+        // Find all challenges the user is a member of
+        const { data: memberships } = await supabase
+          .from("challenge_members")
+          .select("id, challenge_id, points")
+          .eq("user_id", user!.id);
+
+        if (memberships && memberships.length > 0) {
+          const challengeIds = memberships.map(m => m.challenge_id);
+          // Only award points for active challenges
+          const { data: activeChallenges } = await supabase
+            .from("challenges")
+            .select("id, scoring_type")
+            .in("id", challengeIds)
+            .eq("status", "active");
+
+          if (activeChallenges) {
+            for (const challenge of activeChallenges) {
+              const membership = memberships.find(m => m.challenge_id === challenge.id);
+              if (!membership) continue;
+
+              // Calculate points based on scoring type (GymRats rules)
+              let pointsToAdd = 1; // Default: 1 point per workout
+              if (challenge.scoring_type === "minutes") {
+                pointsToAdd = Math.max(1, Math.floor(elapsed / 60));
+              }
+
+              // Increment points
+              await supabase
+                .from("challenge_members")
+                .update({ points: (membership.points || 0) + pointsToAdd })
+                .eq("id", membership.id);
+
+              // Auto-post in challenge feed
+              await supabase.from("challenge_posts").insert({
+                challenge_id: challenge.id,
+                user_id: user!.id,
+                title: `Completou: ${workout.name} 💪 (${formatTime(elapsed)})`,
+                workout_duration_seconds: elapsed,
+                workout_type: workout.name,
+              });
+            }
+          }
+        }
+      } catch (challengeErr) {
+        // Non-blocking: don't fail the workout save if challenge update fails
+        console.error("Challenge points error:", challengeErr);
+      }
+
       toast({ title: "Treino finalizado! 💪", description: `Duração: ${formatTime(elapsed)}` });
       onClose();
     } catch (e: any) {
