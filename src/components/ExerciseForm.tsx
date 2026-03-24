@@ -1,11 +1,12 @@
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { Search, X, Library } from "lucide-react";
+import { Search, X, Library, Plus, PenLine } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Exercise } from "@/types/workout";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/contexts/AuthContext";
 import { translateMuscle, translateEquipment } from "@/utils/translations";
+import { cn } from "@/lib/utils";
 
 interface LibraryExercise {
   id: string;
@@ -33,7 +34,7 @@ export default function ExerciseForm({ exercise, onSave, onCancel, mode }: Props
   const [restSeconds, setRestSeconds] = useState(exercise?.rest_seconds || 60);
   const [notes, setNotes] = useState(exercise?.notes || "");
   const [videoUrl, setVideoUrl] = useState(exercise?.video_url || "");
-  const [showLibrary, setShowLibrary] = useState(false);
+  const [activeTab, setActiveTab] = useState<"library" | "manual">(mode === "create" ? "library" : "manual");
   const [librarySearch, setLibrarySearch] = useState("");
   const [filterGroup, setFilterGroup] = useState("");
 
@@ -91,7 +92,7 @@ export default function ExerciseForm({ exercise, onSave, onCancel, mode }: Props
   const selectFromLibrary = (ex: LibraryExercise) => {
     setName(ex.name_pt || ex.name);
     if (ex.video_url) setVideoUrl(ex.video_url);
-    setShowLibrary(false);
+    setActiveTab("manual");
     setLibrarySearch("");
     setFilterGroup("");
   };
@@ -112,96 +113,166 @@ export default function ExerciseForm({ exercise, onSave, onCancel, mode }: Props
   const inputClass = "w-full h-8 px-2 bg-background border border-border rounded-md text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-primary";
   const labelClass = "text-[10px] uppercase tracking-wider font-semibold text-muted-foreground mb-1 block";
 
-  return (
-    <form onSubmit={handleSubmit} className="space-y-3">
-      {/* Name + Library Button */}
-      <div>
-        <label className={labelClass}>Nome do Exercício</label>
-        <div className="flex gap-1.5">
-          <input
-            type="text"
-            value={name}
-            onChange={(e) => setName(e.target.value)}
-            placeholder="Ex: Supino Reto"
-            required
-            className={`${inputClass} flex-1`}
-            autoFocus={mode === "create"}
-          />
-          {mode === "create" && (
-            <button
-              type="button"
-              onClick={() => setShowLibrary(!showLibrary)}
-              className="h-8 px-2.5 bg-secondary border border-border rounded-md flex items-center gap-1 text-xs text-muted-foreground hover:text-primary hover:border-primary/30 transition-colors shrink-0"
-              title="Importar da biblioteca"
-            >
-              <Library className="w-3.5 h-3.5" />
-              <span className="hidden sm:inline">Biblioteca</span>
+  // Edit mode: show only the manual form
+  if (mode === "edit") {
+    return (
+      <form onSubmit={handleSubmit} className="space-y-3">
+        <ManualFormFields
+          name={name} setName={setName} sets={sets} setSets={setSets}
+          reps={reps} setReps={setReps} loadKg={loadKg} setLoadKg={setLoadKg}
+          restSeconds={restSeconds} setRestSeconds={setRestSeconds} notes={notes}
+          setNotes={setNotes} videoUrl={videoUrl} setVideoUrl={setVideoUrl}
+          inputClass={inputClass} labelClass={labelClass} mode={mode}
+        />
+        <div className="flex gap-2">
+          <button type="submit" className="h-8 px-4 bg-primary text-primary-foreground font-semibold text-xs rounded-lg hover:opacity-90 transition-opacity">
+            Salvar
+          </button>
+          {onCancel && (
+            <button type="button" onClick={onCancel} className="h-8 px-4 text-muted-foreground text-xs rounded-lg hover:bg-secondary transition-colors">
+              Cancelar
             </button>
           )}
         </div>
+      </form>
+    );
+  }
+
+  // Create mode: tabs (Library first, Manual second)
+  return (
+    <div className="space-y-3">
+      {/* Tab Toggle */}
+      <div className="flex gap-1 bg-background/50 rounded-lg p-1">
+        <button
+          type="button"
+          onClick={() => setActiveTab("library")}
+          className={cn("flex-1 flex items-center justify-center gap-1.5 h-8 rounded-md text-xs font-semibold transition-colors",
+            activeTab === "library" ? "bg-card text-foreground shadow-sm" : "text-muted-foreground hover:text-foreground")}
+        >
+          <Library className="w-3.5 h-3.5" /> Biblioteca
+        </button>
+        <button
+          type="button"
+          onClick={() => setActiveTab("manual")}
+          className={cn("flex-1 flex items-center justify-center gap-1.5 h-8 rounded-md text-xs font-semibold transition-colors",
+            activeTab === "manual" ? "bg-card text-foreground shadow-sm" : "text-muted-foreground hover:text-foreground")}
+        >
+          <PenLine className="w-3.5 h-3.5" /> Cadastrar Novo
+        </button>
       </div>
 
-      {/* Library Picker */}
-      <AnimatePresence>
-        {showLibrary && (
-          <motion.div
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: "auto", opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            className="overflow-hidden"
-          >
-            <div className="bg-secondary/50 border border-border rounded-lg p-2.5 space-y-2">
-              <div className="flex items-center justify-between">
-                <p className="text-[10px] uppercase tracking-wider font-semibold text-muted-foreground">Biblioteca de Exercícios</p>
-                <button type="button" onClick={() => setShowLibrary(false)} className="p-0.5"><X className="w-3.5 h-3.5 text-muted-foreground" /></button>
-              </div>
-              <div className="flex gap-1.5">
-                <div className="relative flex-1">
-                  <Search className="absolute left-2 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-muted-foreground" />
-                  <input
-                    type="text"
-                    value={librarySearch}
-                    onChange={(e) => setLibrarySearch(e.target.value)}
-                    placeholder="Buscar..."
-                    className="w-full h-7 pl-7 pr-2 bg-background border border-border rounded-md text-xs text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-primary"
-                  />
-                </div>
-                <select
-                  value={filterGroup}
-                  onChange={(e) => setFilterGroup(e.target.value)}
-                  className="h-7 px-2 bg-background border border-border rounded-md text-xs text-foreground"
-                >
-                  <option value="">Todos</option>
-                  {muscleGroups.map((g) => <option key={g} value={g}>{translateMuscle(g)}</option>)}
-                </select>
-              </div>
-              <div className="max-h-48 overflow-y-auto space-y-0.5">
-                {filteredLibrary.length === 0 ? (
-                  <p className="text-xs text-muted-foreground text-center py-3">Nenhum exercício encontrado.</p>
-                ) : (
-                  filteredLibrary.map((ex) => (
-                    <button
-                      key={`${ex.source}-${ex.id}`}
-                      type="button"
-                      onClick={() => selectFromLibrary(ex)}
-                      className="w-full flex items-center gap-2 px-2 py-1.5 rounded-md text-left hover:bg-background transition-colors"
-                    >
-                      <div className="flex-1 min-w-0">
-                        <span className="text-xs font-medium text-foreground truncate block">{ex.name_pt || ex.name}</span>
-                        {ex.name_pt && <span className="text-[10px] text-muted-foreground truncate block">{ex.name}</span>}
-                      </div>
-                      <span className="text-[10px] text-muted-foreground shrink-0">{translateEquipment(ex.equipment) || translateMuscle(ex.muscle_group)}</span>
-                      {ex.source === "custom" && <span className="text-[9px] bg-primary/10 text-primary px-1.5 py-0.5 rounded-full shrink-0">Meu</span>}
-                    </button>
-                  ))
-                )}
-              </div>
+      {/* Library Tab */}
+      {activeTab === "library" && (
+        <div className="space-y-2">
+          {/* Search + Filter */}
+          <div className="flex gap-1.5">
+            <div className="relative flex-1">
+              <Search className="absolute left-2 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-muted-foreground" />
+              <input
+                type="text"
+                value={librarySearch}
+                onChange={(e) => setLibrarySearch(e.target.value)}
+                placeholder="Buscar exercício..."
+                className="w-full h-8 pl-7 pr-2 bg-background border border-border rounded-md text-xs text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-primary"
+                autoFocus
+              />
             </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+            <select
+              value={filterGroup}
+              onChange={(e) => setFilterGroup(e.target.value)}
+              className="h-8 px-2 bg-background border border-border rounded-md text-xs text-foreground"
+            >
+              <option value="">Todos</option>
+              {muscleGroups.map((g) => <option key={g} value={g}>{translateMuscle(g)}</option>)}
+            </select>
+          </div>
 
-      <div className="grid grid-cols-4 gap-2">
+          {/* Exercise list */}
+          <div className="max-h-72 sm:max-h-96 overflow-y-auto space-y-0.5 rounded-lg border border-border bg-background/30 p-1">
+            {filteredLibrary.length === 0 ? (
+              <p className="text-xs text-muted-foreground text-center py-6">Nenhum exercício encontrado.</p>
+            ) : (
+              filteredLibrary.map((ex) => (
+                <button
+                  key={`${ex.source}-${ex.id}`}
+                  type="button"
+                  onClick={() => selectFromLibrary(ex)}
+                  className="w-full flex items-center gap-2 px-2.5 py-2 rounded-md text-left hover:bg-secondary transition-colors"
+                >
+                  <div className="flex-1 min-w-0">
+                    <span className="text-xs font-medium text-foreground truncate block">{ex.name_pt || ex.name}</span>
+                    {ex.name_pt && <span className="text-[10px] text-muted-foreground truncate block">{ex.name}</span>}
+                  </div>
+                  <span className="text-[10px] text-muted-foreground shrink-0">{translateEquipment(ex.equipment) || translateMuscle(ex.muscle_group)}</span>
+                  {ex.source === "custom" && <span className="text-[9px] bg-primary/10 text-primary px-1.5 py-0.5 rounded-full shrink-0">Meu</span>}
+                </button>
+              ))
+            )}
+          </div>
+
+          <p className="text-[10px] text-muted-foreground text-center">
+            Clique em um exercício para selecioná-lo e configurar séries, carga e descanso.
+          </p>
+        </div>
+      )}
+
+      {/* Manual / Config Tab */}
+      {activeTab === "manual" && (
+        <form onSubmit={handleSubmit} className="space-y-3">
+          <ManualFormFields
+            name={name} setName={setName} sets={sets} setSets={setSets}
+            reps={reps} setReps={setReps} loadKg={loadKg} setLoadKg={setLoadKg}
+            restSeconds={restSeconds} setRestSeconds={setRestSeconds} notes={notes}
+            setNotes={setNotes} videoUrl={videoUrl} setVideoUrl={setVideoUrl}
+            inputClass={inputClass} labelClass={labelClass} mode={mode}
+          />
+          <div className="flex gap-2">
+            <button type="submit" className="h-8 px-4 bg-primary text-primary-foreground font-semibold text-xs rounded-lg hover:opacity-90 transition-opacity">
+              Adicionar
+            </button>
+            {onCancel && (
+              <button type="button" onClick={onCancel} className="h-8 px-4 text-muted-foreground text-xs rounded-lg hover:bg-secondary transition-colors">
+                Cancelar
+              </button>
+            )}
+          </div>
+        </form>
+      )}
+    </div>
+  );
+}
+
+// ─── Manual Form Fields (reusable) ─────────────────────────────────
+function ManualFormFields({
+  name, setName, sets, setSets, reps, setReps, loadKg, setLoadKg,
+  restSeconds, setRestSeconds, notes, setNotes, videoUrl, setVideoUrl,
+  inputClass, labelClass, mode,
+}: {
+  name: string; setName: (v: string) => void;
+  sets: number; setSets: (v: number) => void;
+  reps: string; setReps: (v: string) => void;
+  loadKg: string; setLoadKg: (v: string) => void;
+  restSeconds: number; setRestSeconds: (v: number) => void;
+  notes: string; setNotes: (v: string) => void;
+  videoUrl: string; setVideoUrl: (v: string) => void;
+  inputClass: string; labelClass: string; mode: string;
+}) {
+  return (
+    <>
+      <div>
+        <label className={labelClass}>Nome do Exercício</label>
+        <input
+          type="text"
+          value={name}
+          onChange={(e) => setName(e.target.value)}
+          placeholder="Ex: Supino Reto"
+          required
+          className={inputClass}
+          autoFocus={mode === "create"}
+        />
+      </div>
+
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
         <div>
           <label className={labelClass}>Séries</label>
           <input type="number" value={sets} onChange={(e) => setSets(parseInt(e.target.value) || 0)} min={1} className={inputClass} />
@@ -235,20 +306,6 @@ export default function ExerciseForm({ exercise, onSave, onCancel, mode }: Props
           className="w-full px-2 py-1.5 bg-background border border-border rounded-md text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-primary resize-none"
         />
       </div>
-
-      <div className="flex gap-2">
-        <button
-          type="submit"
-          className="h-8 px-4 bg-primary text-primary-foreground font-semibold text-xs rounded-lg hover:opacity-90 transition-opacity"
-        >
-          {mode === "create" ? "Adicionar" : "Salvar"}
-        </button>
-        {onCancel && (
-          <button type="button" onClick={onCancel} className="h-8 px-4 text-muted-foreground text-xs rounded-lg hover:bg-secondary transition-colors">
-            Cancelar
-          </button>
-        )}
-      </div>
-    </form>
+    </>
   );
 }
