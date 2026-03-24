@@ -79,16 +79,30 @@ export default function StudentPlanView() {
             <div className="flex items-start justify-between">
               <div>
                 <p className="text-xs uppercase tracking-wider font-semibold text-muted-foreground">Plano Ativo</p>
-                <h2 className="text-xl font-display font-bold text-foreground mt-1">{(studentPlan.plans as any)?.name}</h2>
-                <div className="flex items-center gap-2 mt-2">
-                  <span className="text-lg font-bold text-primary">R$ {Number((studentPlan.plans as any)?.price).toFixed(2)}</span>
-                  <Badge variant="secondary" className="text-[10px]">
-                    {PERIODICITY_LABELS[(studentPlan.plans as any)?.periodicity] || (studentPlan.plans as any)?.periodicity}
-                  </Badge>
-                </div>
-                {(studentPlan.plans as any)?.description && (
-                  <p className="text-xs text-muted-foreground mt-2">{(studentPlan.plans as any).description}</p>
-                )}
+                {(() => {
+                  const planData = Array.isArray(studentPlan.plans) ? studentPlan.plans[0] : studentPlan.plans;
+                  const priceValue = Number(planData?.price);
+                  const formattedPrice = !isNaN(priceValue) ? priceValue.toFixed(2) : "0.00";
+                  
+                  return (
+                    <>
+                      <h2 className="text-xl font-display font-bold text-foreground mt-1">
+                        {planData?.name || "Plano"}
+                      </h2>
+                      <div className="flex items-center gap-2 mt-2">
+                        <span className="text-lg font-bold text-primary">R$ {formattedPrice}</span>
+                        {planData?.periodicity && (
+                          <Badge variant="secondary" className="text-[10px]">
+                            {PERIODICITY_LABELS[planData.periodicity] || planData.periodicity}
+                          </Badge>
+                        )}
+                      </div>
+                      {planData?.description && (
+                        <p className="text-xs text-muted-foreground mt-2">{planData.description}</p>
+                      )}
+                    </>
+                  );
+                })()}
               </div>
               <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center">
                 <CreditCard className="w-5 h-5 text-primary" />
