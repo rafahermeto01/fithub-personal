@@ -482,6 +482,7 @@ function WorkoutExecution({ workout, onBack }: { workout: Workout; onBack: () =>
             trainerId={routineData?.trainer_id || ""}
             startedAt={workoutTimer.startedAt!}
             elapsed={workoutTimer.elapsed}
+            exercises={exercises}
             onClose={() => { setShowFeedback(false); onBack(); }}
           />
         )}
@@ -492,9 +493,9 @@ function WorkoutExecution({ workout, onBack }: { workout: Workout; onBack: () =>
 
 // ─── Feedback Modal ──────────────────────────────────────────────────
 function FeedbackModal({
-  workout, trainerId, startedAt, elapsed, onClose,
+  workout, trainerId, startedAt, elapsed, exercises, onClose,
 }: {
-  workout: Workout; trainerId: string; startedAt: Date; elapsed: number; onClose: () => void;
+  workout: Workout; trainerId: string; startedAt: Date; elapsed: number; exercises: Exercise[]; onClose: () => void;
 }) {
   const { user } = useAuth();
   const { toast } = useToast();
@@ -521,6 +522,12 @@ function FeedbackModal({
 
       // Update last_workout_at on profile
       await supabase.from("profiles").update({ last_workout_at: finishedAt.current.toISOString() }).eq("id", user!.id);
+
+      // Clear the temporary exercise checks so the next session starts fresh
+      const exerciseIds = exercises.map(e => e.id);
+      if (exerciseIds.length > 0) {
+        await supabase.from("exercise_logs").delete().eq("student_id", user!.id).in("exercise_id", exerciseIds);
+      }
 
       toast({ title: "Treino finalizado! 💪", description: `Duração: ${formatTime(elapsed)}` });
       onClose();
