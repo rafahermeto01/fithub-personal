@@ -19,12 +19,30 @@
     <meta name="twitter:image" content="https://storage.googleapis.com/gpt-engineer-file-uploads/ZnHWL2yPf3OGyDPGndQ2QSM4OrG3/social-images/social-1773775375389-Gemini_Generated_Image_f7wautf7wautf7wa.webp">
     <meta property="og:title" content="FitHub - Personal">
   <meta name="twitter:title" content="FitHub - Personal">
-  <meta property="og:description" content="Fithub é um app que conecta você ao seu personal sem precisar de se locomover! Tenha seu treino, dicas, comunidade e tudo que precisa em um só lugar!">
-  <meta name="twitter:description" content="Fithub é um app que conecta você ao seu personal sem precisar de se locomover! Tenha seu treino, dicas, comunidade e tudo que precisa em um só lugar!">
-</head>
+    <meta property="og:description" content="Fithub é um app que conecta você ao seu personal sem precisar de se locomover! Tenha seu treino, dicas, comunidade e tudo que precisa em um só lugar!">
+    <meta name="twitter:description" content="Fithub é um app que conecta você ao seu personal sem precisar de se locomover! Tenha seu treino, dicas, comunidade e tudo que precisa em um só lugar!">
+    
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#AAFF00">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="FitHub">
+    <link rel="apple-touch-icon" href="/icons/icon-192.png">
+  </head>
 
   <body>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('/sw.js').then(registration => {
+            console.log('SW registered: ', registration);
+          }).catch(registrationError => {
+            console.log('SW registration failed: ', registrationError);
+          });
+        });
+      }
+    </script>
   </body>
 </html>
