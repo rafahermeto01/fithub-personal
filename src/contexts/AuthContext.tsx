@@ -33,22 +33,35 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [loading, setLoading] = useState(true);
 
   const fetchProfile = async (userId: string) => {
-    const { data } = await supabase
-      .from("profiles")
-      .select("*")
-      .eq("id", userId)
-      .single();
-    if (data) {
-      if ((data as any).blocked) {
-        await supabase.auth.signOut();
+    try {
+      console.log("Fetching profile for user:", userId);
+      const { data, error } = await supabase
+        .from("profiles")
+        .select("*")
+        .eq("id", userId)
+        .single();
+      console.log("Profile result:", data, error);
+      if (error) {
+        console.error("Profile fetch error:", error);
         setProfile(null);
-        setSession(null);
-        setUser(null);
-        toast.error("Sua conta foi suspensa. Entre em contato com o suporte.");
         return;
       }
-      console.log("Profile loaded:", data);
-      setProfile(data as Profile);
+      if (data) {
+        if ((data as any).blocked) {
+          await supabase.auth.signOut();
+          setProfile(null);
+          setSession(null);
+          setUser(null);
+          toast.error("Sua conta foi suspensa. Entre em contato com o suporte.");
+          return;
+        }
+        setProfile(data as Profile);
+      } else {
+        setProfile(null);
+      }
+    } catch (err) {
+      console.error("Profile fetch exception:", err);
+      setProfile(null);
     }
   };
 
