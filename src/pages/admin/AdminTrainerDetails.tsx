@@ -1,7 +1,8 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useParams, useNavigate } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
-import { ArrowLeft, User, Mail, Calendar, Activity, ShieldBan, ShieldCheck } from "lucide-react";
+import { useAuth } from "@/contexts/AuthContext";
+import { ArrowLeft, User, Mail, Calendar, Activity, ShieldBan, ShieldCheck, ShieldAlert } from "lucide-react";
 import { format } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import { toast } from "sonner";
@@ -11,6 +12,7 @@ export default function AdminTrainerDetails() {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
   const queryClient = useQueryClient();
+  const { user: currentUser } = useAuth();
 
   const { data: users, isLoading } = useQuery({
     queryKey: ["admin-users"],
@@ -71,7 +73,13 @@ export default function AdminTrainerDetails() {
 
   const students = users.filter(u => u.role === "student" && u.trainer_id === trainer.id);
 
+  const isSelf = currentUser?.id === trainer.id;
+
   const handleToggleBlock = () => {
+    if (isSelf) {
+      toast.error("Você não pode bloquear sua própria conta.");
+      return;
+    }
     const actionStr = trainer.blocked ? "desbloquear" : "bloquear";
     if (confirm(`Tem certeza que deseja ${actionStr} ${trainer.full_name || "este usuário"}?`)) {
       toggleBlock.mutate({ trainerId: trainer.id, blocked: !trainer.blocked });
@@ -135,23 +143,32 @@ export default function AdminTrainerDetails() {
           </div>
 
           <div className="pt-6 border-t border-[#2A2A2A]">
-            <Button
-              className={`w-full flex items-center justify-center gap-2 ${
-                trainer.blocked 
-                  ? "bg-[#00CC66] hover:bg-[#00CC66]/90 text-white" 
-                  : "bg-[#FF4444] hover:bg-[#FF4444]/90 text-white"
-              }`}
-              onClick={handleToggleBlock}
-              disabled={toggleBlock.isPending}
-            >
-              {trainer.blocked ? <ShieldCheck className="w-4 h-4" /> : <ShieldBan className="w-4 h-4" />}
-              {trainer.blocked ? "Desbloquear Personal" : "Bloquear Personal"}
-            </Button>
-            <p className="text-xs text-[#8A8A8A] text-center mt-3">
-              {trainer.blocked 
-                ? "Permitir acesso à plataforma novamente." 
-                : "Impede o login futuro do personal. Os alunos atuais dele apenas verão um aviso."}
-            </p>
+            {isSelf ? (
+              <div className="flex items-center gap-2 px-4 py-3 bg-[#2A2A2A] rounded-xl text-[#8A8A8A] text-sm">
+                <ShieldAlert className="w-4 h-4 text-[#AAFF00] flex-shrink-0" />
+                <span>Você não pode bloquear sua própria conta.</span>
+              </div>
+            ) : (
+              <>
+                <Button
+                  className={`w-full flex items-center justify-center gap-2 ${
+                    trainer.blocked 
+                      ? "bg-[#00CC66] hover:bg-[#00CC66]/90 text-white" 
+                      : "bg-[#FF4444] hover:bg-[#FF4444]/90 text-white"
+                  }`}
+                  onClick={handleToggleBlock}
+                  disabled={toggleBlock.isPending}
+                >
+                  {trainer.blocked ? <ShieldCheck className="w-4 h-4" /> : <ShieldBan className="w-4 h-4" />}
+                  {trainer.blocked ? "Desbloquear Personal" : "Bloquear Personal"}
+                </Button>
+                <p className="text-xs text-[#8A8A8A] text-center mt-3">
+                  {trainer.blocked 
+                    ? "Permitir acesso à plataforma novamente." 
+                    : "Impede o login futuro do personal. Os alunos atuais dele apenas verão um aviso."}
+                </p>
+              </>
+            )}
           </div>
         </div>
 

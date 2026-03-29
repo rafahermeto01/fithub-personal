@@ -1,7 +1,7 @@
 import { Link, useLocation } from "react-router-dom";
 import {
   Home, Activity, Users, Settings, Calendar, Trophy,
-  DollarSign, CreditCard, ClipboardList, Library, Menu, X, LogOut, Smartphone, ShieldCheck
+  DollarSign, CreditCard, ClipboardList, Menu, LogOut, Smartphone, PlusSquare
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useAuth } from "@/contexts/AuthContext";
@@ -10,8 +10,6 @@ import { ThemeToggle } from "./ThemeToggle";
 import logo from "@/assets/logo.png";
 import { useState } from "react";
 
-const SUPER_ADMIN_EMAIL = "rafahermeto@hotmail.com";
-
 const trainerItems = [
   { icon: Home, label: "Dashboard", path: "/dashboard" },
   { icon: Users, label: "Alunos", path: "/students" },
@@ -19,7 +17,6 @@ const trainerItems = [
   { icon: DollarSign, label: "Financeiro", path: "/financial" },
   { icon: Calendar, label: "Calendário", path: "/calendar" },
   { icon: Trophy, label: "Comunidade", path: "/community" },
-  { icon: ClipboardList, label: "Check-in / Anamnese", path: "/checkin" },
   { icon: Settings, label: "Configurações", path: "/settings" },
   { icon: Smartphone, label: "Baixar APP", path: "/install" },
 ];
@@ -30,20 +27,16 @@ const studentItems = [
   { icon: CreditCard, label: "Meu Plano", path: "/financial" },
   { icon: Calendar, label: "Calendário", path: "/calendar" },
   { icon: Trophy, label: "Comunidade", path: "/community" },
-  { icon: ClipboardList, label: "Check-in", path: "/checkin" },
+  { icon: PlusSquare, label: "Check-in", path: "/checkin" },
   { icon: Settings, label: "Configurações", path: "/settings" },
   { icon: Smartphone, label: "Baixar APP", path: "/install" },
 ];
 
 export default function MobileDrawer() {
   const location = useLocation();
-  const { profile, user, signOut } = useAuth();
+  const { profile, signOut } = useAuth();
   const [open, setOpen] = useState(false);
-  const isSuperAdmin = user?.email === SUPER_ADMIN_EMAIL;
-  const baseItems = profile?.role === "trainer" ? trainerItems : studentItems;
-  const items = isSuperAdmin
-    ? [...baseItems, { icon: Library, label: "Biblioteca", path: "/admin/exercises" }, { icon: ShieldCheck, label: "Admin", path: "/admin" }]
-    : baseItems;
+  const items = profile?.role === "trainer" ? trainerItems : studentItems;
 
   return (
     <Sheet open={open} onOpenChange={setOpen}>

@@ -47,7 +47,7 @@ function ProtectedRoute({ children }: { children: React.ReactNode }) {
 }
 
 function AuthRoute({ children }: { children: React.ReactNode }) {
-  const { session, loading } = useAuth();
+  const { session, profile, loading } = useAuth();
 
   if (loading) {
     return (
@@ -57,7 +57,19 @@ function AuthRoute({ children }: { children: React.ReactNode }) {
     );
   }
 
-  if (session) return <Navigate to="/dashboard" replace />;
+  if (session) {
+    // Wait for profile to load before redirecting
+    if (!profile) {
+      return (
+        <div className="min-h-screen flex items-center justify-center bg-background">
+          <div className="w-8 h-8 border-2 border-primary border-t-transparent rounded-full animate-spin" />
+        </div>
+      );
+    }
+    if (profile.role === "admin") return <Navigate to="/admin" replace />;
+    return <Navigate to="/dashboard" replace />;
+  }
+
   return <>{children}</>;
 }
 

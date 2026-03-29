@@ -1,12 +1,10 @@
 import { Link, useLocation } from "react-router-dom";
-import { Home, Activity, PlusSquare, Users, Settings, LogOut, Calendar, Trophy, Library, DollarSign, CreditCard, Smartphone, ClipboardList, ShieldCheck } from "lucide-react";
+import { Home, Activity, PlusSquare, Users, Settings, LogOut, Calendar, Trophy, DollarSign, CreditCard, Smartphone, ClipboardList } from "lucide-react";
 import logo from "@/assets/logo.png";
 import { cn } from "@/lib/utils";
 import { useAuth } from "@/contexts/AuthContext";
 import { motion } from "framer-motion";
 import { ThemeToggle } from "./ThemeToggle";
-
-const SUPER_ADMIN_EMAIL = "rafahermeto@hotmail.com";
 
 const trainerItems = [
   { icon: Home, label: "Dashboard", path: "/dashboard" },
@@ -15,7 +13,6 @@ const trainerItems = [
   { icon: DollarSign, label: "Financeiro", path: "/financial" },
   { icon: Calendar, label: "Calendário", path: "/calendar" },
   { icon: Trophy, label: "Comunidade", path: "/community" },
-  
   { icon: Settings, label: "Configurações", path: "/settings" },
   { icon: Smartphone, label: "Baixar APP", path: "/install" },
 ];
@@ -33,12 +30,8 @@ const studentItems = [
 
 export default function DesktopSidebar() {
   const location = useLocation();
-  const { profile, user, signOut } = useAuth();
-  const isSuperAdmin = user?.email === SUPER_ADMIN_EMAIL;
-  const baseItems = profile?.role === "trainer" ? trainerItems : studentItems;
-  const items = isSuperAdmin
-    ? [...baseItems, { icon: Library, label: "Biblioteca", path: "/admin/exercises" }, { icon: ShieldCheck, label: "Admin", path: "/admin" }]
-    : baseItems;
+  const { profile, signOut } = useAuth();
+  const items = profile?.role === "trainer" ? trainerItems : studentItems;
 
   return (
     <aside className="hidden lg:flex flex-col w-60 min-h-screen bg-card border-r border-border p-4">
