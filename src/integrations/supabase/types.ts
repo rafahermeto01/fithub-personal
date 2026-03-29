@@ -815,6 +815,7 @@ export type Database = {
       profiles: {
         Row: {
           avatar_url: string | null
+          blocked: boolean
           created_at: string
           full_name: string | null
           id: string
@@ -827,6 +828,7 @@ export type Database = {
         }
         Insert: {
           avatar_url?: string | null
+          blocked?: boolean
           created_at?: string
           full_name?: string | null
           id: string
@@ -839,6 +841,7 @@ export type Database = {
         }
         Update: {
           avatar_url?: string | null
+          blocked?: boolean
           created_at?: string
           full_name?: string | null
           id?: string
@@ -1137,7 +1140,21 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      admin_get_users: {
+        Args: never
+        Returns: {
+          blocked: boolean
+          created_at: string
+          email: string
+          full_name: string
+          id: string
+          role: string
+          trainer_id: string
+          updated_at: string
+        }[]
+      }
       generate_invite_code: { Args: never; Returns: string }
+      is_admin: { Args: never; Returns: boolean }
       is_super_admin: { Args: never; Returns: boolean }
     }
     Enums: {
