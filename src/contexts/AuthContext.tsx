@@ -33,84 +33,49 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [loading, setLoading] = useState(true);
 
   const fetchProfile = async (userId: string) => {
-    try {
-      const { data, error } = await supabase
-        .from("profiles")
-        .select("*")
-        .eq("id", userId)
-        .single();
-        
-      if (error) {
-        console.error("AuthContext - Profile fetch error:", error);
-      }
-      
-      if (data) {
-        if ((data as any).blocked) {
-          await supabase.auth.signOut();
-          setProfile(null);
-          setSession(null);
-          setUser(null);
-          toast.error("Sua conta foi suspensa. Entre em contato com o suporte.");
-          return;
-        }
-        console.log("Profile loaded:", data);
-        setProfile(data as Profile);
-      } else {
+    const { data } = await supabase
+      .from("profiles")
+      .select("*")
+      .eq("id", userId)
+      .single();
+    if (data) {
+      if ((data as any).blocked) {
+        await supabase.auth.signOut();
         setProfile(null);
+        setSession(null);
+        setUser(null);
+        toast.error("Sua conta foi suspensa. Entre em contato com o suporte.");
+        return;
       }
-    } catch (error) {
-      console.error("AuthContext - fetchProfile exception:", error);
-      setProfile(null);
+      console.log("Profile loaded:", data);
+      setProfile(data as Profile);
     }
   };
 
   useEffect(() => {
-    let mounted = true;
-
-    const initSession = async () => {
-      try {
-        const { data: { session } } = await supabase.auth.getSession();
-        if (mounted) {
-          setSession(session);
-          setUser(session?.user ?? null);
-          if (session?.user) {
-            await fetchProfile(session.user.id);
-          } else {
-            setProfile(null);
-          }
-        }
-      } catch (error) {
-        console.error("AuthContext - getSession error:", error);
-      } finally {
-        if (mounted) setLoading(false);
-      }
-    };
-
-    initSession();
-
     const { data: { subscription } } = supabase.auth.onAuthStateChange(
-      async (event, session) => {
-        if (event === 'INITIAL_SESSION') return; // Handled by initSession
-        
-        if (mounted) {
-          setSession(session);
-          setUser(session?.user ?? null);
-          if (session?.user) {
-            setLoading(true);
-            await fetchProfile(session.user.id);
-            setLoading(false);
-          } else {
-            setProfile(null);
-            setLoading(false);
-          }
+      async (_event, session) => {
+        setSession(session);
+        setUser(session?.user ?? null);
+        if (session?.user) {
+          await fetchProfile(session.user.id);
+        } else {
+          setProfile(null);
         }
+        setLoading(false);
       }
     );
 
-    return () => {
-      mounted = false;
-      subscription.unsubscribe();
-    };
+    supabase.auth.getSession().then(async ({ data: { session } }) => {
+      setSession(session);
+      setUser(session?.user ?? null);
+      if (session?.user) {
+        await fetchProfile(session.user.id);
+      }
+      setLoading(false);
+    });
+
+    return () => subscription.unsubscribe();
   }, []);
 
   const signUp = async (email: string, password: string, metadata: Record<string, string>) => {
