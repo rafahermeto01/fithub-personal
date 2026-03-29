@@ -1,5 +1,5 @@
 import { Link, useLocation } from "react-router-dom";
-import { Home, Activity, PlusSquare, Users, Settings, LogOut, Calendar, Trophy, Library, DollarSign, CreditCard, Smartphone, ClipboardList } from "lucide-react";
+import { Home, Activity, PlusSquare, Users, Settings, LogOut, Calendar, Trophy, Library, DollarSign, CreditCard, Smartphone, ClipboardList, ShieldCheck } from "lucide-react";
 import logo from "@/assets/logo.png";
 import { cn } from "@/lib/utils";
 import { useAuth } from "@/contexts/AuthContext";
@@ -37,7 +37,7 @@ export default function DesktopSidebar() {
   const isSuperAdmin = user?.email === SUPER_ADMIN_EMAIL;
   const baseItems = profile?.role === "trainer" ? trainerItems : studentItems;
   const items = isSuperAdmin
-    ? [...baseItems, { icon: Library, label: "Biblioteca", path: "/admin/exercises" }]
+    ? [...baseItems, { icon: Library, label: "Biblioteca", path: "/admin/exercises" }, { icon: ShieldCheck, label: "Admin", path: "/admin" }]
     : baseItems;
 
   return (

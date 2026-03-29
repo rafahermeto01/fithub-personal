@@ -1,7 +1,7 @@
 import { Link, useLocation } from "react-router-dom";
 import {
   Home, Activity, Users, Settings, Calendar, Trophy,
-  DollarSign, CreditCard, ClipboardList, Library, Menu, X, LogOut, Smartphone
+  DollarSign, CreditCard, ClipboardList, Library, Menu, X, LogOut, Smartphone, ShieldCheck
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useAuth } from "@/contexts/AuthContext";
@@ -42,7 +42,7 @@ export default function MobileDrawer() {
   const isSuperAdmin = user?.email === SUPER_ADMIN_EMAIL;
   const baseItems = profile?.role === "trainer" ? trainerItems : studentItems;
   const items = isSuperAdmin
-    ? [...baseItems, { icon: Library, label: "Biblioteca", path: "/admin/exercises" }]
+    ? [...baseItems, { icon: Library, label: "Biblioteca", path: "/admin/exercises" }, { icon: ShieldCheck, label: "Admin", path: "/admin" }]
     : baseItems;
 
   return (

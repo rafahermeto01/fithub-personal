@@ -2,14 +2,16 @@ import { createContext, useContext, useEffect, useState, ReactNode } from "react
 import { Session, User } from "@supabase/supabase-js";
 import { supabase } from "@/integrations/supabase/client";
 import { useNavigate } from "react-router-dom";
+import { toast } from "sonner";
 
 interface Profile {
   id: string;
   full_name: string | null;
-  role: "trainer" | "student";
+  role: "trainer" | "student" | "admin";
   invite_code: string | null;
   trainer_id: string | null;
   avatar_url: string | null;
+  blocked?: boolean;
 }
 
 interface AuthContextType {
@@ -36,7 +38,17 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       .select("*")
       .eq("id", userId)
       .single();
-    if (data) setProfile(data as Profile);
+    if (data) {
+      if (data.blocked) {
+        await supabase.auth.signOut();
+        setProfile(null);
+        setSession(null);
+        setUser(null);
+        toast.error("Sua conta foi suspensa. Entre em contato com o suporte.");
+        return;
+      }
+      setProfile(data as Profile);
+    }
   };
 
   useEffect(() => {

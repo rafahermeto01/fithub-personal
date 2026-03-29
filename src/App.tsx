@@ -21,6 +21,13 @@ import InstallAppPage from "./pages/InstallAppPage";
 import Placeholder from "./pages/Placeholder";
 import NotFound from "./pages/NotFound";
 import LandingPage from "./pages/LandingPage";
+import { AdminRoute } from "./components/AdminRoute";
+import { AdminLayout } from "./components/AdminLayout";
+import AdminDashboard from "./pages/admin/AdminDashboard";
+import AdminTrainers from "./pages/admin/AdminTrainers";
+import AdminTrainerDetails from "./pages/admin/AdminTrainerDetails";
+import AdminStudents from "./pages/admin/AdminStudents";
+import AdminStudentDetails from "./pages/admin/AdminStudentDetails";
 
 const queryClient = new QueryClient();
 
@@ -74,6 +81,15 @@ function AppRoutes() {
       <Route path="/progress" element={<ProtectedRoute><Placeholder /></ProtectedRoute>} />
       <Route path="/settings" element={<ProtectedRoute><SettingsPage /></ProtectedRoute>} />
       <Route path="/install" element={<ProtectedRoute><InstallAppPage /></ProtectedRoute>} />
+      
+      <Route path="/admin" element={<AdminRoute><AdminLayout /></AdminRoute>}>
+        <Route index element={<AdminDashboard />} />
+        <Route path="trainers" element={<AdminTrainers />} />
+        <Route path="trainers/:id" element={<AdminTrainerDetails />} />
+        <Route path="students" element={<AdminStudents />} />
+        <Route path="students/:id" element={<AdminStudentDetails />} />
+      </Route>
+
       <Route path="*" element={<NotFound />} />
     </Routes>
   );
