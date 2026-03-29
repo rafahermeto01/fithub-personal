@@ -39,7 +39,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       .eq("id", userId)
       .single();
     if (data) {
-      if (data.blocked) {
+      if ((data as any).blocked) {
         await supabase.auth.signOut();
         setProfile(null);
         setSession(null);
@@ -47,6 +47,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         toast.error("Sua conta foi suspensa. Entre em contato com o suporte.");
         return;
       }
+      console.log("Profile loaded:", data);
       setProfile(data as Profile);
     }
   };
@@ -57,7 +58,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         setSession(session);
         setUser(session?.user ?? null);
         if (session?.user) {
-          setTimeout(() => fetchProfile(session.user.id), 0);
+          await fetchProfile(session.user.id);
         } else {
           setProfile(null);
         }
@@ -65,11 +66,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       }
     );
 
-    supabase.auth.getSession().then(({ data: { session } }) => {
+    supabase.auth.getSession().then(async ({ data: { session } }) => {
       setSession(session);
       setUser(session?.user ?? null);
       if (session?.user) {
-        fetchProfile(session.user.id);
+        await fetchProfile(session.user.id);
       }
       setLoading(false);
     });

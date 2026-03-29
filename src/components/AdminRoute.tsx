@@ -14,7 +14,7 @@ export function AdminRoute({ children }: { children: React.ReactNode }) {
 
   if (!session) return <Navigate to="/auth" replace />;
 
-  console.log("AdminRoute - user role:", profile?.role);
+  console.log("AdminRoute check - role:", profile?.role, "isAdmin:", profile?.role === 'admin');
 
   if (profile?.role !== "admin") {
     return <Navigate to="/dashboard" replace />;
