@@ -62,17 +62,33 @@ export default function StudentPlanAssigner({ studentId, studentName }: Props) {
       if (currentPlan) {
         await supabase.from("student_plans").update({ status: "inactive" }).eq("id", currentPlan.id);
       }
-      const { error } = await supabase.from("student_plans").insert({
+      const { data: newPlan, error: insertError } = await supabase.from("student_plans").insert({
         student_id: studentId,
         plan_id: selectedPlanId,
         trainer_id: user!.id,
-      });
-      if (error) throw error;
+      }).select().single();
+      if (insertError) throw insertError;
+
+      const plan = plans.find((p: any) => p.id === selectedPlanId);
+      if (plan) {
+        const todayStr = new Date().toISOString().split("T")[0];
+        const { error: paymentError } = await supabase.from("payments").insert({
+          student_plan_id: newPlan.id,
+          trainer_id: user!.id,
+          student_id: studentId,
+          amount: plan.price,
+          due_date: todayStr,
+          status: "pending"
+        });
+        if (paymentError) throw paymentError;
+      }
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["student-plan", studentId] });
       queryClient.invalidateQueries({ queryKey: ["student-plans-list"] });
-      toast.success("Plano atribuído!");
+      queryClient.invalidateQueries({ queryKey: ["billing-payments"] });
+      queryClient.invalidateQueries({ queryKey: ["financial-payments"] });
+      toast.success("Plano atribuído e primeira cobrança gerada!");
       setSelectedPlanId("");
     },
     onError: () => toast.error("Erro ao atribuir plano."),

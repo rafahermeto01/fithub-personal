@@ -18,8 +18,9 @@ export default function RevenueChart({ payments }: Props) {
 
       const total = payments
         .filter((p: any) => {
-          const pd = new Date(p.due_date);
-          return pd.getMonth() === month && pd.getFullYear() === year && p.status === "paid";
+          if (p.status !== "paid" || !p.paid_at) return false;
+          const pd = new Date(p.paid_at);
+          return pd.getMonth() === month && pd.getFullYear() === year;
         })
         .reduce((acc: number, p: any) => acc + Number(p.amount), 0);
 

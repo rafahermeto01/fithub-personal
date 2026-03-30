@@ -35,12 +35,16 @@ export default function TrainerFinancial() {
     return d.getMonth() === currentMonth && d.getFullYear() === currentYear;
   });
 
-  const receitaMes = monthPayments
-    .filter((p: any) => p.status === "paid")
+  const receitaMes = payments
+    .filter((p: any) => {
+      if (p.status !== "paid" || !p.paid_at) return false;
+      const d = new Date(p.paid_at);
+      return d.getMonth() === currentMonth && d.getFullYear() === currentYear;
+    })
     .reduce((acc: number, p: any) => acc + Number(p.amount), 0);
 
   const inadimplentes = payments.filter(
-    (p: any) => p.status === "overdue" || (p.status === "pending" && new Date(p.due_date) < now)
+    (p: any) => p.status !== "paid" && new Date(p.due_date) < now
   ).length;
 
   const previsao = monthPayments.reduce((acc: number, p: any) => acc + Number(p.amount), 0);
