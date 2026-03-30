@@ -181,7 +181,7 @@
         left: 0;
         right: 0;
         z-index: 100;
-        padding: 16px 24px;
+        padding: 12px 16px;
         background: rgba(10, 10, 10, 0.8);
         backdrop-filter: blur(20px);
         -webkit-backdrop-filter: blur(20px);
@@ -229,7 +229,7 @@
         align-items: center;
         justify-content: center;
         text-align: center;
-        padding: 120px 24px 40px;
+        padding: 90px 16px 40px;
         overflow: hidden;
       }
 
@@ -259,7 +259,7 @@
       }
 
       .hero h1 {
-        font-size: clamp(2.2rem, 6vw, 4.2rem);
+        font-size: clamp(1.8rem, 6vw, 4.2rem);
         font-weight: 900;
         line-height: 1.05;
         letter-spacing: -2px;
@@ -285,12 +285,13 @@
       }
 
       .hero-sub {
-        font-size: clamp(1rem, 2.5vw, 1.2rem);
+        font-size: clamp(0.9rem, 2.5vw, 1.2rem);
         color: var(--text-secondary);
         max-width: 560px;
         line-height: 1.6;
         margin-bottom: 36px;
         font-weight: 300;
+        padding: 0 12px;
       }
 
       .hero-buttons {
@@ -298,6 +299,10 @@
         gap: 16px;
         flex-wrap: wrap;
         justify-content: center;
+        flex-direction: column;
+        align-items: center;
+        width: 100%;
+        padding: 0 16px;
       }
 
       .btn-primary {
@@ -315,6 +320,9 @@
         text-decoration: none;
         transition: all 0.3s;
         letter-spacing: -0.3px;
+        width: 100%;
+        justify-content: center;
+        text-align: center;
       }
 
       .btn-primary:hover {
@@ -346,6 +354,9 @@
         cursor: pointer;
         text-decoration: none;
         transition: all 0.3s;
+        width: 100%;
+        justify-content: center;
+        text-align: center;
       }
 
       .btn-secondary:hover {
@@ -552,25 +563,26 @@
       }
 
       .section-title {
-        font-size: clamp(1.8rem, 4vw, 2.8rem);
+        font-size: clamp(1.4rem, 4vw, 2.8rem);
         font-weight: 800;
         letter-spacing: -1.5px;
         line-height: 1.15;
         max-width: 700px;
         margin: 0 auto 60px;
+        padding: 0 12px;
       }
 
       /* PAIN */
       .pain-section {
-        padding: 120px 24px;
+        padding: 80px 16px;
         text-align: center;
         position: relative;
       }
 
       .pain-grid {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-        gap: 16px;
+        grid-template-columns: 1fr;
+        gap: 12px;
         max-width: 900px;
         margin: 0 auto;
       }
@@ -616,14 +628,14 @@
 
       /* FEATURES */
       .features-section {
-        padding: 120px 24px;
+        padding: 80px 16px;
         position: relative;
       }
 
       .features-grid {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-        gap: 20px;
+        grid-template-columns: 1fr;
+        gap: 12px;
         max-width: 1100px;
         margin: 0 auto;
       }
@@ -686,15 +698,15 @@
       }
 
       .feature-highlight {
-        grid-column: 1/-1;
+        grid-column: auto;
         display: grid;
-        grid-template-columns: 1fr 1fr;
+        grid-template-columns: 1fr;
         gap: 40px;
         align-items: center;
         background: linear-gradient(135deg, var(--bg-card), rgba(170, 255, 0, 0.03));
         border: 1px solid var(--border-accent);
         border-radius: 24px;
-        padding: 48px 40px;
+        padding: 24px 16px;
       }
 
       .feature-highlight-text h3 {
@@ -719,11 +731,12 @@
         font-size: 0.8rem;
         color: var(--accent);
         line-height: 2;
+        display: none;
       }
 
       /* COMPARE */
       .compare-section {
-        padding: 120px 24px;
+        padding: 80px 16px;
         position: relative;
       }
 
@@ -746,8 +759,8 @@
       }
 
       .compare-cell {
-        padding: 18px 24px;
-        font-size: 0.9rem;
+        padding: 12px 10px;
+        font-size: 0.78rem;
         display: flex;
         align-items: center;
       }
@@ -782,13 +795,13 @@
 
       /* TESTIMONIALS */
       .testimonials-section {
-        padding: 120px 24px;
+        padding: 80px 16px;
       }
 
       .testimonials-grid {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-        gap: 20px;
+        grid-template-columns: 1fr;
+        gap: 12px;
         max-width: 1000px;
         margin: 0 auto;
       }
@@ -847,16 +860,28 @@
 
       /* PRICING */
       .pricing-section {
-        padding: 120px 24px;
+        padding: 80px 16px;
         position: relative;
       }
 
-      .pricing-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      .pricing-scroll-wrapper {
+        overflow-x: auto;
+        overflow-y: hidden;
+        -webkit-overflow-scrolling: touch;
+        padding: 20px 0 20px 16px;
+        margin: 0 -16px;
+        scrollbar-width: none;
+      }
+
+      .pricing-scroll-wrapper::-webkit-scrollbar {
+        display: none;
+      }
+
+      .pricing-scroll {
+        display: flex;
         gap: 16px;
-        max-width: 1200px;
-        margin: 0 auto;
+        width: max-content;
+        padding-right: 16px;
       }
 
       .pricing-card {
@@ -867,6 +892,10 @@
         text-align: center;
         position: relative;
         transition: all 0.3s;
+        min-width: 260px;
+        max-width: 280px;
+        scroll-snap-align: start;
+        flex-shrink: 0;
       }
 
       .pricing-card.featured {
@@ -926,7 +955,7 @@
       }
 
       .pricing-price {
-        font-size: 3rem;
+        font-size: 2.2rem;
         font-weight: 900;
         letter-spacing: -2px;
         margin-bottom: 4px;
@@ -1020,7 +1049,7 @@
         background: linear-gradient(135deg, var(--bg-card), rgba(170, 255, 0, 0.05));
         border: 1px solid var(--border-accent);
         border-radius: 32px;
-        padding: 64px 40px;
+        padding: 40px 20px;
         position: relative;
       }
 
@@ -1055,18 +1084,97 @@
         color: var(--accent);
       }
 
-      @media (max-width:768px) {
+      @media (min-width: 769px) {
+        .hero-buttons {
+          flex-direction: row;
+          width: auto;
+          padding: 0;
+        }
+
+        .btn-primary,
+        .btn-secondary {
+          width: auto;
+        }
+
+        .pain-grid {
+          grid-template-columns: repeat(3, 1fr);
+          gap: 16px;
+        }
+
+        .features-grid {
+          grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+          gap: 20px;
+        }
+
+        .feature-highlight {
+          grid-column: 1 / -1;
+          grid-template-columns: 1fr 1fr;
+          padding: 48px 40px;
+        }
+
+        .feature-highlight-visual {
+          display: block;
+        }
+
+        .testimonials-grid {
+          grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+          gap: 20px;
+        }
+
+        .compare-cell {
+          padding: 18px 24px;
+          font-size: 0.9rem;
+        }
+
+        .pain-section,
+        .features-section,
+        .compare-section,
+        .testimonials-section,
+        .pricing-section {
+          padding: 120px 24px;
+        }
+
+        .final-cta-box {
+          padding: 64px 40px;
+        }
+
+        nav {
+          padding: 16px 24px;
+        }
+
         .hero {
-          padding: 100px 20px 40px;
+          padding: 120px 24px 40px;
         }
 
-        .pain-grid,
-        .features-grid,
-        .testimonials-grid,
-        .pricing-grid {
-          grid-template-columns: 1fr;
+        .pricing-price {
+          font-size: 3rem;
         }
 
+        .pricing-scroll-wrapper {
+          overflow: visible;
+          padding: 0;
+          margin: 0 auto;
+          max-width: 1200px;
+        }
+
+        .pricing-scroll {
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+          gap: 16px;
+          overflow: visible;
+          width: auto;
+          padding-right: 0;
+        }
+
+        .pricing-card {
+          min-width: auto;
+          max-width: none;
+          scroll-snap-align: unset;
+          flex-shrink: 1;
+        }
+      }
+
+      @media (max-width: 768px) {
         .feature-highlight {
           grid-column: auto;
           grid-template-columns: 1fr;
@@ -1075,19 +1183,6 @@
 
         .feature-highlight-visual {
           display: none;
-        }
-
-        .compare-cell {
-          padding: 12px 16px;
-          font-size: 0.8rem;
-        }
-
-        .final-cta-box {
-          padding: 40px 24px;
-        }
-
-        .pricing-price {
-          font-size: 2.5rem;
         }
 
         .section-title {
@@ -1360,52 +1455,54 @@
         <div class="section-label">Planos</div>
         <h2 class="section-title">Comece grátis. Cresça no seu ritmo.</h2>
       </div>
-      <div class="pricing-grid">
-        <div class="pricing-card">
-          <div class="pricing-plan-name">Grátis</div>
-          <div class="pricing-price">R$0 <span>/mês</span></div>
-          <div class="pricing-desc">Para quem está começando</div>
-          <ul class="pricing-features">
-            <li>Até 1 aluno</li>
-            <li>Prescrição de treinos</li>
-            <li>Biblioteca com vídeos</li>
-            <li>Cronômetro de treino</li>
-            <li>Calendário de frequência</li>
-          </ul>
-          <a href="https://app-fithub.online/" class="pricing-cta secondary">Começar Grátis</a>
-        </div>
-        <div class="pricing-card featured">
-          <div class="pricing-plan-name">Trimestral</div>
-          <div class="pricing-price">R$179<span>,90</span></div>
-          <div class="pricing-parcela">ou 12x de R$59,90</div>
-          <div class="pricing-desc">Economia de 14%</div>
-          <ul class="pricing-features">
-            <li>Alunos ilimitados</li>
-            <li>Tudo do plano grátis</li>
-            <li>Avaliação física + Fotos</li>
-            <li>Desafios tipo GymRats</li>
-            <li>Controle financeiro</li>
-            <li>Anamnese digital</li>
-            <li>Notificações automáticas</li>
-          </ul>
-          <a href="https://www.asaas.com/c/e08i6vudrrsuxd4o/" class="pricing-cta primary">Assinar Trimestral</a>
-        </div>
-        <div class="pricing-card best-value">
-          <div class="pricing-plan-name">Anual</div>
-          <div class="pricing-price">R$499<span>,90</span></div>
-          <div class="pricing-parcela">ou 12x de R$41,65</div>
-          <div class="pricing-desc">Economia de 40%</div>
-          <ul class="pricing-features">
-            <li>Alunos ilimitados</li>
-            <li>Tudo do plano grátis</li>
-            <li>Avaliação física + Fotos</li>
-            <li>Desafios tipo GymRats</li>
-            <li>Controle financeiro</li>
-            <li>Anamnese digital</li>
-            <li>Notificações automáticas</li>
-            <li>Suporte prioritário</li>
-          </ul>
-          <a href="https://www.asaas.com/c/e08i6vudrrsuxd4o/" class="pricing-cta secondary" style="border-color:#00CC66;color:#00CC66;">Assinar Anual</a>
+      <div class="pricing-scroll-wrapper">
+        <div class="pricing-scroll">
+          <div class="pricing-card">
+            <div class="pricing-plan-name">Grátis</div>
+            <div class="pricing-price">R$0 <span>/mês</span></div>
+            <div class="pricing-desc">Para quem está começando</div>
+            <ul class="pricing-features">
+              <li>Até 1 aluno</li>
+              <li>Prescrição de treinos</li>
+              <li>Biblioteca com vídeos</li>
+              <li>Cronômetro de treino</li>
+              <li>Calendário de frequência</li>
+            </ul>
+            <a href="https://app-fithub.online/" class="pricing-cta secondary">Começar Grátis</a>
+          </div>
+          <div class="pricing-card featured">
+            <div class="pricing-plan-name">Trimestral</div>
+            <div class="pricing-price">R$179<span>,90</span></div>
+            <div class="pricing-parcela">ou 12x de R$59,90</div>
+            <div class="pricing-desc">Economia de 14%</div>
+            <ul class="pricing-features">
+              <li>Alunos ilimitados</li>
+              <li>Tudo do plano grátis</li>
+              <li>Avaliação física + Fotos</li>
+              <li>Desafios tipo GymRats</li>
+              <li>Controle financeiro</li>
+              <li>Anamnese digital</li>
+              <li>Notificações automáticas</li>
+            </ul>
+            <a href="https://www.asaas.com/c/e08i6vudrrsuxd4o/" class="pricing-cta primary">Assinar Trimestral</a>
+          </div>
+          <div class="pricing-card best-value">
+            <div class="pricing-plan-name">Anual</div>
+            <div class="pricing-price">R$499<span>,90</span></div>
+            <div class="pricing-parcela">ou 12x de R$41,65</div>
+            <div class="pricing-desc">Economia de 40%</div>
+            <ul class="pricing-features">
+              <li>Alunos ilimitados</li>
+              <li>Tudo do plano grátis</li>
+              <li>Avaliação física + Fotos</li>
+              <li>Desafios tipo GymRats</li>
+              <li>Controle financeiro</li>
+              <li>Anamnese digital</li>
+              <li>Notificações automáticas</li>
+              <li>Suporte prioritário</li>
+            </ul>
+            <a href="https://www.asaas.com/c/e08i6vudrrsuxd4o/" class="pricing-cta secondary" style="border-color:#00CC66;color:#00CC66;">Assinar Anual</a>
+          </div>
         </div>
       </div>
     </section>
