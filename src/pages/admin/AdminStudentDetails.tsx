@@ -1,7 +1,7 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useParams, useNavigate } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
-import { ArrowLeft, User, Mail, Calendar, Activity, ShieldBan, ShieldCheck } from "lucide-react";
+import { ArrowLeft, User, Mail, Calendar, Activity, ShieldBan, ShieldCheck, MessageCircle } from "lucide-react";
 import { format } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import { toast } from "sonner";
@@ -127,6 +127,17 @@ export default function AdminStudentDetails() {
             <div className="flex items-center gap-3 text-sm">
               <Mail className="w-4 h-4 text-[#8A8A8A]" />
               <span className="text-white">{student.email || "Sem email"}</span>
+            </div>
+            <div className="flex items-center justify-between text-sm">
+              <div className="flex items-center gap-3">
+                <MessageCircle className="w-4 h-4 text-[#8A8A8A]" />
+                <span className="text-white">WhatsApp: {student.whatsapp || 'Não informado'}</span>
+              </div>
+              {student.whatsapp && (
+                <a href={`https://wa.me/55${student.whatsapp.replace(/\D/g, '')}`} target="_blank" rel="noopener noreferrer" className="text-[#25D366] hover:underline text-sm">
+                  Abrir WhatsApp
+                </a>
+              )}
             </div>
             <div className="flex items-center gap-3 text-sm">
               <Calendar className="w-4 h-4 text-[#8A8A8A]" />

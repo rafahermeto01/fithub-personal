@@ -97,6 +97,7 @@ export default function AdminStudents() {
                 <th className="p-4 text-sm font-medium text-[#8A8A8A]">Nome</th>
                 <th className="p-4 text-sm font-medium text-[#8A8A8A]">Email</th>
                 <th className="p-4 text-sm font-medium text-[#8A8A8A]">Personal</th>
+                <th className="p-4 text-sm font-medium text-[#8A8A8A]">WhatsApp</th>
                 <th className="p-4 text-sm font-medium text-[#8A8A8A]">Cadastro</th>
                 <th className="p-4 text-sm font-medium text-[#8A8A8A]">Último Acesso</th>
                 <th className="p-4 text-sm font-medium text-[#8A8A8A]">Status</th>
@@ -121,6 +122,7 @@ export default function AdminStudents() {
                     </td>
                     <td className="p-4 text-sm text-[#8A8A8A]">{student.email}</td>
                     <td className="p-4 text-sm text-[#8A8A8A]">{student.trainerName}</td>
+                    <td className="p-4 text-sm text-[#8A8A8A]">{student.whatsapp || "—"}</td>
                     <td className="p-4 text-sm text-[#8A8A8A]">
                       {student.created_at ? format(new Date(student.created_at), "dd/MM/yyyy", { locale: ptBR }) : "-"}
                     </td>

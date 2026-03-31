@@ -96,6 +96,7 @@ export default function AdminTrainers() {
               <tr className="bg-[#0F0F0F] border-b border-[#2A2A2A]">
                 <th className="p-4 text-sm font-medium text-[#8A8A8A]">Nome</th>
                 <th className="p-4 text-sm font-medium text-[#8A8A8A]">Email</th>
+                <th className="p-4 text-sm font-medium text-[#8A8A8A]">WhatsApp</th>
                 <th className="p-4 text-sm font-medium text-[#8A8A8A]">Cadastro</th>
                 <th className="p-4 text-sm font-medium text-[#8A8A8A]">Alunos</th>
                 <th className="p-4 text-sm font-medium text-[#8A8A8A]">Último Acesso</th>
@@ -120,6 +121,7 @@ export default function AdminTrainers() {
                       <p className="font-medium text-white">{trainer.full_name || "Sem nome"}</p>
                     </td>
                     <td className="p-4 text-sm text-[#8A8A8A]">{trainer.email}</td>
+                    <td className="p-4 text-sm text-[#8A8A8A]">{trainer.whatsapp || "—"}</td>
                     <td className="p-4 text-sm text-[#8A8A8A]">
                       {trainer.created_at ? format(new Date(trainer.created_at), "dd/MM/yyyy", { locale: ptBR }) : "-"}
                     </td>
