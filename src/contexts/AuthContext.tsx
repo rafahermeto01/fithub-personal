@@ -11,6 +11,7 @@ interface Profile {
   invite_code: string | null;
   trainer_id: string | null;
   avatar_url: string | null;
+  whatsapp?: string | null;
   blocked?: boolean;
 }
 

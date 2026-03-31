@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
-import { Mail, Lock, User, Ticket, ArrowRight, Loader2 } from "lucide-react";
+import { Mail, Lock, User, Ticket, ArrowRight, Loader2, Phone } from "lucide-react";
 import logo from "@/assets/logo.png";
 import { useAuth } from "@/contexts/AuthContext";
 import { supabase } from "@/integrations/supabase/client";
@@ -17,6 +17,7 @@ export default function Auth() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [fullName, setFullName] = useState("");
+  const [whatsapp, setWhatsapp] = useState("");
   const [inviteCode, setInviteCode] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const { signIn, signUp } = useAuth();
@@ -51,6 +52,7 @@ export default function Auth() {
         await signUp(email, password, {
           full_name: fullName,
           role,
+          whatsapp,
           ...(role === "student" ? { invite_code: inviteCode } : {}),
         });
 
@@ -155,6 +157,21 @@ export default function Auth() {
                 className="w-full h-11 pl-10 pr-4 bg-secondary border border-border rounded-lg text-base text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-primary transition-colors"
               />
             </div>
+
+            {mode === "register" && (
+              <div className="relative">
+                <Phone className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+                <input
+                  type="tel"
+                  placeholder="WhatsApp (ex: 31999999999)"
+                  value={whatsapp}
+                  onChange={(e) => setWhatsapp(e.target.value.replace(/\D/g, ""))}
+                  required
+                  maxLength={11}
+                  className="w-full h-11 pl-10 pr-4 bg-secondary border border-border rounded-lg text-base text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-primary transition-colors"
+                />
+              </div>
+            )}
 
             {mode === "register" && role === "student" && (
               <motion.div
