@@ -1,12 +1,13 @@
 import { useState } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { Search, Users, Activity, AlertTriangle, Plus, Copy, Check, ArrowLeft } from "lucide-react";
+import { Search, Users, Activity, AlertTriangle, Plus, Copy, Check, ArrowLeft, MessageCircle } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/contexts/AuthContext";
 import AppLayout from "@/components/AppLayout";
 import DashboardCard from "@/components/DashboardCard";
 import StudentProfile from "@/components/StudentProfile";
+import WhatsAppButtons from "@/components/WhatsAppButtons";
 import { cn } from "@/lib/utils";
 import { useToast } from "@/hooks/use-toast";
 
@@ -19,6 +20,7 @@ interface Student {
   status: string;
   last_workout_at: string | null;
   created_at: string;
+  whatsapp: string | null;
 }
 
 export default function StudentsPage() {
@@ -36,15 +38,37 @@ export default function StudentsPage() {
     queryFn: async () => {
       const { data, error } = await supabase
         .from("profiles")
-        .select("id, full_name, avatar_url, status, last_workout_at, created_at")
+        .select("id, full_name, avatar_url, status, last_workout_at, created_at, whatsapp")
         .eq("trainer_id", user!.id)
         .eq("role", "student")
         .order("created_at", { ascending: false });
       if (error) throw error;
-      return (data || []) as Student[];
+      return (data || []) as unknown as Student[];
     },
     enabled: !!user,
   });
+
+  const { data: pendingPayments = [] } = useQuery({
+    queryKey: ["pending-payments", user?.id],
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from("payments")
+        .select("student_id, amount, status")
+        .eq("trainer_id", user!.id)
+        .in("status", ["pending", "overdue"]);
+      if (error) throw error;
+      return data || [];
+    },
+    enabled: !!user,
+  });
+
+  function getStudentPendingPayment(studentId: string) {
+    const payment = pendingPayments.find((p: any) => p.student_id === studentId);
+    return {
+      hasPending: !!payment,
+      amount: payment ? Number(payment.amount) : 0,
+    };
+  }
 
   // Generate invite code
   const generateCode = useMutation({
@@ -95,6 +119,12 @@ export default function StudentsPage() {
   const inactiveWeek = students.filter((s) => {
     if (!s.last_workout_at) return s.status === "active"; // active but never trained
     return new Date(s.last_workout_at) < sevenDaysAgo && s.status === "active";
+  }).length;
+
+  const fiveDaysAgo = new Date(now.getTime() - 5 * 24 * 60 * 60 * 1000);
+  const inactiveFiveDays = students.filter((s) => {
+    if (!s.last_workout_at) return s.status === "active";
+    return new Date(s.last_workout_at) < fiveDaysAgo && s.status === "active";
   }).length;
 
   // Student profile view
@@ -154,7 +184,7 @@ export default function StudentsPage() {
         </motion.div>
 
         {/* Summary Cards */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-6 w-full">
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6 w-full">
           <DashboardCard
             title="Ativos"
             value={String(activeCount)}
@@ -170,6 +200,11 @@ export default function StudentsPage() {
             title="Inativos +7d"
             value={String(inactiveWeek)}
             icon={<AlertTriangle className="w-4 h-4 text-destructive" />}
+          />
+          <DashboardCard
+            title="Sem treino 5d+"
+            value={String(inactiveFiveDays)}
+            icon={<MessageCircle className="w-4 h-4 text-[#25D366]" />}
           />
         </div>
 
@@ -261,6 +296,14 @@ export default function StudentsPage() {
                         : "Nenhum"}
                     </p>
                   </div>
+
+                  {/* WhatsApp Buttons */}
+                  <WhatsAppButtons
+                    student={student}
+                    trainerName={profile?.full_name || "Personal"}
+                    hasPendingPayment={getStudentPendingPayment(student.id).hasPending}
+                    pendingAmount={getStudentPendingPayment(student.id).amount}
+                  />
 
                   {/* Status Badge */}
                   <span

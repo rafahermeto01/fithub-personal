@@ -7,6 +7,8 @@ import TrainerRoutineManager from "./TrainerRoutineManager";
 import AnamnesisManager from "./AnamnesisManager";
 import PhysicalAssessmentManager from "./PhysicalAssessmentManager";
 import StudentPlanAssigner from "./financial/StudentPlanAssigner";
+import WhatsAppButtons from "./WhatsAppButtons";
+import { useAuth } from "@/contexts/AuthContext";
 
 interface Student {
   id: string;
@@ -15,6 +17,7 @@ interface Student {
   status: string;
   last_workout_at: string | null;
   created_at: string;
+  whatsapp?: string | null;
 }
 
 function formatDuration(seconds: number): string {
@@ -35,6 +38,23 @@ type TabId = (typeof tabs)[number]["id"];
 
 export default function StudentProfile({ student }: { student: Student }) {
   const [activeTab, setActiveTab] = useState<TabId>("treinos");
+  const { profile } = useAuth();
+
+  const { data: pendingPayments = [] } = useQuery({
+    queryKey: ["student-pending-payments", student.id],
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from("payments")
+        .select("student_id, amount, status")
+        .eq("student_id", student.id)
+        .in("status", ["pending", "overdue"]);
+      if (error) throw error;
+      return data || [];
+    },
+  });
+
+  const hasPendingPayment = pendingPayments.length > 0;
+  const pendingAmount = pendingPayments.reduce((acc: number, p: any) => acc + Number(p.amount), 0);
 
   return (
     <div>
@@ -59,6 +79,14 @@ export default function StudentProfile({ student }: { student: Student }) {
             <span className="text-xs text-muted-foreground">
               Desde {new Date(student.created_at).toLocaleDateString("pt-BR")}
             </span>
+          </div>
+          <div className="mt-2">
+            <WhatsAppButtons
+              student={student}
+              trainerName={profile?.full_name || "Personal"}
+              hasPendingPayment={hasPendingPayment}
+              pendingAmount={pendingAmount}
+            />
           </div>
         </div>
       </div>
