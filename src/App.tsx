@@ -21,6 +21,7 @@ import InstallAppPage from "./pages/InstallAppPage";
 import Placeholder from "./pages/Placeholder";
 import NotFound from "./pages/NotFound";
 import LandingPage from "./pages/LandingPage";
+import TutorialPage from "./pages/TutorialPage";
 import { AdminRoute } from "./components/AdminRoute";
 import { AdminLayout } from "./components/AdminLayout";
 import AdminDashboard from "./pages/admin/AdminDashboard";
@@ -92,6 +93,7 @@ function AppRoutes() {
       <Route path="/admin/exercises" element={<ProtectedRoute><ExerciseLibraryPage /></ProtectedRoute>} />
       <Route path="/progress" element={<ProtectedRoute><Placeholder /></ProtectedRoute>} />
       <Route path="/settings" element={<ProtectedRoute><SettingsPage /></ProtectedRoute>} />
+      <Route path="/tutorial" element={<ProtectedRoute><TutorialPage /></ProtectedRoute>} />
       <Route path="/install" element={<ProtectedRoute><InstallAppPage /></ProtectedRoute>} />
       
       <Route path="/admin" element={<AdminRoute><AdminLayout /></AdminRoute>}>

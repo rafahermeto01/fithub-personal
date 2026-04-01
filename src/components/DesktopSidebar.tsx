@@ -1,5 +1,5 @@
 import { Link, useLocation } from "react-router-dom";
-import { Home, Activity, PlusSquare, Users, Settings, LogOut, Calendar, Trophy, DollarSign, CreditCard, Smartphone, ClipboardList } from "lucide-react";
+import { Home, Activity, PlusSquare, Users, Settings, LogOut, Calendar, Trophy, DollarSign, CreditCard, Smartphone, ClipboardList, BookOpen } from "lucide-react";
 import logo from "@/assets/logo.png";
 import { cn } from "@/lib/utils";
 import { useAuth } from "@/contexts/AuthContext";
@@ -13,6 +13,7 @@ const trainerItems = [
   { icon: DollarSign, label: "Financeiro", path: "/financial" },
   { icon: Calendar, label: "Calendário", path: "/calendar" },
   { icon: Trophy, label: "Comunidade", path: "/community" },
+  { icon: BookOpen, label: "Tutorial", path: "/tutorial" },
   { icon: Settings, label: "Configurações", path: "/settings" },
   { icon: Smartphone, label: "Baixar APP", path: "/install" },
 ];
@@ -24,6 +25,7 @@ const studentItems = [
   { icon: Calendar, label: "Calendário", path: "/calendar" },
   { icon: Trophy, label: "Comunidade", path: "/community" },
   { icon: PlusSquare, label: "Check-in", path: "/checkin" },
+  { icon: BookOpen, label: "Tutorial", path: "/tutorial" },
   { icon: Settings, label: "Configurações", path: "/settings" },
   { icon: Smartphone, label: "Baixar APP", path: "/install" },
 ];
