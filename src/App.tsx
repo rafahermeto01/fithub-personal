@@ -118,6 +118,7 @@ const App = () => (
         <BrowserRouter>
           <Routes>
             <Route path="/lp" element={<LandingPage />} />
+            <Route path="/lp.html" element={<Navigate to="/lp" replace />} />
             <Route path="*" element={
               <AuthProvider>
                 <AppRoutes />
