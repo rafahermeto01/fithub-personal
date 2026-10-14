@@ -499,6 +499,7 @@ function FeedbackModal({
 }) {
   const { user } = useAuth();
   const { toast } = useToast();
+  const queryClient = useQueryClient();
   const [rating, setRating] = useState(3);
   const [feedbackText, setFeedbackText] = useState("");
   const [saving, setSaving] = useState(false);
@@ -578,6 +579,13 @@ function FeedbackModal({
         // Non-blocking: don't fail the workout save if challenge update fails
         console.error("Challenge points error:", challengeErr);
       }
+
+      queryClient.invalidateQueries({ queryKey: ["dashboard-sessions"] });
+      queryClient.invalidateQueries({ queryKey: ["dashboard-students"] });
+      queryClient.invalidateQueries({ queryKey: ["student-routines"] });
+      queryClient.invalidateQueries({ queryKey: ["workout-logs"] });
+      queryClient.invalidateQueries({ queryKey: ["challenge-posts"] });
+      queryClient.invalidateQueries({ queryKey: ["profile"] });
 
       toast({ title: "Treino finalizado! 💪", description: `Duração: ${formatTime(elapsed)}` });
       onClose();

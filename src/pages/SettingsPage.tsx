@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useQueryClient } from "@tanstack/react-query";
 import { useAuth } from "@/contexts/AuthContext";
 import { supabase } from "@/integrations/supabase/client";
 import AppLayout from "@/components/AppLayout";
@@ -88,7 +89,9 @@ export default function SettingsPage() {
 
 function ProfileTab() {
   const { profile, user } = useAuth();
+  const queryClient = useQueryClient();
   const [fullName, setFullName] = useState(profile?.full_name || "");
+  const [whatsapp, setWhatsapp] = useState(profile?.whatsapp || "");
   const [saving, setSaving] = useState(false);
 
   const handleSave = async () => {
@@ -97,9 +100,13 @@ function ProfileTab() {
     try {
       const { error } = await supabase
         .from("profiles")
-        .update({ full_name: fullName })
+        .update({ 
+          full_name: fullName,
+          whatsapp: whatsapp ? whatsapp.trim() : null,
+        })
         .eq("id", user.id);
       if (error) throw error;
+      queryClient.invalidateQueries({ queryKey: ["profile"] });
       toast.success("Perfil atualizado!");
     } catch {
       toast.error("Erro ao salvar perfil.");
@@ -129,6 +136,14 @@ function ProfileTab() {
         <div>
           <label className="text-xs font-medium text-muted-foreground mb-1 block">Nome completo</label>
           <Input value={fullName} onChange={(e) => setFullName(e.target.value)} placeholder="Seu nome" />
+        </div>
+        <div>
+          <label className="text-xs font-medium text-muted-foreground mb-1 block">WhatsApp</label>
+          <Input 
+            value={whatsapp} 
+            onChange={(e) => setWhatsapp(e.target.value)} 
+            placeholder="(11) 99999-9999" 
+          />
         </div>
         <div>
           <label className="text-xs font-medium text-muted-foreground mb-1 block">Email</label>

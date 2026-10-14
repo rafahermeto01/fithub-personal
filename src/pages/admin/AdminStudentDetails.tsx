@@ -133,11 +133,15 @@ export default function AdminStudentDetails() {
                 <MessageCircle className="w-4 h-4 text-[#8A8A8A]" />
                 <span className="text-white">WhatsApp: {student.whatsapp || 'Não informado'}</span>
               </div>
-              {student.whatsapp && (
-                <a href={`https://wa.me/55${student.whatsapp.replace(/\D/g, '')}`} target="_blank" rel="noopener noreferrer" className="text-[#25D366] hover:underline text-sm">
-                  Abrir WhatsApp
-                </a>
-              )}
+              {student.whatsapp && (() => {
+                const clean = student.whatsapp.replace(/\D/g, "");
+                const formatted = clean.length <= 11 ? `55${clean}` : clean;
+                return (
+                  <a href={`https://wa.me/${formatted}`} target="_blank" rel="noopener noreferrer" className="text-[#25D366] hover:underline text-sm">
+                    Abrir WhatsApp
+                  </a>
+                );
+              })()}
             </div>
             <div className="flex items-center gap-3 text-sm">
               <Calendar className="w-4 h-4 text-[#8A8A8A]" />

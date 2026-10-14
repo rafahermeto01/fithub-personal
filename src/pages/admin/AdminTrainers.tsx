@@ -106,7 +106,7 @@ export default function AdminTrainers() {
             <tbody>
               {paginated.length === 0 ? (
                 <tr>
-                  <td colSpan={6} className="p-8 text-center text-[#8A8A8A]">
+                  <td colSpan={7} className="p-8 text-center text-[#8A8A8A]">
                     Nenhum personal encontrado.
                   </td>
                 </tr>

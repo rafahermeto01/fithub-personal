@@ -264,14 +264,21 @@ export default function StudentsPage() {
           ) : (
             <AnimatePresence>
               {filtered.map((student) => (
-                <motion.button
+                <motion.div
                   key={student.id}
                   initial={{ opacity: 0, y: 5 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0 }}
                   whileTap={{ scale: 0.98 }}
+                  role="button"
+                  tabIndex={0}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" || e.key === " ") {
+                      setSelectedStudent(student);
+                    }
+                  }}
                   onClick={() => setSelectedStudent(student)}
-                  className="w-full bg-card border border-border rounded-xl p-4 flex items-center gap-3 hover:border-primary/30 transition-colors text-left"
+                  className="w-full bg-card border border-border rounded-xl p-4 flex items-center gap-3 hover:border-primary/30 transition-colors text-left cursor-pointer"
                 >
                   {/* Avatar */}
                   <div className="w-10 h-10 rounded-full bg-secondary flex items-center justify-center overflow-hidden flex-shrink-0">
@@ -316,7 +323,7 @@ export default function StudentsPage() {
                   >
                     {student.status === "active" ? "Ativo" : "Inativo"}
                   </span>
-                </motion.button>
+                </motion.div>
               ))}
             </AnimatePresence>
           )}
