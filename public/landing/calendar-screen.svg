@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 300" width="100%" height="100%" fill="none">
+  <rect x="0" y="0" width="460" height="300" rx="16" fill="#141414" stroke="#262626" stroke-width="1" />
+  
+  <!-- Calendar Header -->
+  <g transform="translate(24, 24)">
+    <text x="0" y="20" fill="#FFFFFF" font-family="sans-serif" font-size="16" font-weight="700">Frequência dos Alunos</text>
+    <text x="0" y="38" fill="#71717A" font-family="sans-serif" font-size="12">Outubro 2026 · Visão Geral</text>
+
+    <!-- Legend -->
+    <circle cx="270" cy="16" r="5" fill="#AAFF00" />
+    <text x="282" y="20" fill="#D4D4D8" font-family="sans-serif" font-size="11">Treinou</text>
+    
+    <circle cx="340" cy="16" r="5" fill="#EF4444" />
+    <text x="352" y="20" fill="#D4D4D8" font-family="sans-serif" font-size="11">Faltou (+3d)</text>
+  </g>
+
+  <!-- Calendar Grid Matrix -->
+  <g transform="translate(24, 80)">
+    <!-- Days header -->
+    <text x="18" y="0" fill="#52525B" font-family="sans-serif" font-size="11" font-weight="600" text-anchor="middle">DOM</text>
+    <text x="76" y="0" fill="#52525B" font-family="sans-serif" font-size="11" font-weight="600" text-anchor="middle">SEG</text>
+    <text x="134" y="0" fill="#52525B" font-family="sans-serif" font-size="11" font-weight="600" text-anchor="middle">TER</text>
+    <text x="192" y="0" fill="#52525B" font-family="sans-serif" font-size="11" font-weight="600" text-anchor="middle">QUA</text>
+    <text x="250" y="0" fill="#52525B" font-family="sans-serif" font-size="11" font-weight="600" text-anchor="middle">QUI</text>
+    <text x="308" y="0" fill="#52525B" font-family="sans-serif" font-size="11" font-weight="600" text-anchor="middle">SEX</text>
+    <text x="366" y="0" fill="#52525B" font-family="sans-serif" font-size="11" font-weight="600" text-anchor="middle">SÁB</text>
+
+    <!-- Row 1 -->
+    <rect x="0" y="16" width="36" height="36" rx="8" fill="#1C1C1E" />
+    <text x="18" y="38" fill="#71717A" font-family="sans-serif" font-size="11" text-anchor="middle">1</text>
+    
+    <rect x="58" y="16" width="36" height="36" rx="8" fill="#AAFF00" fill-opacity="0.2" stroke="#AAFF00" stroke-width="1.5" />
+    <circle cx="86" cy="24" r="3" fill="#AAFF00" />
+    <text x="76" y="38" fill="#FFFFFF" font-family="sans-serif" font-size="11" font-weight="700" text-anchor="middle">2</text>
+
+    <rect x="116" y="16" width="36" height="36" rx="8" fill="#AAFF00" fill-opacity="0.2" stroke="#AAFF00" stroke-width="1.5" />
+    <circle cx="144" cy="24" r="3" fill="#AAFF00" />
+    <text x="134" y="38" fill="#FFFFFF" font-family="sans-serif" font-size="11" font-weight="700" text-anchor="middle">3</text>
+
+    <rect x="174" y="16" width="36" height="36" rx="8" fill="#1C1C1E" />
+    <text x="192" y="38" fill="#71717A" font-family="sans-serif" font-size="11" text-anchor="middle">4</text>
+
+    <rect x="232" y="16" width="36" height="36" rx="8" fill="#AAFF00" fill-opacity="0.2" stroke="#AAFF00" stroke-width="1.5" />
+    <circle cx="260" cy="24" r="3" fill="#AAFF00" />
+    <text x="250" y="38" fill="#FFFFFF" font-family="sans-serif" font-size="11" font-weight="700" text-anchor="middle">5</text>
+
+    <rect x="290" y="16" width="36" height="36" rx="8" fill="#AAFF00" fill-opacity="0.2" stroke="#AAFF00" stroke-width="1.5" />
+    <circle cx="318" cy="24" r="3" fill="#AAFF00" />
+    <text x="308" y="38" fill="#FFFFFF" font-family="sans-serif" font-size="11" font-weight="700" text-anchor="middle">6</text>
+
+    <rect x="348" y="16" width="36" height="36" rx="8" fill="#1C1C1E" />
+    <text x="366" y="38" fill="#71717A" font-family="sans-serif" font-size="11" text-anchor="middle">7</text>
+
+    <!-- Row 2 -->
+    <rect x="0" y="60" width="36" height="36" rx="8" fill="#1C1C1E" />
+    <text x="18" y="82" fill="#71717A" font-family="sans-serif" font-size="11" text-anchor="middle">8</text>
+
+    <rect x="58" y="60" width="36" height="36" rx="8" fill="#AAFF00" fill-opacity="0.2" stroke="#AAFF00" stroke-width="1.5" />
+    <circle cx="86" cy="68" r="3" fill="#AAFF00" />
+    <text x="76" y="82" fill="#FFFFFF" font-family="sans-serif" font-size="11" font-weight="700" text-anchor="middle">9</text>
+
+    <rect x="116" y="60" width="36" height="36" rx="8" fill="#AAFF00" fill-opacity="0.2" stroke="#AAFF00" stroke-width="1.5" />
+    <circle cx="144" cy="68" r="3" fill="#AAFF00" />
+    <text x="134" y="82" fill="#FFFFFF" font-family="sans-serif" font-size="11" font-weight="700" text-anchor="middle">10</text>
+
+    <!-- Alert Day (Red Alert) -->
+    <rect x="174" y="60" width="36" height="36" rx="8" fill="#EF4444" fill-opacity="0.15" stroke="#EF4444" stroke-width="1.5" />
+    <circle cx="202" cy="68" r="3" fill="#EF4444" />
+    <text x="192" y="82" fill="#EF4444" font-family="sans-serif" font-size="11" font-weight="800" text-anchor="middle">11</text>
+
+    <rect x="232" y="60" width="36" height="36" rx="8" fill="#AAFF00" fill-opacity="0.2" stroke="#AAFF00" stroke-width="1.5" />
+    <circle cx="260" cy="68" r="3" fill="#AAFF00" />
+    <text x="250" y="82" fill="#FFFFFF" font-family="sans-serif" font-size="11" font-weight="700" text-anchor="middle">12</text>
+
+    <rect x="290" y="60" width="36" height="36" rx="8" fill="#AAFF00" fill-opacity="0.2" stroke="#AAFF00" stroke-width="1.5" />
+    <circle cx="318" cy="68" r="3" fill="#AAFF00" />
+    <text x="308" y="82" fill="#FFFFFF" font-family="sans-serif" font-size="11" font-weight="700" text-anchor="middle">13</text>
+
+    <rect x="348" y="60" width="36" height="36" rx="8" fill="#1C1C1E" />
+    <text x="366" y="82" fill="#71717A" font-family="sans-serif" font-size="11" text-anchor="middle">14</text>
+  </g>
+
+  <!-- Retention Insight Alert Card -->
+  <g transform="translate(24, 206)">
+    <rect x="0" y="0" width="412" height="68" rx="12" fill="#1E1E22" stroke="#333" stroke-width="1" />
+    <circle cx="28" cy="34" r="16" fill="#EF4444" fill-opacity="0.2" />
+    <text x="28" y="40" fill="#EF4444" font-family="sans-serif" font-size="14" font-weight="800" text-anchor="middle">!</text>
+    <text x="56" y="28" fill="#FFFFFF" font-family="sans-serif" font-size="13" font-weight="700">Alerta de Evasão: Lucas Silva</text>
+    <text x="56" y="48" fill="#A1A1AA" font-family="sans-serif" font-size="11">Sem treinar há 4 dias. Mensagem de incentivo pronta no WhatsApp.</text>
+    <rect x="330" y="18" width="70" height="32" rx="8" fill="#22C55E" />
+    <text x="365" y="38" fill="#000" font-family="sans-serif" font-size="11" font-weight="800" text-anchor="middle">Avisar</text>
+  </g>
+</svg>

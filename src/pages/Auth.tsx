@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { Mail, Lock, User, Ticket, ArrowRight, Loader2, Phone } from "lucide-react";
 import logo from "@/assets/logo.png";
@@ -12,8 +12,17 @@ type AuthMode = "login" | "register";
 type Role = "trainer" | "student";
 
 export default function Auth() {
-  const [mode, setMode] = useState<AuthMode>("login");
-  const [role, setRole] = useState<Role>("student");
+  const [searchParams] = useSearchParams();
+  const urlMode = searchParams.get("mode");
+  const urlPlan = searchParams.get("plan");
+  const urlRole = searchParams.get("role");
+
+  const [mode, setMode] = useState<AuthMode>(
+    urlMode === "signup" || urlMode === "register" ? "register" : "login"
+  );
+  const [role, setRole] = useState<Role>(
+    urlRole === "trainer" || urlPlan ? "trainer" : "student"
+  );
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [fullName, setFullName] = useState("");

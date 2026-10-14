@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 860" width="100%" height="100%" fill="none">
+  <defs>
+    <linearGradient id="stGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#18181B" />
+      <stop offset="100%" stop-color="#09090B" />
+    </linearGradient>
+    <linearGradient id="neonSt" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#AAFF00" />
+      <stop offset="100%" stop-color="#77DD00" />
+    </linearGradient>
+    <linearGradient id="cardGrad2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#27272A" />
+      <stop offset="100%" stop-color="#18181B" />
+    </linearGradient>
+  </defs>
+
+  <!-- Phone Frame -->
+  <rect x="10" y="10" width="400" height="840" rx="44" fill="#09090B" stroke="#27272A" stroke-width="4" />
+  <rect x="18" y="18" width="384" height="824" rx="38" fill="url(#stGrad)" />
+
+  <!-- Dynamic Island -->
+  <rect x="150" y="26" width="120" height="26" rx="13" fill="#000" />
+  <circle cx="170" cy="39" r="5" fill="#18181B" />
+
+  <!-- Student Header -->
+  <g transform="translate(36, 75)">
+    <circle cx="22" cy="22" r="22" fill="#27272A" stroke="#AAFF00" stroke-width="2" />
+    <text x="22" y="27" fill="#AAFF00" font-family="sans-serif" font-size="14" font-weight="800" text-anchor="middle">RA</text>
+    <text x="56" y="18" fill="#A1A1AA" font-family="sans-serif" font-size="12">Olá, Rodrigo</text>
+    <text x="56" y="38" fill="#FFFFFF" font-family="sans-serif" font-size="16" font-weight="700">Seu Treino de Hoje</text>
+    <rect x="260" y="8" width="88" height="28" rx="14" fill="#AAFF00" fill-opacity="0.1" stroke="#AAFF00" stroke-width="1" />
+    <text x="304" y="26" fill="#AAFF00" font-family="sans-serif" font-size="11" font-weight="700" text-anchor="middle">Personal: Lucas</text>
+  </g>
+
+  <!-- Streak Banner -->
+  <g transform="translate(36, 138)">
+    <rect x="0" y="0" width="348" height="74" rx="16" fill="url(#cardGrad2)" stroke="#3F3F46" stroke-width="1" />
+    <rect x="16" y="14" width="46" height="46" rx="12" fill="#AAFF00" fill-opacity="0.2" />
+    <path d="M39 26 C39 26 31 34 31 40 C31 45 35 48 39 48 C43 48 47 45 47 40 C47 34 39 26 39 26 Z" fill="#AAFF00" />
+    <text x="74" y="34" fill="#FFFFFF" font-family="sans-serif" font-size="15" font-weight="700">Sequência: 5 dias seguidos!</text>
+    <text x="74" y="52" fill="#A1A1AA" font-family="sans-serif" font-size="12">Você está na sua melhor fase do mês.</text>
+  </g>
+
+  <!-- Today's Routine Card -->
+  <g transform="translate(36, 230)">
+    <rect x="0" y="0" width="348" height="230" rx="20" fill="#141414" stroke="#AAFF00" stroke-width="1.5" />
+    <rect x="16" y="16" width="316" height="120" rx="14" fill="#222" />
+    <circle cx="174" cy="76" r="26" fill="#AAFF00" />
+    <path d="M168 66 L184 76 L168 86 Z" fill="#000" />
+    <text x="28" y="40" fill="#FFF" font-family="sans-serif" font-size="11" font-weight="700">TREINO B · COSTAS & BÍCEPS</text>
+    
+    <text x="20" y="166" fill="#FFFFFF" font-family="sans-serif" font-size="17" font-weight="700">Puxada Alta Pronada</text>
+    <text x="20" y="186" fill="#A1A1AA" font-family="sans-serif" font-size="12">4 séries · 10 a 12 reps · Vídeo explicativo em 4K</text>
+    
+    <rect x="20" y="196" width="105" height="22" rx="6" fill="#27272A" />
+    <text x="26" y="211" fill="#AAFF00" font-family="sans-serif" font-size="10" font-weight="700">60s de intervalo</text>
+  </g>
+
+  <!-- Gamification / Community Widget -->
+  <g transform="translate(36, 480)">
+    <rect x="0" y="0" width="348" height="170" rx="18" fill="url(#cardGrad2)" stroke="#27272A" stroke-width="1" />
+    <text x="20" y="32" fill="#FFFFFF" font-family="sans-serif" font-size="15" font-weight="700">Comunidade do Personal</text>
+    <text x="20" y="50" fill="#A1A1AA" font-family="sans-serif" font-size="12">Desafio Semanal de Frequência</text>
+    
+    <!-- Leaderboard item 1 -->
+    <g transform="translate(20, 64)">
+      <circle cx="14" cy="14" r="14" fill="#AAFF00" />
+      <text x="14" y="19" fill="#000" font-family="sans-serif" font-size="11" font-weight="800" text-anchor="middle">1º</text>
+      <text x="40" y="18" fill="#FFF" font-family="sans-serif" font-size="13" font-weight="600">Rodrigo (Você)</text>
+      <text x="280" y="18" fill="#AAFF00" font-family="sans-serif" font-size="13" font-weight="800">5 treinos</text>
+    </g>
+
+    <!-- Leaderboard item 2 -->
+    <g transform="translate(20, 102)">
+      <circle cx="14" cy="14" r="14" fill="#3F3F46" />
+      <text x="14" y="19" fill="#FFF" font-family="sans-serif" font-size="11" font-weight="800" text-anchor="middle">2º</text>
+      <text x="40" y="18" fill="#D4D4D8" font-family="sans-serif" font-size="13" font-weight="500">Juliana Costa</text>
+      <text x="280" y="18" fill="#A1A1AA" font-family="sans-serif" font-size="13" font-weight="600">4 treinos</text>
+    </g>
+
+    <!-- Leaderboard item 3 -->
+    <g transform="translate(20, 138)">
+      <circle cx="14" cy="14" r="14" fill="#27272A" />
+      <text x="14" y="19" fill="#A1A1AA" font-family="sans-serif" font-size="11" font-weight="800" text-anchor="middle">3º</text>
+      <text x="40" y="18" fill="#A1A1AA" font-family="sans-serif" font-size="13" font-weight="500">Marcos Lima</text>
+      <text x="280" y="18" fill="#71717A" font-family="sans-serif" font-size="13" font-weight="600">4 treinos</text>
+    </g>
+  </g>
+
+  <!-- Start Button -->
+  <g transform="translate(36, 670)">
+    <rect x="0" y="0" width="348" height="56" rx="16" fill="#AAFF00" />
+    <text x="174" y="34" fill="#000000" font-family="sans-serif" font-size="15" font-weight="800" text-anchor="middle">INICIAR TREINO COM CRONÔMETRO</text>
+  </g>
+</svg>
